@@ -1560,3 +1560,8 @@ h3, h4, .h3, .panduan-header-title, .panduan-content h4,
     .smk-card .smk-job, .smk-chips button { font-size: 13.5px; }
     .smk-chips button { white-space: normal; text-align: left; }
 }
+
+/* ---- Ikon kartu katalog berwarna per kategori (config/categoryStyle.js) ---- */
+.star-title-icon.is-cat { background: var(--cat-bg); color: var(--cat-fg); }
+.star-title-icon.is-cat .arah-line-icon { stroke-width: 1.8; }
+.smk-card h3.star-title-with-icon { margin-top: 18px; }

@@ -5,6 +5,8 @@ import { computed, ref, watch } from 'vue';
 import { Head } from '@inertiajs/vue3';
 import BackBar from '../../Components/BackBar.vue';
 import Go from '../../Components/Go.vue';
+import LineIcon from '../../Components/Hasil/LineIcon.vue';
+import { getCategoryStyle, categoryVars } from '../../config/categoryStyle';
 
 const props = defineProps({ fields: Array });
 
@@ -65,7 +67,7 @@ watch(bidang, () => document.querySelector('.smk-results')?.scrollIntoView({ blo
                 <div class="star-grid">
                     <article v-for="p in fld.programs" :key="p.code" class="star-card smk-card">
                         <div class="star-card-top"><span>Program {{ p.code }}</span><span v-if="p.holland">Kode minat {{ p.holland }}</span></div>
-                        <h3>{{ p.name }}</h3>
+                        <h3 class="star-title-with-icon"><span class="star-title-icon is-cat" :style="categoryVars(getCategoryStyle('smk', fld.name))"><LineIcon :paths="getCategoryStyle('smk', fld.name).icon" /></span><span>{{ p.name }}</span></h3>
                         <p class="smk-conc">{{ p.concentrations.join(' · ') }}</p>
                         <div v-if="p.careers.length" class="smk-jobs">
                             <span class="smk-jobs-label">Referensi pekerjaan</span>

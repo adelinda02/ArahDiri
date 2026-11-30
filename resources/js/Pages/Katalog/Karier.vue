@@ -6,6 +6,7 @@ import StarCard from '../../Components/Katalog/StarCard.vue';
 import StarDialog from '../../Components/Katalog/StarDialog.vue';
 import StarRow from '../../Components/Katalog/StarRow.vue';
 import RiasecLine from '../../Components/Katalog/RiasecLine.vue';
+import { getCategoryStyle } from '../../config/categoryStyle';
 
 const props = defineProps({ items: Array, total: Number, page: Number, pages: Number, filters: Object, favorites: Object, groups: Object, detail: Object });
 const shell = ref(null);
@@ -23,7 +24,7 @@ const close = () => props.detail && router.get('/karier', shell.value.query(), {
             <select v-model="f.golongan" aria-label="Filter golongan pokok" @change="apply()"><option :value="null">Semua golongan</option><option v-for="(n, k) in groups" :key="k" :value="k">{{ n }}</option></select>
             <select v-model="f.minat" aria-label="Filter minat utama" @change="apply()"><option :value="null">Semua minat utama</option><option v-for="(n, k) in MINAT" :key="k" :value="k">{{ n }}</option></select>
         </template>
-        <StarCard v-for="it in items" :key="it.id" kind="career" :id="it.id" label="Karier" :title="it.name" :sub="`KBJI ${it.id} · ${it.subgroup_title ?? ''}`" :score="it.holland_code ? 'Kode minat ' + it.holland_code : ''" :fav="fav(it.id)" :logged-in="!!user" @detail="open" />
+        <StarCard v-for="it in items" :key="it.id" kind="career" :id="it.id" :label="groups?.[String(it.id).charAt(0)] ? `Karier · ${groups[String(it.id).charAt(0)]}` : 'Karier'" :category="getCategoryStyle('karier', it.id)" :title="it.name" :sub="`KBJI ${it.id} · ${it.subgroup_title ?? ''}`" :score="it.holland_code ? 'Kode minat ' + it.holland_code : ''" :fav="fav(it.id)" :logged-in="!!user" @detail="open" />
     </CatalogShell>
     <StarDialog :open="!!detail" :title="detail?.name" @close="close">
         <template v-if="detail">

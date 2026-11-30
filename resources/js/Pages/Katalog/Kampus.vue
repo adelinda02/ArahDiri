@@ -7,6 +7,7 @@ import StarDialog from '../../Components/Katalog/StarDialog.vue';
 import StarRow from '../../Components/Katalog/StarRow.vue';
 import { tanggal } from '../../lib/format';
 import Icon from '../../Components/Icon.vue';
+import { getCategoryStyle } from '../../config/categoryStyle';
 
 const props = defineProps({ items: Array, total: Number, page: Number, pages: Number, filters: Object, favorites: Object, provinces: Array, statuses: Array, detail: Object, accreditation_date: String });
 const shell = ref(null);
@@ -25,7 +26,7 @@ const url = (w) => (w.startsWith('http') ? w : 'https://' + w);
             <select v-model="f.provinsi" aria-label="Filter provinsi" @change="apply()"><option :value="null">Semua provinsi</option><option v-for="x in provinces" :key="x" :value="x">{{ x }}</option></select>
             <select v-model="f.status" aria-label="Filter status" @change="apply()"><option :value="null">Semua status</option><option v-for="x in statuses" :key="x" :value="x">{{ x }}</option></select>
         </template>
-        <StarCard v-for="it in items" :key="it.id" kind="campus" :id="it.id" label="Kampus" :title="it.name" :sub="[it.ownership, it.city, it.province].filter(Boolean).join(' · ')" :score="it.rating_score > 0 ? 'Akreditasi ' + it.rating_raw : ''" :fav="fav(it.id)" :logged-in="!!user" @detail="open" />
+        <StarCard v-for="it in items" :key="it.id" kind="campus" :id="it.id" :label="it.ownership ? `Kampus · ${it.ownership}` : 'Kampus'" :category="getCategoryStyle('kampus', it.name)" :title="it.name" :sub="[it.ownership, it.city, it.province].filter(Boolean).join(' · ')" :score="it.rating_score > 0 ? 'Akreditasi ' + it.rating_raw : ''" :fav="fav(it.id)" :logged-in="!!user" @detail="open" />
     </CatalogShell>
     <StarDialog :open="!!detail" :title="detail?.name" @close="close">
         <template v-if="detail">
