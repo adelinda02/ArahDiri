@@ -1,0 +1,137 @@
+@startuml ArahDiri_UseCase
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam ArrowColor black
+
+actor "Tamu" as Tamu
+actor "Pengguna" as Siswa
+actor "Siswa SMP" as SMP
+actor "Siswa SMA/SMK" as SMA
+actor "Mahasiswa" as MHS
+actor "Admin" as Admin
+
+Siswa -|> Tamu
+SMP -|> Siswa
+SMA -|> Siswa
+MHS -|> Siswa
+
+rectangle "Sistem ArahDiri — Panduan Penjurusan & Karier Berbasis RIASEC" {
+  ' --- Tamu ---
+  usecase "Melihat halaman\nberanda (landing)" as UC_Land
+  usecase "Melihat referensi &\nkebijakan privasi" as UC_Ref
+  usecase "Registrasi akun" as UC_Reg
+  usecase "Menjelajahi katalog\njurusan, karier, kampus" as UC_Kat
+  usecase "Mencari di katalog" as UC_Cari
+
+  ' --- Login ---
+  usecase "Login" as UC_Login
+  usecase "Mengatur ulang\nkata sandi (lupa)" as UC_Lupa
+  usecase "Memilih kampus &\nprodi saat ini" as UC_Onb
+
+  ' --- Pengguna ---
+  usecase "Mengerjakan tes\nminat RIASEC" as UC_Tes
+  usecase "Mengelola riwayat tes" as UC_Riw
+  usecase "Mengelola favorit" as UC_Fav
+  usecase "Mengelola rencana\npengembangan diri" as UC_Lang
+  usecase "Mengelola profil" as UC_Prof
+  usecase "Mengubah kata sandi" as UC_Sandi
+  usecase "Menghapus akun" as UC_HapusAkun
+  usecase "Melihat hasil\nrekomendasi" as UC_Hasil
+  usecase "Mengunduh hasil (PDF)" as UC_PDF
+  usecase "Menyimpan ke favorit" as UC_SimpanFav
+  usecase "Melihat jalur SMA/SMK\n→ prodi → profesi" as UC_HSMP
+  usecase "Melihat rekomendasi\nprodi & kampus" as UC_HSMA
+  usecase "Melihat validasi jurusan\n& jalur pindah" as UC_HMHS
+
+  usecase "Melihat dashboard\nringkasan" as UC_Dash
+  usecase "Menjalankan simulator\nrekomendasi" as UC_Sim
+  usecase "Menyunting katalog\n(karier, prodi, SMK, SMA)" as UC_Sunting
+  usecase "Mengelola konten\ninformasi" as UC_Konten
+
+  usecase "Melihat data hasil tes" as UC_DataHasil
+  usecase "Mengekspor data hasil" as UC_Ekspor
+  usecase "Mengelola akreditasi\nBAN-PT" as UC_Akred
+  usecase "Menyinkronkan\ndata BAN-PT" as UC_Sinkron
+  usecase "Memasangkan\nnama kampus" as UC_Pasang
+  usecase "Mengimpor ulang\ndata katalog" as UC_Impor
+  usecase "Mengatur aturan\nrekomendasi" as UC_Aturan
+  usecase "Mengelola data pengguna" as UC_Pengguna
+  usecase "Memberi kata\nsandi sementara" as UC_Sementara
+  usecase "Mengubah status /\njenjang akun" as UC_Status
+  usecase "Mengelola akun admin" as UC_Akun
+  usecase "Melihat catatan\naktivitas (audit)" as UC_Audit
+}
+
+' Asosiasi aktor
+Tamu --> UC_Land
+Tamu --> UC_Ref
+Siswa --> UC_Reg
+Tamu --> UC_Kat
+Siswa --> UC_Tes
+Siswa --> UC_Riw
+Siswa --> UC_Fav
+Siswa --> UC_Lang
+Siswa --> UC_Prof
+Siswa --> UC_Hasil
+SMP --> UC_HSMP
+SMA --> UC_HSMA
+MHS --> UC_HMHS
+Admin --> UC_Dash
+Admin --> UC_Sim
+Admin --> UC_Sunting
+Admin --> UC_Konten
+Admin --> UC_DataHasil
+Admin --> UC_Akred
+Admin --> UC_Impor
+Admin --> UC_Aturan
+Admin --> UC_Pengguna
+Admin --> UC_Akun
+Admin --> UC_Audit
+
+' Include ke Login
+UC_Tes ..> UC_Login : <<include>>
+UC_Riw ..> UC_Login : <<include>>
+UC_Fav ..> UC_Login : <<include>>
+UC_Lang ..> UC_Login : <<include>>
+UC_Prof ..> UC_Login : <<include>>
+UC_Hasil ..> UC_Login : <<include>>
+UC_Dash ..> UC_Login : <<include>>
+UC_Sim ..> UC_Login : <<include>>
+UC_Sunting ..> UC_Login : <<include>>
+UC_Konten ..> UC_Login : <<include>>
+UC_DataHasil ..> UC_Login : <<include>>
+UC_Akred ..> UC_Login : <<include>>
+UC_Impor ..> UC_Login : <<include>>
+UC_Aturan ..> UC_Login : <<include>>
+UC_Pengguna ..> UC_Login : <<include>>
+UC_Akun ..> UC_Login : <<include>>
+UC_Audit ..> UC_Login : <<include>>
+
+' Extend
+UC_Cari ..> UC_Kat : <<extend>>
+UC_Lupa ..> UC_Login : <<extend>>
+UC_Onb ..> UC_Login : <<extend>>\n[jenjang = mahasiswa]
+UC_Sandi ..> UC_Prof : <<extend>>
+UC_HapusAkun ..> UC_Prof : <<extend>>
+UC_PDF ..> UC_Hasil : <<extend>>
+UC_SimpanFav ..> UC_Hasil : <<extend>>
+UC_Ekspor ..> UC_DataHasil : <<extend>>
+UC_Sinkron ..> UC_Akred : <<extend>>
+UC_Pasang ..> UC_Akred : <<extend>>
+UC_Sementara ..> UC_Pengguna : <<extend>>
+UC_Status ..> UC_Pengguna : <<extend>>
+
+' Generalisasi hasil per jenjang
+UC_HSMP --|> UC_Hasil
+UC_HSMA --|> UC_Hasil
+UC_HMHS --|> UC_Hasil
+@enduml

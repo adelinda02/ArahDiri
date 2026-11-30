@@ -1,0 +1,278 @@
+@startuml ArahDiri_ClassDiagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+  ArrowColor black
+}
+
+class User {
+  - id: bigint (PK)
+  - name: varchar(80)
+  - username: varchar(40)
+  - email: varchar(254)
+  - phone: varchar(20)
+  - password: varchar
+  - role: varchar  (user/editor/admin/owner)
+  - level: varchar  (smp/sma_smk/mhs)
+  - is_active: boolean
+  - must_change_password: boolean
+  --
+  + profile(): StudentProfile
+  + testSessions(): TestSession[]
+  + favorites(): Favorite[]
+  + isAdmin(): boolean
+  + canEnterAdmin(): boolean
+  + latestResult(): TestResult
+}
+class StudentProfile {
+  - id: bigint (PK)
+  - user_id: bigint (FK)
+  - school_name: varchar
+  - current_program_offering_id: bigint (FK)
+  - current_semester: tinyint
+  - current_self_declared: boolean
+  - feels_mismatch: boolean
+  - avatar: varchar
+  - bio: varchar(160)
+  --
+  + user(): User
+  + currentProgram(): ProgramOffering
+}
+class Favorite {
+  - id: bigint (PK)
+  - user_id: bigint (FK)
+  - kind: varchar  (program/career/campus)
+  - target_id: varchar
+  --
+  + toggle(): void
+}
+class DevelopmentCheck {
+  - id: bigint (PK)
+  - user_id: bigint (FK)
+  - target_key: varchar
+  - custom_title: varchar
+  - category: varchar
+  - done: boolean
+  --
+  + toggle(): void
+}
+class AuditLog {
+  - id: bigint (PK)
+  - actor_id: bigint (FK)
+  - action: varchar
+  - subject_type: varchar
+  - subject_id: varchar
+  - meta: json
+  - created_at: timestamp
+  --
+  + record(action, actorId, ...): void
+}
+class ContentItem {
+  - id: bigint (PK)
+  - kind: varchar
+  - slug: varchar
+  - title: varchar
+  - body: text
+  - status: varchar
+  - version: int
+  - meta: json
+  - position: int
+  --
+  + bag(kind): array
+  + listOf(kind): array
+}
+class TestSession {
+  - id: uuid (PK)
+  - user_id: bigint (FK)
+  - level_at_test: varchar
+  - status: varchar (in_progress/completed/…)
+  - instrument_version: varchar
+  - current_item: tinyint
+  - started_at: timestamp
+  - completed_at: timestamp
+  --
+  + user(): User
+  + answers(): TestAnswer[]
+  + result(): TestResult
+  + recommendations(): Recommendation[]
+}
+class TestAnswer {
+  - id: bigint (PK)
+  - test_session_id: uuid (FK)
+  - item_no: tinyint  (1..50)
+  - value: tinyint  (1..5)
+  --
+  + answer(): void
+}
+class TestResult {
+  - id: bigint (PK)
+  - test_session_id: uuid (FK)
+  - score_r … score_c: smallint
+  - norm_r … norm_c: decimal(5,4)
+  - holland_code: char(3)
+  - scoring_version: varchar
+  --
+  + session(): TestSession
+}
+class Recommendation {
+  - id: bigint (PK)
+  - test_session_id: uuid (FK)
+  - kind: varchar
+  - rank: tinyint
+  - target_type: varchar
+  - target_id: varchar
+  - score: decimal(6,4)
+  - reason: json
+  - engine_version: varchar
+  --
+  + session(): TestSession
+  + campusPick(): RecommendationCampus
+}
+class UmbPromotion {
+  - id: bigint (PK)
+  - test_session_id: uuid (FK)
+  - recommendation_id: bigint (FK)
+  - program_offering_id: bigint (FK)
+  - match_type: varchar
+  - via_kbji_code: varchar
+  --
+  + offering(): ProgramOffering
+}
+class RecommendationCampus {
+  - id: bigint (PK)
+  - recommendation_id: bigint (FK)
+  - campus_id: bigint (FK)
+  - program_offering_id: bigint (FK)
+  - program_accreditation: json
+  - campus_accreditation: json
+  - status: varchar (ready/pending_accr.)
+  --
+  + campus(): Campus
+  + offering(): ProgramOffering
+}
+class Campus {
+  - id: bigint (PK)
+  - pt_code: varchar(6)
+  - name: varchar
+  - group: varchar
+  - ownership: varchar
+  - province: varchar
+  - city: varchar
+  - website: varchar
+  - is_state: boolean
+  - is_active: boolean
+  --
+  + offerings(): ProgramOffering[]
+  + accreditation(): Accreditation
+}
+class ProgramOffering {
+  - id: bigint (PK)
+  - campus_id: bigint (FK)
+  - program_family_id: bigint (FK)
+  - program_code: varchar
+  - original_name: varchar
+  - level: varchar
+  - field: varchar
+  - is_active: boolean
+  --
+  + campus(): Campus
+  + family(): ProgramFamily
+  + accreditation(): Accreditation
+}
+class Accreditation {
+  - id: bigint (PK)
+  - subject_type: varchar (campus/prodi)
+  - subject_id: bigint
+  - rating_raw: varchar
+  - rating_score: tinyint
+  - decree_no: varchar
+  - expires_at: date
+  - body: varchar
+  - fetched_at: timestamp
+  --
+  + subject(): Campus / ProgramOffering
+}
+class ProgramFamily {
+  - id: bigint (PK)
+  - key: varchar
+  - name: varchar
+  - level: varchar
+  - field: varchar
+  - riasec_r … riasec_c: decimal(4,2)
+  - holland_code: char(3)
+  - is_recommendable: boolean
+  - support_subjects: json
+  --
+  + offerings(): ProgramOffering[]
+  + jobLinks(): ProgramFamilyJob[]
+}
+class ProgramFamilyJob {
+  - id: bigint (PK)
+  - program_family_id: bigint (FK)
+  - kbji_code: varchar (FK)
+  - rank: tinyint
+  --
+  + family(): ProgramFamily
+  + job(): KbjiJob
+}
+class KbjiJob {
+  - code: varchar(10) (PK)
+  - title: varchar
+  - official_title: varchar
+  - subgroup_code: varchar
+  - major_group: char(1)
+  - description: text
+  - riasec_r … riasec_c: decimal(4,2)
+  - holland_code: char(3)
+  - mapping_status: varchar
+  - is_active: boolean
+  --
+}
+class SmkProgram {
+  - code: varchar(8) (PK)
+  - name: varchar
+  - field_code: varchar
+  - field_name: varchar
+  - riasec_r … riasec_c: decimal(4,2)
+  - holland_code: char(3)
+  - mapping_status: varchar
+  - next_keywords: text
+  --
+  + concentrations(): SmkConcentration[]
+}
+class SmkConcentration {
+  - code: varchar(10) (PK)
+  - smk_program_code: varchar (FK)
+  - name: varchar
+  - duration_years: tinyint
+  --
+}
+
+User "1" -- "0..*" Favorite
+User "1" -- "0..*" DevelopmentCheck
+User "0..1" -- "0..*" AuditLog
+User "1" *-- "0..1" StudentProfile
+User "1" -- "0..*" TestSession
+TestSession "1" *-- "1..50" TestAnswer
+TestSession "1" *-- "0..1" TestResult
+TestSession "1" *-- "0..*" Recommendation
+TestSession "1" -- "0..*" UmbPromotion
+Recommendation "1" *-- "0..1" RecommendationCampus
+Recommendation "1" -- "0..*" UmbPromotion
+Campus "0..1" -- "0..*" RecommendationCampus
+ProgramOffering "0..1" -- "0..*" RecommendationCampus
+ProgramOffering "1" -- "0..*" UmbPromotion
+ProgramOffering "0..1" -- "0..*" StudentProfile : prodi saat ini
+Campus "1" *-- "0..*" ProgramOffering
+Campus "1" -- "0..1" Accreditation
+ProgramOffering "1" -- "0..1" Accreditation
+ProgramFamily "0..1" -- "0..*" ProgramOffering
+ProgramFamily "1" *-- "1..*" ProgramFamilyJob
+KbjiJob "1" -- "0..*" ProgramFamilyJob
+SmkProgram "0..*" -- "0..*" KbjiJob : smk_program_jobs
+SmkProgram "1" *-- "1..*" SmkConcentration
+@enduml

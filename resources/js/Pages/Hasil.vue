@@ -205,8 +205,6 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
         <TabKarier v-else-if="tab === 'karir' && recs" :recs="recs" />
         <TabKampus v-else-if="tab === 'kampus' && recs" :recs="recs" />
 
-        <p v-if="recs" class="hasil-report-link">Rekomendasinya terasa tidak cocok denganmu? <button type="button" @click="reporting = true">Beri tahu kami</button></p>
-
         <div id="cp"></div>
     </div>
 
