@@ -2,16 +2,19 @@
 // Halaman hasil v14 (vHasil): header, tab, kartu 3 minat, radar, arti kombinasi, 6 dimensi, kelebihan/area.
 // Rekomendasi per jenjang (tab Jurusan/Karier/Kampus) masuk di Tahap 3.
 import { computed, ref } from 'vue';
-import { Head, router, useForm } from '@inertiajs/vue3';
+import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import Go from '../Components/Go.vue';
-import RadarChart from '../Components/RadarChart.vue';
-import CharactersModal from '../Components/CharactersModal.vue';
+import ResultBanner from '../Components/Hasil/ResultBanner.vue';
+import ResultTabs from '../Components/Hasil/ResultTabs.vue';
+import RiasecRadar from '../Components/Hasil/RiasecRadar.vue';
+import TopInterests from '../Components/Hasil/TopInterests.vue';
+import InterestCardModal from '../Components/Hasil/InterestCardModal.vue';
 import RecSummary from '../Components/Hasil/RecSummary.vue';
 import TabJurusan from '../Components/Hasil/TabJurusan.vue';
 import TabKarier from '../Components/Hasil/TabKarier.vue';
 import TabKampus from '../Components/Hasil/TabKampus.vue';
-import { ORDER, KARTU, DIM, ICON, artiKombinasi, pros, devAreas } from '../lib/riasec';
-import { toast } from '../lib/toast';
+import { ORDER, DIM, ICON, artiKombinasi, pros, devAreas, sortRiasec } from '../lib/riasec';
+import { getNickname, buildCardDescription } from '../config/interestNicknames';
 import Icon from '../Components/Icon.vue';
 
 const props = defineProps({
@@ -31,19 +34,48 @@ function sendReport() {
 }
 
 const tab = ref('ringkasan');
+// Tab awal dari ?tab (karier <-> karir internal).
+{
+    const q = new URLSearchParams(window.location.search);
+    let t0 = q.get('tab');
+    if (t0 === 'karier') t0 = 'karir';
+    if (t0 && ['ringkasan', 'jurusan', 'karir', 'kampus'].includes(t0)) tab.value = t0;
+}
 const startIdx = ref(0);
 function openTab(t, i = 0) {
     startIdx.value = i;
     tab.value = t;
-    document.querySelector('.hasil-pills-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const u = new URL(window.location.href);
+    u.searchParams.set('tab', t === 'karir' ? 'karier' : t);
+    window.history.pushState(window.history.state, '', u.pathname + u.search + u.hash);
+    document.querySelector('.result-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-const showChars = ref(false);
 // SMP dan mahasiswa tidak dipilihkan kampus: tab Kampus hanya untuk SMA/SMK.
 const tabs = computed(() => [['ringkasan', ' Ringkasan'], ['jurusan', props.recs?.level === 'mhs' ? ' Detail' : ' Jurusan'], ['karir', ' Karier'], ...(['smp', 'mhs'].includes(props.recs?.level) ? [] : [['kampus', ' Kampus']])]);
+const page = usePage();
 const R = computed(() => props.result);
-const top3 = computed(() => R.value?.rank.slice(0, 3) ?? []);
+// Urutan RIASEC dengan tie-break tunggal (dipakai banner, kartu minat, dimensi).
+const order = computed(() => (R.value ? sortRiasec(R.value.norm, R.value.raw) : []));
+const top3 = computed(() => order.value.slice(0, 3));
 const pct = (t) => Math.round((R.value.norm[t] ?? 0) * 100);
-const subtitle = computed(() => top3.value.map((t) => `${KARTU[t].name} (${pct(t)}%)`).join(' · '));
+
+// Julukan + kartu minat.
+const nickname = computed(() => getNickname(order.value));
+const cardDesc = computed(() => buildCardDescription(order.value));
+const cardOpen = ref(false);
+const userName = computed(() => page.props.auth?.user?.name ?? '');
+const userLevel = computed(() => page.props.auth?.user?.level_label ?? '');
+
+// Rekomendasi #1 untuk kotak "Cocok" di kartu minat (per jenjang, tanpa ubah data).
+const topRec = computed(() => {
+    const r = props.recs;
+    if (!r) return null;
+    const mk = (label, score) => (label ? { label, pct: Math.round((score ?? 0) * 100) } : null);
+    if (r.level === 'sma_smk' && r.programs?.length) return mk(r.programs[0].name, r.programs[0].score);
+    if (r.level === 'mhs' && r.careers?.length) return mk(r.careers[0].title, r.careers[0].score);
+    if (r.level === 'smp' && r.career_paths?.length) { const p = r.career_paths[0]; return mk(p.programs?.[0]?.name ?? p.sma?.name, p.score); }
+    return null;
+});
 // Nama 3 dimensi dominan, dirangkai "A, B, dan C" untuk panel Hasil Utama.
 const domSentence = computed(() => {
     const n = top3.value.map((t) => DIM[t].name);
@@ -55,15 +87,6 @@ const completedAt = computed(() => R.value?.completed_at
     : '');
 
 function restart() { router.visit('/tes'); }
-async function share() {
-    const text = `Halo! Saya baru saja mencoba asesmen minat bakat di ArahDiri dan mendapatkan profil minat ${R.value.code}. Coba tes minatmu sekarang!`;
-    const url = location.origin;
-    try {
-        if (navigator.share) return await navigator.share({ title: `Hasil Tes Minat ArahDiri (${R.value.code})`, text, url });
-        await navigator.clipboard.writeText(text + ' ' + url);
-        toast('Tautan hasil berhasil disalin ke clipboard!');
-    } catch (e) { /* dibatalkan */ }
-}
 function downloadPdf() { window.open(`/hasil/${R.value.session_id}/cetak`, '_blank', 'noopener'); }
 function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 </script>
@@ -83,69 +106,27 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
     </div>
 
     <div v-else class="hasil-mobile-frame">
-        <div class="hasil-top-header">
-            <Go href="/beranda" class="hasil-back-btn"><Icon name="chevron-left" :size="18" /><span>Beranda</span></Go>
-            <div style="text-align:center">
-                <div style="font-size:0.95rem;font-weight:800;color:var(--ink)">Rekomendasi Hasil Tes</div>
-                <div style="font-size:0.75rem;color:var(--muted);font-weight:600">Model RIASEC · {{ total }} Soal</div>
-            </div>
-            <div class="hasil-top-actions"><span class="hasil-header-badge">Kode: {{ R.code }}</span></div>
-        </div>
+                <ResultBanner :nickname="nickname" :order="order" :date="R.completed_at" @card="cardOpen = true" @restart="restart" />
 
-        <div class="hasil-pills-bar">
-            <button v-for="t in tabs" :key="t[0]" type="button" class="hasil-pill-btn" :class="{ active: tab === t[0] }" @click="tab = t[0]">{{ t[1] }}</button>
-        </div>
+        <ResultTabs v-model="tab" :tabs="tabs" />
 
         <template v-if="tab === 'ringkasan'">
-            <div class="kartu-bakat-container">
-                <div class="kartu-bakat-header-row">
-                    <div class="kartu-bakat-title-wrap">
-                        <div>
-                            <div class="kartu-bakat-eyebrow">HASIL TES MINAT RIASEC</div>
-                            <h2 class="kartu-bakat-main-title">Kenali tiga minat terkuatmu</h2>
-                            <p class="kartu-bakat-subtitle">Profil Minatmu: <b style="color:#204692">{{ R.code }}</b> ({{ subtitle }})</p>
-                        </div>
-                    </div>
-                    <div class="kartu-bakat-actions">
-                        <button type="button" class="btn-bakat-action btn-bakat-outline" @click="restart"><Icon name="refresh" :size="14" /><span>Ulangi Tes</span></button>
-                        <button type="button" class="btn-bakat-action btn-bakat-primary" @click="share">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></svg>
-                            <span>Bagikan</span>
-                        </button>
-                        <button type="button" class="btn-bakat-action btn-bakat-primary" title="Unduh Laporan Hasil Tes (PDF)" @click="downloadPdf"><span>Unduh PDF</span></button>
-                    </div>
-                </div>
-                <div class="kartu-bakat-grid">
-                    <div v-for="t in top3" :key="t" class="bakat-card-item">
-                        <div class="bakat-card-top">
-                            <div class="bakat-card-header-bar">
-                                <div class="bakat-badge-pill"><span>{{ KARTU[t].label }}</span></div>
-                                <div class="bakat-pct-badge" title="Tingkat Keselarasan Minat"><span>{{ pct(t) }}%</span></div>
-                            </div>
-                            <div class="bakat-card-img-wrap"><img :src="KARTU[t].img" :alt="KARTU[t].label" class="bakat-card-img"></div>
-                        </div>
-                        <div class="bakat-card-bottom">{{ KARTU[t].desc }}</div>
-                    </div>
-                </div>
-                <div class="kartu-bakat-footer">
-                    <button type="button" class="btn-lihat-semua-karakter" @click="showChars = true"><span>Lihat Semua Karakter Lainnya</span></button>
-                </div>
+            <div class="result-summary-grid">
+                <section class="rs-card">
+                    <h2 class="rs-card-title">Peta 6 dimensi minat</h2>
+                    <RiasecRadar :norm="R.norm" :raw="R.raw" :max="R.max" :code="R.code" />
+                </section>
+                <section class="rs-card">
+                    <h2 class="rs-card-title">Tiga minat terkuatmu</h2>
+                    <TopInterests :order="order" :norm="R.norm" :raw="R.raw" />
+                </section>
             </div>
 
-            <div class="hasil-riasec-card">
-                <div class="hasil-riasec-grid">
-                    <div class="hasil-radar-box">
-                        <div class="hasil-radar-svg-wrap"><RadarChart :norm="R.norm" :code="R.code" /></div>
-                        <div class="hasil-radar-footer-pill">Peta 6 dimensi minat</div>
-                    </div>
-                    <div class="hasil-arti-card" style="margin-top:0">
-                        <div class="hasil-arti-header"><h3 class="hasil-arti-title">Apa arti kombinasi minatmu?</h3></div>
-                        <p class="hasil-arti-paragraph">{{ arti }}</p>
-                        <div class="hasil-arti-disclaimer">Ini adalah gambaran kecenderungan minat, bukan batasan kemampuan atau penentu karier mutlak.</div>
-                    </div>
-                </div>
-                <button type="button" class="hasil-scroll-down-btn" aria-label="Lihat Rekomendasi Pilihan" @click="scrollToRec"><Icon name="arrow-down" :size="18" /></button>
-            </div>
+            <section class="rs-card rs-arti">
+                <h2 class="rs-card-title">Apa arti kombinasi minatmu?</h2>
+                <p class="rs-arti-text">{{ arti }}</p>
+                <p class="rs-arti-note">Ini gambaran kecenderungan minat, bukan batasan kemampuan atau penentu karier mutlak.</p>
+            </section>
 
             <section class="ad-dimensions">
                 <div class="ad-section-heading">
@@ -205,9 +186,14 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
         <TabKarier v-else-if="tab === 'karir' && recs" :recs="recs" />
         <TabKampus v-else-if="tab === 'kampus' && recs" :recs="recs" />
 
+        <div v-if="recs" class="hasil-foot-actions">
+            <button type="button" class="hasil-pdf-link" @click="downloadPdf"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>Unduh laporan PDF</button>
+        </div>
         <p v-if="recs" class="hasil-report-link">Rekomendasinya terasa tidak cocok denganmu? <button type="button" @click="reporting = true">Beri tahu kami</button></p>
 
         <div id="cp"></div>
+
+        <InterestCardModal v-if="R" :open="cardOpen" :nickname="nickname" :name="userName" :level="userLevel" :order="order" :description="cardDesc" :code="R.code" :rec="topRec" @close="cardOpen = false" />
     </div>
 
     <Teleport to="body">
@@ -237,6 +223,4 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
             </div>
         </div>
     </Teleport>
-
-    <CharactersModal v-if="showChars" :norm="R.norm" :top3="top3" @close="showChars = false" />
 </template>

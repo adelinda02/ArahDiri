@@ -96,3 +96,43 @@ export const devAreas = (top3) => top3.map((t) => ({ title: DEV[t][0], desc: DEV
 
 /** ['I','S'] → "Investigatif + Sosial" (alasan kecocokan prodi). */
 export const becauseText = (letters = []) => letters.map((t) => DIM[t]?.name ?? t).join(' + ');
+
+
+// ---------------------------------------------------------------------------
+// Warna RIASEC terpusat (dipakai di radar, kartu minat, bar, dan PDF).
+// CSS variables padanannya ada di resources/css/v2.css (--ri-*-tile/ink/accent).
+export const RIASEC_COLORS = {
+    R: { tile: '#FAECE7', ink: '#712B13', accent: '#D85A30' },
+    I: { tile: '#EEEDFE', ink: '#3C3489', accent: '#7F77DD' },
+    A: { tile: '#FBEAF0', ink: '#72243E', accent: '#D4537E' },
+    S: { tile: '#E1F5EE', ink: '#085041', accent: '#1D9E75' },
+    E: { tile: '#FAEEDA', ink: '#633806', accent: '#BA7517' },
+    C: { tile: '#E6F1FB', ink: '#0C447C', accent: '#185FA5' },
+};
+
+// Deskripsi 1 kalimat per tipe (sapaan "kamu") untuk kartu "Tiga minat terkuatmu".
+export const RIASEC_BLURB = {
+    R: 'Suka aksi nyata dan kerja di lapangan.',
+    I: 'Senang menganalisis dan memecahkan masalah.',
+    A: 'Suka berkreasi dan mengekspresikan ide.',
+    S: 'Senang membantu dan bekerja bersama orang.',
+    E: 'Berani memimpin dan meyakinkan orang.',
+    C: 'Teliti, rapi, suka sistem yang teratur.',
+};
+
+/**
+ * Urutan RIASEC dengan aturan tie-break tunggal yang dipakai di seluruh web
+ * (banner, kartu minat, PDF): persentase lebih tinggi -> skor mentah lebih tinggi
+ * -> urutan baku R-I-A-S-E-C. `norm` = skor 0..1 per huruf; `raw` opsional.
+ */
+export function sortRiasec(norm = {}, raw = {}) {
+    return [...ORDER].sort((a, b) => {
+        const pa = Math.round((norm[a] ?? 0) * 100);
+        const pb = Math.round((norm[b] ?? 0) * 100);
+        if (pb !== pa) return pb - pa;
+        const ra = raw[a] ?? 0;
+        const rb = raw[b] ?? 0;
+        if (rb !== ra) return rb - ra;
+        return ORDER.indexOf(a) - ORDER.indexOf(b);
+    });
+}
