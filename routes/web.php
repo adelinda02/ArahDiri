@@ -47,7 +47,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/masuk', [LoginController::class, 'create'])->name('login');
     Route::post('/masuk', [LoginController::class, 'store'])->middleware('throttle:login');
     Route::get('/daftar', [RegisterController::class, 'create'])->name('daftar');
-    Route::post('/daftar', [RegisterController::class, 'store'])->middleware('throttle:register');
+    Route::post('/daftar', [RegisterController::class, 'store']);
 
     // Lupa kata sandi: email → kode 6 digit → kata sandi baru.
     Route::get('/lupa-sandi', [PasswordResetController::class, 'create'])->name('lupa-sandi');

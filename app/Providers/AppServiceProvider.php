@@ -52,7 +52,6 @@ class AppServiceProvider extends ServiceProvider
                 Limit::perMinute(20)->by($request->ip()),
             ];
         });
-        RateLimiter::for('register', fn (Request $request) => Limit::perHour(10)->by($request->ip()));
         // Lupa kata sandi: batasi permintaan kode per IP; salah kode per email diatur di PasswordResetController.
         RateLimiter::for('password-reset', fn (Request $request) => [
             Limit::perMinute(3)->by('pr:'.$request->ip()),
