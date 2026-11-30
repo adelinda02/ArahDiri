@@ -1275,8 +1275,8 @@ a.ed-project, .v2-explore-grid > a, .v2-shortcuts > a { color: inherit; text-dec
 /* ===== Katalog Program Keahlian SMK: saringan bidang + referensi pekerjaan ===== */
 .smk-filter { margin: 24px 0 8px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px #0b3c5d0d; display: grid; gap: 12px; }
 .smk-filter input { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; }
-.smk-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-.smk-chips button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.smk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.smk-chips button { flex: 0 1 auto; display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .smk-chips button span { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); }
 .smk-chips button:hover { border-color: #1d70b8; }
 .smk-chips button.on { background: #0b3c5d; border-color: #0b3c5d; color: #fff; }
@@ -1298,4 +1298,5 @@ a.ed-project, .v2-explore-grid > a, .v2-shortcuts > a { color: inherit; text-dec
 @media (max-width: 600px) {
     .smk-filter { padding: 10px; border-radius: 12px; }
     .smk-card .smk-job, .smk-chips button { font-size: 13.5px; }
+    .smk-chips button { white-space: normal; text-align: left; }
 }
