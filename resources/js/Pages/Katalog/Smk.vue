@@ -4,11 +4,13 @@
 import { computed, ref, watch } from 'vue';
 import { Head } from '@inertiajs/vue3';
 import BackBar from '../../Components/BackBar.vue';
-import Go from '../../Components/Go.vue';
 import LineIcon from '../../Components/Hasil/LineIcon.vue';
 import { getCategoryStyle, categoryVars } from '../../config/categoryStyle';
+import { openDetail, seedSmkFields } from '../../lib/detailModal';
 
 const props = defineProps({ fields: Array });
+// Modal detail program SMK (?smk=kode) memakai daftar yang sudah ada di halaman ini.
+seedSmkFields(props.fields);
 
 const fieldList = computed(() => props.fields ?? []);
 const bidang = ref(fieldList.value[0]?.name ?? null); // null = semua bidang
@@ -72,7 +74,7 @@ watch(bidang, () => document.querySelector('.smk-results')?.scrollIntoView({ blo
                         <div v-if="p.careers.length" class="smk-jobs">
                             <span class="smk-jobs-label">Referensi pekerjaan</span>
                             <ul>
-                                <li v-for="c in p.careers" :key="c.id"><Go :href="`/karier/${c.id}`" class="smk-job">{{ c.title }}</Go></li>
+                                <li v-for="c in p.careers" :key="c.id"><button type="button" class="smk-job" :aria-label="`Lihat detail karier ${c.title}`" @click="openDetail({ type: 'karier', id: c.id, title: c.title })">{{ c.title }}</button></li>
                             </ul>
                         </div>
                     </article>

@@ -8,6 +8,7 @@ import TopSearch from '../Components/TopSearch.vue';
 import SplashScreen from '../Components/SplashScreen.vue';
 import AccountMenu from '../Components/AccountMenu.vue';
 import SiteFooter from '../Components/SiteFooter.vue';
+import DetailModalHost from '../Components/Detail/DetailModalHost.vue';
 import { VIEW_URL, homeUrl } from '../lib/routes';
 import { toast } from '../lib/toast';
 
@@ -117,6 +118,7 @@ onBeforeUnmount(() => document.documentElement.classList.remove('has-bottom-nav'
     </main>
 
     <SiteFooter />
+    <DetailModalHost />
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <nav class="bottom-nav-bar" id="bottom-nav-bar" aria-label="Navigasi Bawah" :style="{ display: hideBottomNav ? 'none' : 'block' }">

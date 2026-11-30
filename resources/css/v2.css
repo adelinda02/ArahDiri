@@ -1744,3 +1744,85 @@ main#app { padding-bottom: 40px; }
     .site-foot-legal { margin-top: 28px; }
 }
 .pf-page.profile-page-wrap { padding-bottom: 0; }
+
+/* =====================================================================
+ * MODAL DETAIL GLOBAL (Components/Detail/*) — karier, jurusan, kampus, program SMK
+ * Tombol utama #1D70B8 (putih di atasnya 5.2:1).
+ * ===================================================================== */
+.dm-backdrop { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(7, 15, 31, .55); animation: dmFade .15s ease; }
+.dm-dialog { position: relative; display: flex; flex-direction: column; width: min(560px, 100%); max-height: 85vh; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -18px rgba(7, 15, 31, .45); overflow: hidden; animation: dmPop .18s ease; }
+@keyframes dmFade { from { opacity: 0; } }
+@keyframes dmPop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .dm-backdrop, .dm-dialog { animation: none; } }
+.dm-head { padding: 16px 24px 10px; flex: none; }
+.dm-head-row { display: flex; align-items: center; justify-content: space-between; min-height: 36px; }
+.dm-back { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border: 0; border-radius: 8px; background: transparent; color: #1D70B8; font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
+.dm-back:hover { background: var(--accent-soft); }
+.dm-back .arah-line-icon, .dm-close .arah-line-icon { width: 18px; height: 18px; }
+.dm-close { margin-left: auto; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.dm-close:hover { background: var(--accent-soft); color: var(--ink); }
+.dm-kind { display: block; margin-top: 2px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.dm-dialog .dm-title { margin: 4px 0 0; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.25; outline: none; overflow-wrap: anywhere; }
+.dm-dialog .dm-meta { margin: 8px 0 0; color: var(--ink-secondary); font-size: .92rem; }
+.dm-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dm-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; line-height: 1.4; }
+.dm-badge--fit { background: #dcfce7; color: #166534; }
+.dm-badge--fit.dm-tone-mid { background: #fef3c7; color: #92400e; }
+.dm-badge--fit.dm-tone-low { background: #fee2e2; color: #991b1b; }
+.dm-badge--from { background: var(--accent-soft); color: var(--ink); }
+.dm-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 18px; }
+.dm-content h3 { margin: 18px 0 8px; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; }
+.dm-dialog .dm-text { margin: 0 0 8px; color: var(--ink-secondary); line-height: 1.65; font-size: .95rem; }
+.dm-dialog .dm-small { margin: 6px 0; color: var(--muted); font-size: .84rem; }
+.dm-dialog .dm-notice { margin: 10px 0 4px; padding: 10px 14px; border-left: 3px solid #1D70B8; border-radius: 6px; background: var(--accent-soft); color: var(--ink-secondary); font-size: .88rem; line-height: 1.5; }
+.dm-ext { color: #1D70B8; font-weight: 700; }
+.dm-list { margin: 0; padding-left: 20px; color: var(--ink-secondary); line-height: 1.7; font-size: .93rem; }
+.dm-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dm-bars li { display: grid; grid-template-columns: 110px 1fr 44px; align-items: center; gap: 12px; margin: 0; font-size: .93rem; color: var(--ink); }
+.dm-bar-track { height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.dm-bar-track i { display: block; height: 100%; border-radius: inherit; background: #1D70B8; }
+.dm-bar-pct { text-align: right; color: #1D70B8; font-weight: 700; }
+.dm-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dm-row { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.dm-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dm-row-text b { color: var(--ink); font-size: .93rem; font-weight: 700; overflow-wrap: anywhere; }
+.dm-row-text small { color: var(--muted); font-size: .8rem; }
+.dm-row-btn { flex: none; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: #1D70B8; font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; }
+.dm-row-btn:hover { background: var(--accent-soft); border-color: #1D70B8; }
+.dm-state { padding: 26px 0 10px; text-align: center; }
+.dm-state p { margin: 0 0 14px; color: var(--ink-secondary); }
+.dm-skeleton { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.dm-sk { display: block; height: 14px; width: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--surface-2) 0%, var(--line-light, #e4eff8) 50%, var(--surface-2) 100%); background-size: 200% 100%; animation: dmShimmer 1.2s linear infinite; }
+.dm-sk--pill { width: 45%; height: 26px; border-radius: 999px; }
+.dm-sk--bar { height: 10px; }
+@keyframes dmShimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .dm-sk { animation: none; } }
+.dm-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 14px 24px 18px; border-top: 1px solid var(--line); background: var(--surface); }
+.dm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 10px; font: inherit; font-weight: 700; font-size: .92rem; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; }
+.dm-btn .arah-line-icon { width: 16px; height: 16px; }
+.dm-btn--primary { background: #1D70B8; border-color: #1D70B8; color: #fff; }
+.dm-btn--primary:hover { background: #204692; border-color: #204692; color: #fff; }
+.dm-btn--secondary { background: transparent; border-color: var(--line); color: #1D70B8; }
+.dm-btn--secondary:hover { border-color: #1D70B8; background: var(--accent-soft); }
+.dm-dialog :is(button, a):focus-visible { outline: 3px solid #5AA9E6; outline-offset: 2px; }
+
+:root[data-theme="dark"] .dm-backdrop { background: rgba(0, 0, 0, .65); }
+:root[data-theme="dark"] .dm-back, :root[data-theme="dark"] .dm-ext, :root[data-theme="dark"] .dm-row-btn, :root[data-theme="dark"] .dm-btn--secondary, :root[data-theme="dark"] .dm-bar-pct { color: #8cc4ef; }
+:root[data-theme="dark"] .dm-bar-track i { background: #5AA9E6; }
+:root[data-theme="dark"] .dm-badge--fit { background: rgba(34, 197, 94, .16); color: #86efac; }
+:root[data-theme="dark"] .dm-badge--fit.dm-tone-mid { background: rgba(245, 158, 11, .16); color: #fcd34d; }
+:root[data-theme="dark"] .dm-badge--fit.dm-tone-low { background: rgba(239, 68, 68, .16); color: #fca5a5; }
+
+@media (max-width: 767px) {
+    .dm-backdrop { align-items: flex-end; padding: 0; }
+    .dm-dialog { width: 100%; max-height: calc(100dvh - 16px); border-radius: 18px 18px 0 0; border-bottom: 0; }
+    .dm-head { padding: 12px 18px 8px; }
+    .dm-body { padding: 4px 18px 16px; }
+    .dm-foot { position: sticky; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .dm-foot .dm-btn { flex: 1 1 100%; }
+    .dm-bars li { grid-template-columns: 96px 1fr 40px; gap: 10px; }
+}
+/* Tombol pemicu yang dulu berupa link ke katalog — tampil seperti link. */
+.dm-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: #1D70B8; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.dm-trigger:hover { text-decoration: underline; }
+:root[data-theme="dark"] .dm-trigger { color: #8cc4ef; }

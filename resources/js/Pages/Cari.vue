@@ -1,9 +1,11 @@
 <script setup>
 // Hasil pencarian lengkap dari kotak cari header.
 import { Head } from '@inertiajs/vue3';
-import Go from '../Components/Go.vue';
+import { openDetail, parseDetailUrl } from '../lib/detailModal';
 
 defineProps({ q: { type: String, default: '' }, results: { type: Object, required: true } });
+const LABEL = { programs: 'jurusan', careers: 'karier', campuses: 'kampus' };
+const detail = (it) => { const d = parseDetailUrl(it.url); if (d) openDetail({ ...d, title: it.name }); };
 </script>
 
 <template>
@@ -19,10 +21,10 @@ defineProps({ q: { type: String, default: '' }, results: { type: Object, require
         <div v-for="sec in [['programs', 'Jurusan Kuliah'], ['careers', 'Karier & Profesi'], ['campuses', 'Kampus']]" :key="sec[0]" class="search-section" style="margin-bottom:24px">
             <template v-if="results[sec[0]].length">
                 <div class="search-sec-title">{{ sec[1] }} ({{ results[sec[0]].length }})</div>
-                <Go v-for="it in results[sec[0]]" :key="it.key ?? it.code" :href="it.url" class="search-item">
+                <button v-for="it in results[sec[0]]" :key="it.key ?? it.code" type="button" class="search-item" :aria-label="`Lihat detail ${LABEL[sec[0]]} ${it.name}`" @click="detail(it)">
                     <div class="search-item-info"><span class="search-item-title">{{ it.name }}</span><span class="search-item-sub">{{ it.sub }}</span></div>
                     <span class="search-item-tag">{{ it.tag ?? 'Profesi' }}</span>
-                </Go>
+                </button>
             </template>
         </div>
     </div>

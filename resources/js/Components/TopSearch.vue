@@ -3,6 +3,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { router } from '@inertiajs/vue3';
 import Icon from './Icon.vue';
+import { openDetail, parseDetailUrl } from '../lib/detailModal';
 
 const POPULAR = ['Informatika', 'Kedokteran', 'DKV', 'Teknik Komputer', 'UI', 'ITB', 'Psikologi', 'Software Engineer'];
 const q = ref('');
@@ -37,7 +38,13 @@ function submit() {
     open.value = false;
     router.visit('/cari?q=' + encodeURIComponent(term));
 }
-function go(url) { open.value = false; router.visit(url); }
+// Saran jurusan/karier/kampus membuka modal detail di halaman ini; selain itu tetap berpindah halaman.
+function go(url, title) {
+    open.value = false;
+    const d = parseDetailUrl(url);
+    if (d) openDetail({ ...d, title });
+    else router.visit(url);
+}
 function onDoc(e) { if (wrap.value && !wrap.value.contains(e.target)) open.value = false; }
 onMounted(() => document.addEventListener('click', onDoc));
 onBeforeUnmount(() => document.removeEventListener('click', onDoc));
@@ -72,21 +79,21 @@ const total = () => res.value.programs.length + res.value.careers.length + res.v
             <template v-else>
                 <div v-if="res.programs.length" class="search-section">
                     <div class="search-sec-title"> Jurusan Kuliah ({{ res.programs.length }})</div>
-                    <button v-for="m in res.programs" :key="m.key" type="button" class="search-item" @click="go(m.url)">
+                    <button v-for="m in res.programs" :key="m.key" type="button" class="search-item" @click="go(m.url, m.name)">
                         <div class="search-item-info"><span class="search-item-title">{{ m.name }}</span><span class="search-item-sub">{{ m.sub }}</span></div>
                         <span class="search-item-tag">{{ m.tag }}</span>
                     </button>
                 </div>
                 <div v-if="res.careers.length" class="search-section">
                     <div class="search-sec-title"> Karier &amp; Profesi ({{ res.careers.length }})</div>
-                    <button v-for="c in res.careers" :key="c.code" type="button" class="search-item" @click="go(c.url)">
+                    <button v-for="c in res.careers" :key="c.code" type="button" class="search-item" @click="go(c.url, c.name)">
                         <div class="search-item-info"><span class="search-item-title">{{ c.name }}</span><span class="search-item-sub">{{ c.sub }}</span></div>
                         <span class="search-item-tag">Profesi</span>
                     </button>
                 </div>
                 <div v-if="res.campuses.length" class="search-section">
                     <div class="search-sec-title"> Kampus ({{ res.campuses.length }})</div>
-                    <button v-for="c in res.campuses" :key="c.code" type="button" class="search-item" @click="go(c.url)">
+                    <button v-for="c in res.campuses" :key="c.code" type="button" class="search-item" @click="go(c.url, c.name)">
                         <div class="search-item-info"><span class="search-item-title">{{ c.name }}</span><span class="search-item-sub">{{ c.sub }}</span></div>
                         <span class="search-item-tag">{{ c.tag }}</span>
                     </button>

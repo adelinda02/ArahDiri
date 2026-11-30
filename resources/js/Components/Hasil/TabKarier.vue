@@ -6,6 +6,7 @@ import LineIcon from './LineIcon.vue';
 import { fitLabel, neutralFit, zoneText, KIND_ICON } from '../../lib/format';
 import { becauseText } from '../../lib/riasec';
 import Icon from '../Icon.vue';
+import { openDetail } from '../../lib/detailModal';
 
 const props = defineProps({ recs: { type: Object, required: true } });
 // Mahasiswa yang suka jurusannya: angka kecocokan tanpa label "kurang cocok".
@@ -26,13 +27,16 @@ const groups = computed(() => {
         const ya = r.current?.feels_mismatch;
         g.push({
             title: ya ? 'Karier yang paling cocok dengan minatmu' : `Profesi dari jurusan ${r.current?.name ?? 'mu'} yang paling cocok`,
-            items: (r.careers ?? []).map((c) => card(c, { via: ya && c.programs?.length ? 'Jurusan yang sejalan: ' + c.programs.map((p) => p.name).join(', ') : null })),
+            items: (r.careers ?? []).map((c) => card(c, { via: ya && c.programs?.length ? 'Jurusan yang sejalan: ' + c.programs.map((p) => p.name).join(', ') : null, from: ya ? null : r.current?.name })),
         });
     } else if (r.level === 'sma_smk') {
-        r.programs.forEach((p) => g.push({ title: `Dari jurusan ${p.name} (${p.level})`, items: (p.careers ?? []).map((c) => card(c)) }));
+        r.programs.forEach((p) => g.push({ title: `Dari jurusan ${p.name} (${p.level})`, items: (p.careers ?? []).map((c) => card(c, { from: p.name })) }));
     }
     return g.filter((x) => x.items.length);
 });
+
+// Detail karier di modal halaman ini, dengan label kecocokan dan asal jurusan (bila ada).
+const detail = (c) => openDetail({ type: 'karier', id: c.code, title: c.title, context: { fit: c.score != null ? badge(c.score) : null, fromMajor: c.from ?? null } });
 
 // Ikon garis untuk tampilan (judul grup mengikuti jenisnya: jurusan untuk SMA/SMK, profesi untuk lainnya).
 const groupIcon = computed(() => (props.recs.level === 'sma_smk' ? KIND_ICON.majors : KIND_ICON.careers));
@@ -74,7 +78,7 @@ const UI_ICON = {
                         <span v-if="c.zone" class="rk-foot-item rk-foot-edu"><LineIcon :paths="UI_ICON.edu" /><span>Pendidikan: <b>{{ c.zone }}</b></span></span>
                         <span class="rk-foot-item rk-foot-code">
                             <LineIcon :paths="UI_ICON.book" />
-                            <span class="rk-code-text"><span>KBJI {{ c.code }}</span><Go :href="'/karier/' + c.code" class="rk-link">Lihat di katalog <Icon name="arrow-right" :size="14" /></Go></span>
+                            <span class="rk-code-text"><span>KBJI {{ c.code }}</span><button type="button" class="rk-link dm-trigger" :aria-label="`Lihat detail karier ${c.title}`" @click="detail(c)">Lihat detail karier <Icon name="arrow-right" :size="14" /></button></span>
                         </span>
                     </div>
                 </article>

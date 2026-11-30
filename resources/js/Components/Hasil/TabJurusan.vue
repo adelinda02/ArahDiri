@@ -6,6 +6,7 @@ import { DIM, ICON as DIM_ICON, becauseText } from '../../lib/riasec';
 import Go from '../Go.vue';
 import LineIcon from './LineIcon.vue';
 import Icon from '../Icon.vue';
+import { openDetail } from '../../lib/detailModal';
 
 const props = defineProps({ recs: { type: Object, required: true }, start: { type: Number, default: 0 } });
 
@@ -25,6 +26,9 @@ const scroll = (dir) => row.value?.scrollBy({ left: (dir < 0 ? -1 : 1) * Math.ma
 const SMK_VIA = { career: 'Lulusannya bekerja di bidang profesi ini', program: 'Sejalan dengan prodi lanjutannya' };
 
 const fit = (s) => fitLabel(s);
+
+// Detail di modal halaman ini (karier, jurusan, kampus, program SMK), tidak pindah ke katalog.
+const show = (type, id, title, fitInfo = null, fromMajor = null) => openDetail({ type, id, title, context: { fit: fitInfo, fromMajor } });
 
 // Mahasiswa: jurusan sekarang dan jawaban "merasa salah jurusan?".
 const now = computed(() => props.recs.current);
@@ -78,7 +82,7 @@ const UI_ICON = {
 
             <details v-if="cur.data.description" class="acc-card rec-acc" open>
                 <summary><span class="acc-title-wrap"><span class="acc-title">Apa yang dikerjakan {{ cur.data.title }}?</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
-                <div class="acc-body"><p>{{ cur.data.description }}</p><p style="margin-top:8px"><Go :href="'/karier/' + cur.data.id">Lihat di katalog karier <Icon name="arrow-right" :size="14" /></Go></p></div>
+                <div class="acc-body"><p>{{ cur.data.description }}</p><p style="margin-top:8px"><button type="button" class="dm-trigger" @click="show('karier', cur.data.id, cur.data.title, cur.data.score != null ? (cur.type === 'mhsCareer' ? mFit(cur.data.score) : fit(cur.data.score)) : null, cur.type === 'mhsCareer' && !now?.feels_mismatch ? now?.name : null)">Lihat detail karier <Icon name="arrow-right" :size="14" /></button></p></div>
             </details>
 
             <!-- YA: jurusan yang sejalan dengan karier ini, tanpa kampus -->
@@ -93,7 +97,7 @@ const UI_ICON = {
                                 <template v-if="p.field">Bidang {{ p.field }}. </template>
                                 Dibuka di {{ p.offerings_count }} kampus di Indonesia.
                             </p>
-                            <small><template v-if="p.subjects?.length">Mapel pendukung: {{ p.subjects.join(', ') }} · </template><Go :href="'/jurusan/' + p.id">lihat di katalog jurusan <Icon name="arrow-right" :size="14" /></Go></small>
+                            <small><template v-if="p.subjects?.length">Mapel pendukung: {{ p.subjects.join(', ') }} · </template><button type="button" class="dm-trigger" :aria-label="`Lihat detail jurusan ${p.name}`" @click="show('jurusan', p.id, p.name, p.score != null ? fit(p.score) : null)">lihat detail jurusan <Icon name="arrow-right" :size="14" /></button></small>
                         </li>
                     </ul>
                 </div>
@@ -133,7 +137,7 @@ const UI_ICON = {
             </div>
             <details v-if="cur.data.description" class="acc-card rec-acc" open>
                 <summary><span class="acc-title-wrap"><span class="acc-title">Apa yang dikerjakan {{ cur.data.title }}?</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
-                <div class="acc-body"><p>{{ cur.data.description }}</p><p style="margin-top:8px"><Go :href="'/karier/' + cur.data.id">Lihat di katalog karier <Icon name="arrow-right" :size="14" /></Go></p></div>
+                <div class="acc-body"><p>{{ cur.data.description }}</p><p style="margin-top:8px"><button type="button" class="dm-trigger" @click="show('karier', cur.data.id, cur.data.title, cur.data.score != null ? (cur.type === 'mhsCareer' ? mFit(cur.data.score) : fit(cur.data.score)) : null, cur.type === 'mhsCareer' && !now?.feels_mismatch ? now?.name : null)">Lihat detail karier <Icon name="arrow-right" :size="14" /></button></p></div>
             </details>
             <details class="acc-card rec-acc" open>
                 <summary><span class="acc-title-wrap"><span class="acc-title">Langkah 1 · SMA arah {{ cur.data.sma.name }}</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
@@ -149,7 +153,7 @@ const UI_ICON = {
                 <div class="acc-body">
                     <ul v-if="cur.data.smk.length" class="klist rec-next">
                         <li v-for="k in cur.data.smk" :key="k.code">
-                            <b>{{ k.name }}</b> · {{ k.field }}<br>
+                            <b>{{ k.name }}</b> · {{ k.field }} · <button type="button" class="dm-trigger" :aria-label="`Lihat detail program SMK ${k.name}`" @click="show('smk', k.code, k.name)">Lihat detail program SMK <Icon name="arrow-right" :size="14" /></button><br>
                             <span>{{ SMK_VIA[k.via] }}<template v-if="k.concentrations.length">. Konsentrasi: {{ k.concentrations.join(', ') }}</template></span>
                         </li>
                     </ul>
@@ -163,7 +167,7 @@ const UI_ICON = {
                     <ul class="klist rec-next">
                         <li v-for="p in cur.data.programs" :key="p.id">
                             <b>{{ p.name }}</b> ({{ p.level }}) · {{ fit(p.score).label.toLowerCase() }} {{ fit(p.score).pct }}%<br>
-                            <span><template v-if="p.subjects.length">Mapel pendukung SNBP<template v-if="recs.snbp?.source"> ({{ recs.snbp.source }})</template>: {{ p.subjects.join(' dan/atau ') }} · </template>dibuka di {{ p.offerings_count }} kampus · <Go :href="'/jurusan/' + p.id">lihat kampus <Icon name="arrow-right" :size="14" /></Go></span>
+                            <span><template v-if="p.subjects.length">Mapel pendukung SNBP<template v-if="recs.snbp?.source"> ({{ recs.snbp.source }})</template>: {{ p.subjects.join(' dan/atau ') }} · </template>dibuka di {{ p.offerings_count }} kampus · <button type="button" class="dm-trigger" :aria-label="`Lihat detail jurusan ${p.name}`" @click="show('jurusan', p.id, p.name, p.score != null ? fit(p.score) : null)">lihat detail jurusan &amp; kampus <Icon name="arrow-right" :size="14" /></button></span>
                         </li>
                     </ul>
                     <p style="margin-top:10px">Kampus belum perlu dipilih sekarang; daftar kampus dan akreditasinya ada di katalog jurusan.</p>
@@ -243,7 +247,7 @@ const UI_ICON = {
                             <div class="rd-career-meta">
                                 <span>KBJI {{ c.code }}</span>
                                 <small v-if="zoneText(c.zone_min, c.zone_max)">{{ zoneText(c.zone_min, c.zone_max) }}</small>
-                                <Go :href="'/karier/' + c.code" class="rd-link">Katalog karier <Icon name="arrow-right" :size="14" /></Go>
+                                <button type="button" class="rd-link dm-trigger" :aria-label="`Lihat detail karier ${c.title}`" @click="show('karier', c.code, c.title, c.score != null ? fit(c.score) : null, cur.data.name)">Lihat detail karier <Icon name="arrow-right" :size="14" /></button>
                             </div>
                             <span v-if="c.score != null" class="fit-badge rd-career-fit" :class="'fit-' + fit(c.score).tone" title="Kecocokan dengan minatmu">{{ fit(c.score).pct }}%</span>
                         </li>
@@ -264,6 +268,7 @@ const UI_ICON = {
                             <span class="rd-title-icon rd-campus-icon"><LineIcon :paths="KIND_ICON.majors" /></span>
                             <div>
                                 <h3>{{ cur.data.campus.name }}</h3>
+                                <button v-if="cur.data.campus.pt_code" type="button" class="dm-trigger" :aria-label="`Lihat detail kampus ${cur.data.campus.name}`" @click="show('kampus', cur.data.campus.pt_code, cur.data.campus.name)">Lihat detail kampus <Icon name="arrow-right" :size="14" /></button>
                                 <p class="rd-campus-place"><LineIcon :paths="UI_ICON.pin" />{{ ownershipLabel(cur.data.campus) }}<template v-if="campusPlace(cur.data.campus)"> · {{ campusPlace(cur.data.campus) }}</template></p>
                                 <p v-if="cur.data.campus.website" class="rd-campus-site"><a :href="siteUrl(cur.data.campus.website)" target="_blank" rel="noopener">Situs resmi kampus <Icon name="arrow-up-right" :size="14" /></a></p>
                             </div>
@@ -280,12 +285,12 @@ const UI_ICON = {
                         <p class="rx-steps-title">Kampus lain yang juga membuka prodi ini</p>
                         <ul class="rx-alt-campus">
                             <li v-for="c in cur.data.alt_campuses" :key="c.campus_id">
-                                <div><b>{{ c.name }}</b><br><small>{{ campusShort(c) }}<template v-if="c.program_expires"> · berlaku s.d. {{ tanggal(c.program_expires) }}</template></small></div>
+                                <div><button v-if="c.pt_code" type="button" class="dm-trigger" :aria-label="`Lihat detail kampus ${c.name}`" @click="show('kampus', c.pt_code, c.name)">{{ c.name }}</button><b v-else>{{ c.name }}</b><br><small>{{ campusShort(c) }}<template v-if="c.program_expires"> · berlaku s.d. {{ tanggal(c.program_expires) }}</template></small></div>
                                 <span class="rx-acc-chip">{{ c.program_rating ? 'Prodi ' + c.program_rating : 'Belum diverifikasi' }}</span>
                             </li>
                         </ul>
                     </template>
-                    <Go :href="'/jurusan/' + cur.data.id" class="rd-all-btn">Lihat semua {{ cur.data.offerings_count || '' }} kampus yang membuka prodi ini <Icon name="arrow-right" :size="14" /></Go>
+                    <button type="button" class="rd-all-btn" @click="show('jurusan', cur.data.id, cur.data.name, cur.data.score != null ? fit(cur.data.score) : null)">Lihat semua {{ cur.data.offerings_count || '' }} kampus yang membuka prodi ini <Icon name="arrow-right" :size="14" /></button>
                 </div>
             </details>
 

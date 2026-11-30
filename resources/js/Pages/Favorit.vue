@@ -6,9 +6,14 @@ import Go from '../Components/Go.vue';
 import LineIcon from '../Components/Hasil/LineIcon.vue';
 import { KIND_ICON } from '../lib/format';
 import Icon from '../Components/Icon.vue';
+import { openDetail, parseDetailUrl } from '../lib/detailModal';
 
 defineProps({ programs: Array, careers: Array, campuses: Array });
 const sections = [['programs', 'Jurusan', 'program', 'majors', '/jurusan'], ['careers', 'Karier', 'career', 'careers', '/karier'], ['campuses', 'Kampus', 'campus', 'campuses', '/kampus']];
+// Detail dibuka di modal di halaman ini (?karier=, ?jurusan=, ?kampus=), bukan pindah ke katalog.
+const TYPE = { program: 'jurusan', career: 'karier', campus: 'kampus' };
+const LABEL = { program: 'jurusan', career: 'karier', campus: 'kampus' };
+const detail = (kind, it) => openDetail({ ...(parseDetailUrl(it.url) ?? { type: TYPE[kind], id: it.id }), title: it.name });
 const remove = (kind, id) => router.post('/favorit', { kind, target_id: id }, { preserveScroll: true });
 </script>
 
@@ -31,7 +36,7 @@ const remove = (kind, id) => router.post('/favorit', { kind, target_id: id }, { 
                         <h3 class="star-title-with-icon"><span class="star-title-icon"><LineIcon :paths="KIND_ICON[s[3]]" /></span><span>{{ it.name }}</span></h3>
                         <p>{{ it.sub }}</p>
                         <span v-if="it.code" class="star-score">Kode minat {{ it.code }}</span>
-                        <Go :href="it.url" class="star-detail">Lihat detail <Icon name="arrow-right" :size="14" /></Go>
+                        <button type="button" class="star-detail" :aria-label="`Lihat detail ${LABEL[s[2]]} ${it.name}`" @click="detail(s[2], it)">Lihat detail <Icon name="arrow-right" :size="14" /></button>
                     </article>
                     <p v-if="!$props[s[0]].length" class="lead" style="grid-column:1/-1">Belum ada {{ s[1].toLowerCase() }} yang disimpan. <Go :href="s[4]" class="v2-link">Jelajahi {{ s[1].toLowerCase() }} <Icon name="arrow-up-right" :size="14" /></Go></p>
                 </div>
