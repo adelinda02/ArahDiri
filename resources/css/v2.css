@@ -1271,3 +1271,31 @@ a.ed-project, .v2-explore-grid > a, .v2-shortcuts > a { color: inherit; text-dec
 .ed-button.ad-retest:hover, .v2-next .ed-button.ad-retest:hover { background: var(--accent-soft) !important; }
 .v2-next .ed-button.ad-retest { color: #FFFFFF !important; border-color: rgba(255, 255, 255, .7) !important; }
 .v2-next .ed-button.ad-retest:hover { background: rgba(255, 255, 255, .12) !important; }
+
+/* ===== Katalog Program Keahlian SMK: saringan bidang + referensi pekerjaan ===== */
+.smk-filter { margin: 24px 0 8px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px #0b3c5d0d; display: grid; gap: 12px; }
+.smk-filter input { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; }
+.smk-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.smk-chips button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.smk-chips button span { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+.smk-chips button:hover { border-color: #1d70b8; }
+.smk-chips button.on { background: #0b3c5d; border-color: #0b3c5d; color: #fff; }
+.smk-chips button.on span { background: #ffffff26; color: #fff; }
+.smk-catalog .smk-count { font-size: 14px; margin: 16px 0 0; scroll-margin-top: 220px; }
+.smk-catalog .smk-field { margin: 28px 0 0; font-size: clamp(20px, 2.4vw, 26px); }
+.smk-catalog .smk-empty { padding: 32px; text-align: center; border: 1px dashed var(--line); border-radius: 16px; }
+
+.smk-card h3 { margin-top: 18px; }
+.smk-card .smk-conc { font-size: 15px; margin-bottom: 18px; }
+.smk-jobs { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); text-align: left; }
+.smk-jobs-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.smk-jobs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.smk-jobs li { margin: 0; padding: 0; display: flex; max-width: 100%; }
+.smk-card .smk-job { display: inline-block; max-width: 100%; margin: 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; white-space: normal; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.smk-card .smk-job:hover { border-color: #1d70b8; color: #1d70b8; background: var(--accent-soft, #e2eef7); }
+:root[data-theme="dark"] .smk-chips button.on { background: #1d70b8; border-color: #1d70b8; }
+:root[data-theme="dark"] .smk-card .smk-job:hover { color: #91bddf; }
+@media (max-width: 600px) {
+    .smk-filter { padding: 10px; border-radius: 12px; }
+    .smk-card .smk-job, .smk-chips button { font-size: 13.5px; }
+}
