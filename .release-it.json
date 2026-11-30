@@ -4,7 +4,7 @@
     "publish": false
   },
   "git": {
-    "requireBranch": "ci-*",
+    "requireBranch": "main",
     "requireCleanWorkingDir": true,
     "requireUpstream": true,
     "requireCommits": true,
