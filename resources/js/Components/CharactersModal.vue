@@ -2,6 +2,7 @@
 // Modal "6 Karakter Tipe Minat RIASEC" v14.
 import { onMounted, onBeforeUnmount, ref } from 'vue';
 import { ORDER, KARTU } from '../lib/riasec';
+import Icon from './Icon.vue';
 
 const props = defineProps({ norm: { type: Object, required: true }, top3: { type: Array, required: true } });
 const emit = defineEmits(['close']);
@@ -17,7 +18,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
     <Teleport to="body">
         <div class="career-modal-backdrop" :class="{ open }" id="characters-modal" role="dialog" aria-modal="true" aria-labelledby="char-modal-title" style="display:flex" @click.self="close">
             <div class="career-modal-dialog" style="max-width: 980px;">
-                <button type="button" class="career-modal-close" aria-label="Tutup jendela karakter" @click="close">✕</button>
+                <button type="button" class="career-modal-close" aria-label="Tutup jendela karakter" @click="close"><Icon name="x" :size="18" /></button>
                 <div id="characters-modal-content">
                     <div style="padding: clamp(16px, 2.5vw, 24px);">
                         <div style="margin-bottom: 20px; text-align: center;">

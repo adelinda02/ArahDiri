@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import BackBar from '../Components/BackBar.vue';
 import Go from '../Components/Go.vue';
+import Icon from '../Components/Icon.vue';
 
 const props = defineProps({ code: String, top3: Array, targets: Array, activities: { type: Array, default: () => [] } });
 const NAMA = { R: 'Realistis', I: 'Investigatif', A: 'Artistik', S: 'Sosial', E: 'Enterprising', C: 'Konvensional' };
@@ -105,11 +106,11 @@ const cats = [
                 <article v-for="a in activities" :key="a.id" class="star-card">
                     <h3>{{ a.title }}</h3>
                     <p v-if="a.body">{{ a.body }}</p>
-                    <button type="button" class="star-detail" :disabled="hasTarget(a.title)" @click="adopt(a)">{{ hasTarget(a.title) ? 'Sudah jadi target ✓' : 'Jadikan target saya →' }}</button>
+                    <button type="button" class="star-detail" :disabled="hasTarget(a.title)" @click="adopt(a)"><template v-if="hasTarget(a.title)">Sudah jadi target <Icon name="check" :size="14" /></template><template v-else>Jadikan target saya <Icon name="arrow-right" :size="14" /></template></button>
                 </article>
             </div>
             <p>Lihat bidang, keterampilan, dan sumber referensi yang dipakai ArahDiri.</p>
-            <Go href="/referensi" class="btn">Lihat bidang, skill &amp; sumber referensi →</Go>
+            <Go href="/referensi" class="btn">Lihat bidang, skill &amp; sumber referensi <Icon name="arrow-right" :size="14" /></Go>
         </section>
     </div>
 </template>

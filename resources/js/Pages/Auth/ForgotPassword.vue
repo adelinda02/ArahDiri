@@ -5,6 +5,7 @@ import { Head, useForm, usePage } from '@inertiajs/vue3';
 import Go from '../../Components/Go.vue';
 import PasswordInput from '../../Components/PasswordInput.vue';
 import { VIEW_URL } from '../../lib/routes';
+import Icon from '../../Components/Icon.vue';
 
 const props = defineProps({
     step: { type: String, required: true }, // 'email' | 'code' | 'password'
@@ -113,7 +114,7 @@ const heroIcon = computed(() => ICON[{ email: 'mail', code: 'shield', password: 
                 </form>
             </template>
 
-            <p class="fp-back"><Go :href="VIEW_URL.login" class="login-link-btn">← Kembali ke halaman masuk</Go></p>
+            <p class="fp-back"><Go :href="VIEW_URL.login" class="login-link-btn"><Icon name="arrow-left" :size="14" /> Kembali ke halaman masuk</Go></p>
             <small class="fp-note">Tidak bisa mengakses email akunmu? Hubungi admin ArahDiri untuk meminta kata sandi sementara.</small>
         </div>
     </section>

@@ -47,10 +47,17 @@ class LoginController extends Controller
         AuditLog::record('login', $request->user()->id);
 
         $user = $request->user();
+        $firstLogin = $user->last_login_at === null;
+        $user->forceFill(['last_login_at' => now()])->save();
+
         $home = $user->mustChangePassword() ? route('profil')
             : ($user->canEnterAdmin() ? route('admin.dashboard') : route('beranda'));
 
-        return redirect()->intended($home)->with('status', 'Selamat datang kembali, '.$request->user()->name.'.');
+        $hello = $firstLogin
+            ? 'Selamat datang, '.$user->name.'.'
+            : 'Selamat datang kembali, '.$user->name.'.';
+
+        return redirect()->intended($home)->with('status', $hello);
     }
 
     public function destroy(Request $request): RedirectResponse

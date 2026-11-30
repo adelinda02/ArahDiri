@@ -4,6 +4,7 @@ import { computed, reactive } from 'vue';
 import Go from '../Go.vue';
 import LineIcon from './LineIcon.vue';
 import { campusPlace, campusShort, ownershipLabel, siteUrl, tanggal, KIND_ICON } from '../../lib/format';
+import Icon from '../Icon.vue';
 
 const props = defineProps({ recs: { type: Object, required: true } });
 const isMhs = computed(() => props.recs.level === 'mhs');
@@ -63,7 +64,7 @@ const UI_ICON = {
                         <div>
                             <h3>{{ p.campus.name || 'Belum ada kampus yang memenuhi syarat' }}</h3>
                             <p v-if="p.campus.name" class="rkp-place"><LineIcon :paths="UI_ICON.pin" /><span>{{ ownershipLabel(p.campus) }}<template v-if="campusPlace(p.campus)"> · {{ campusPlace(p.campus) }}</template><template v-if="p.same_campus"> · kampusmu sendiri</template></span></p>
-                            <a v-if="p.campus.website" class="rkp-site" :href="siteUrl(p.campus.website)" target="_blank" rel="noopener">Situs resmi ↗</a>
+                            <a v-if="p.campus.website" class="rkp-site" :href="siteUrl(p.campus.website)" target="_blank" rel="noopener">Situs resmi <Icon name="arrow-up-right" :size="14" /></a>
                         </div>
                     </div>
                 </div>
@@ -103,11 +104,11 @@ const UI_ICON = {
                         {{ openAlt[p.id + '-' + p.level] ? 'Tutup' : `Tampilkan ${p.alt_campuses.length - ALT_VISIBLE} lainnya` }}
                         <LineIcon :paths="UI_ICON.chevron" :class="{ 'is-open': openAlt[p.id + '-' + p.level] }" />
                     </button>
-                    <Go :href="'/jurusan/' + p.id" class="rkp-all">Semua {{ p.offerings_count || '' }} kampus untuk {{ p.name }} <span aria-hidden="true">→</span></Go>
+                    <Go :href="'/jurusan/' + p.id" class="rkp-all">Semua {{ p.offerings_count || '' }} kampus untuk {{ p.name }} <Icon name="arrow-right" :size="14" /></Go>
                 </div>
             </article>
         </div>
 
-        <div class="rkp-actions"><Go href="/kampus" class="rk-explore"><LineIcon :paths="UI_ICON.layers" />Jelajahi katalog kampus <span aria-hidden="true">→</span></Go></div>
+        <div class="rkp-actions"><Go href="/kampus" class="rk-explore"><LineIcon :paths="UI_ICON.layers" />Jelajahi katalog kampus <Icon name="arrow-right" :size="14" /></Go></div>
     </section>
 </template>

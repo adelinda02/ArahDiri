@@ -7,6 +7,7 @@ import LineIcon from './LineIcon.vue';
 import AiPathway from './AiPathway.vue';
 import { KIND_ICON, fieldIcon, tanggal, fitLabel, neutralFit, campusShort, zoneText } from '../../lib/format';
 import { becauseText } from '../../lib/riasec';
+import Icon from '../Icon.vue';
 
 const props = defineProps({
     recs: { type: Object, required: true },
@@ -145,7 +146,7 @@ const GUIDE_TIERS = [
                     </div>
                 </dl>
 
-                <button type="button" class="rr-btn" @click="emit('open', 'jurusan', i)">Lihat Detail <span aria-hidden="true">→</span></button>
+                <button type="button" class="rr-btn" @click="emit('open', 'jurusan', i)">Lihat Detail <Icon name="arrow-right" :size="14" /></button>
             </article>
 
             <!-- Kartu sorotan UMB: muncul hanya bila backend mengirim umb_promos -->
@@ -174,7 +175,7 @@ const GUIDE_TIERS = [
                     </li>
                 </ul>
 
-                <Go href="/kampus?q=Mercu Buana" class="rr-btn rr-btn--umb">Lihat Program Studi UMB <span aria-hidden="true">→</span></Go>
+                <Go href="/kampus?q=Mercu Buana" class="rr-btn rr-btn--umb">Lihat Program Studi UMB <Icon name="arrow-right" :size="14" /></Go>
             </article>
         </div>
     </section>
@@ -194,7 +195,7 @@ const GUIDE_TIERS = [
                     <li><b>Kuliah</b> {{ c.programs.map((p) => p.name).join(' / ') }}</li>
                     <li v-if="zoneText(c.zone_min, c.zone_max)"><b>Kerja</b> {{ zoneText(c.zone_min, c.zone_max) }}</li>
                 </ol>
-                <button type="button" class="star-detail" @click="emit('open', 'jurusan', i)">Lihat jalur lengkap →</button>
+                <button type="button" class="star-detail" @click="emit('open', 'jurusan', i)">Lihat jalur lengkap <Icon name="arrow-right" :size="14" /></button>
             </article>
         </div>
     </section>
@@ -229,7 +230,7 @@ const GUIDE_TIERS = [
                         <template v-if="mismatch && c.programs?.length"><dt>Jurusan yang sejalan</dt><dd>{{ c.programs.map((p) => `${p.name} (${p.level})`).join(', ') }}</dd></template>
                         <template v-if="zoneText(c.zone_min, c.zone_max)"><dt>Pendidikan</dt><dd>{{ zoneText(c.zone_min, c.zone_max) }}</dd></template>
                     </dl>
-                    <button type="button" class="star-detail" @click="emit('open', 'jurusan', c.rank - 1)">Lihat detail →</button>
+                    <button type="button" class="star-detail" @click="emit('open', 'jurusan', c.rank - 1)">Lihat detail <Icon name="arrow-right" :size="14" /></button>
                 </article>
             </div>
             <p v-if="!recs.careers?.length" class="star-notice">Belum ada profesi yang terhubung dengan jurusan ini di katalog.</p>

@@ -3,6 +3,7 @@
 import { reactive, watch } from 'vue';
 import { router } from '@inertiajs/vue3';
 import BackBar from '../BackBar.vue';
+import Icon from '../Icon.vue';
 
 const props = defineProps({
     base: { type: String, required: true }, // mis. /jurusan
@@ -43,9 +44,9 @@ defineExpose({ query: () => Object.fromEntries(Object.entries(f).filter(([, v]) 
             <p>{{ total.toLocaleString('id-ID') }} pilihan</p>
             <div class="star-grid"><slot /></div>
             <div v-if="pages > 1" class="star-pagination">
-                <button v-if="page > 1" type="button" class="btn" @click="go(page - 1)">← Sebelumnya</button>
+                <button v-if="page > 1" type="button" class="btn" @click="go(page - 1)"><Icon name="arrow-left" :size="14" /> Sebelumnya</button>
                 <span>Halaman {{ page }} dari {{ pages }}</span>
-                <button v-if="page < pages" type="button" class="btn" @click="go(page + 1)">Berikutnya →</button>
+                <button v-if="page < pages" type="button" class="btn" @click="go(page + 1)">Berikutnya <Icon name="arrow-right" :size="14" /></button>
             </div>
         </section>
         <slot name="after" />

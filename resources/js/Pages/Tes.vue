@@ -10,6 +10,7 @@ import BackBar from '../Components/BackBar.vue';
 import Go from '../Components/Go.vue';
 import { postJson } from '../lib/http';
 import { toast } from '../lib/toast';
+import Icon from '../Components/Icon.vue';
 
 const props = defineProps({
     instrument: { type: Object, required: true }, // { lead, scale[5], items[50] }
@@ -128,7 +129,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); clearTimeo
             <div class="panduan-card ios-glass">
                 <div class="panduan-header">
                     <Go href="/beranda" class="panduan-back-btn" title="Kembali ke Beranda">
-                        <span class="panduan-back-arrow">‹</span>
+                        <Icon name="chevron-left" :size="22" class="panduan-back-arrow" />
                         <span class="panduan-header-title">Panduan Tes Minat Bakat</span>
                     </Go>
                 </div>
@@ -155,7 +156,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); clearTimeo
         <div v-else class="wrap" style="max-width:780px;padding-top:20px;padding-bottom:80px">
             <div class="quiz-card">
                 <div class="quiz-top-bar">
-                    <button v-if="idx > 0" type="button" class="quiz-back-btn" title="Kembali ke soal sebelumnya" :disabled="animating || finishing" @click="back">← Soal Sebelumnya</button>
+                    <button v-if="idx > 0" type="button" class="quiz-back-btn" title="Kembali ke soal sebelumnya" :disabled="animating || finishing" @click="back"><Icon name="arrow-left" :size="14" /> Soal Sebelumnya</button>
                     <span v-else class="quiz-back-placeholder"></span>
                     <span class="quiz-step-badge" aria-live="polite">Pernyataan <b>{{ idx + 1 }}</b> dari {{ QN }}</span>
                 </div>
@@ -177,8 +178,8 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); clearTimeo
                 </div>
 
                 <div class="quiz-nav">
-                    <button type="button" class="quiz-nav-btn quiz-nav-prev" :disabled="idx === 0 || animating || finishing" @click="back"><span aria-hidden="true">←</span> Sebelumnya</button>
-                    <button type="button" class="quiz-nav-btn quiz-nav-next" :disabled="!cur || animating || finishing" @click="next">{{ isLast && idx + 1 >= QN ? (finishing ? 'Menyimpan…' : 'Lihat Hasil') : 'Selanjutnya' }} <span aria-hidden="true">→</span></button>
+                    <button type="button" class="quiz-nav-btn quiz-nav-prev" :disabled="idx === 0 || animating || finishing" @click="back"><Icon name="arrow-left" :size="14" /> Sebelumnya</button>
+                    <button type="button" class="quiz-nav-btn quiz-nav-next" :disabled="!cur || animating || finishing" @click="next">{{ isLast && idx + 1 >= QN ? (finishing ? 'Menyimpan…' : 'Lihat Hasil') : 'Selanjutnya' }} <Icon name="arrow-right" :size="14" /></button>
                 </div>
             </div>
         </div>

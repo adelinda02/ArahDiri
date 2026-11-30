@@ -6,6 +6,7 @@ import StarCard from '../../Components/Katalog/StarCard.vue';
 import StarDialog from '../../Components/Katalog/StarDialog.vue';
 import StarRow from '../../Components/Katalog/StarRow.vue';
 import { tanggal } from '../../lib/format';
+import Icon from '../../Components/Icon.vue';
 
 const props = defineProps({ items: Array, total: Number, page: Number, pages: Number, filters: Object, favorites: Object, provinces: Array, statuses: Array, detail: Object, accreditation_date: String });
 const shell = ref(null);
@@ -32,7 +33,7 @@ const url = (w) => (w.startsWith('http') ? w : 'https://' + w);
             <p>Akreditasi institusi: <b>{{ detail.accreditation ? detail.accreditation.rating + (detail.accreditation.active ? '' : ' (tidak berlaku)') : 'belum ada data' }}</b>
                 <template v-if="detail.accreditation?.expires_at"> · berlaku s.d. {{ tanggal(detail.accreditation.expires_at) }}</template>
                 <br v-if="detail.accreditation?.decree_no"><small v-if="detail.accreditation?.decree_no">SK {{ detail.accreditation.decree_no }}</small></p>
-            <p v-if="detail.website"><a :href="url(detail.website)" target="_blank" rel="noopener">Situs resmi ↗</a></p>
+            <p v-if="detail.website"><a :href="url(detail.website)" target="_blank" rel="noopener">Situs resmi <Icon name="arrow-up-right" :size="14" /></a></p>
             <h3>Program studi ({{ detail.programs.length }})</h3>
             <StarRow v-for="(p, i) in detail.programs" :key="i" :title="p.title" :sub="p.sub" :href="p.id ? `/jurusan/${p.id}` : null" />
         </template>

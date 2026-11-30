@@ -37,6 +37,22 @@ class AuthFlowTest extends TestCase
         }
     }
 
+    public function test_first_login_greeting_differs_from_returning_login(): void
+    {
+        $u = User::factory()->create(['username' => 'sari', 'name' => 'sari']);
+        $this->assertNull($u->last_login_at);
+
+        $this->post('/masuk', ['identifier' => 'sari', 'password' => 'rahasia-panjang-123'])
+            ->assertRedirect('/beranda')
+            ->assertSessionHas('status', 'Selamat datang, sari.');
+        $this->assertNotNull($u->fresh()->last_login_at);
+
+        $this->post('/keluar');
+        $this->post('/masuk', ['identifier' => 'sari', 'password' => 'rahasia-panjang-123'])
+            ->assertRedirect('/beranda')
+            ->assertSessionHas('status', 'Selamat datang kembali, sari.');
+    }
+
     public function test_college_student_must_pick_campus_and_program_first(): void
     {
         $ui = Campus::create(['pt_code' => '001002', 'name' => 'Universitas Indonesia', 'city' => 'Kota Depok']);

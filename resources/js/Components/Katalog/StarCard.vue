@@ -3,6 +3,7 @@
 import { router } from '@inertiajs/vue3';
 import LineIcon from '../Hasil/LineIcon.vue';
 import { KIND_ICON } from '../../lib/format';
+import Icon from '../Icon.vue';
 
 const props = defineProps({
     kind: { type: String, required: true }, // program | career | campus
@@ -30,6 +31,6 @@ function toggleFav() {
         <h3 class="star-title-with-icon"><span class="star-title-icon"><LineIcon :paths="KIND_ICON[icon]" /></span><span>{{ title }}</span></h3>
         <p>{{ sub }}</p>
         <span v-if="score" class="star-score">{{ score }}</span>
-        <button type="button" class="star-detail" @click="emit('detail', id)">Lihat detail →</button>
+        <button type="button" class="star-detail" @click="emit('detail', id)">Lihat detail <Icon name="arrow-right" :size="14" /></button>
     </article>
 </template>

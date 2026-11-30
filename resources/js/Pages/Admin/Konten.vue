@@ -4,6 +4,7 @@ import { ref, reactive, computed } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import AdminLayout from '../../Layouts/AdminLayout.vue';
 import Topline from '../../Components/Admin/Topline.vue';
+import Icon from '../../Components/Icon.vue';
 
 defineOptions({ layout: AdminLayout });
 const props = defineProps({ kind: String, kinds: Array, items: Array, activityCategories: Object });
@@ -73,7 +74,7 @@ function findCareers() {
     <dialog ref="dlg" aria-labelledby="kt-title">
         <div class="dialog-head">
             <div><span class="eyebrow">{{ current.label }}</span><h2 id="kt-title">{{ editing ? 'Ubah' : 'Tambah' }} {{ current.label.toLowerCase() }}</h2></div>
-            <button type="button" class="quiet" aria-label="Tutup" @click="dlg.close()">✕</button>
+            <button type="button" class="quiet" aria-label="Tutup" @click="dlg.close()"><Icon name="x" :size="16" /></button>
         </div>
         <p v-if="errors.version" class="error">{{ errors.version }}</p>
         <form class="form-grid" @submit.prevent="save">
@@ -92,7 +93,7 @@ function findCareers() {
             <div v-if="kind === 'skill'" class="relation">
                 <h3>Karier terkait</h3>
                 <small>Skill ini tampil di detail karier yang dipilih.</small>
-                <div class="selected"><button v-for="(c, i) in f.careers" :key="c.id" type="button" @click="f.careers.splice(i, 1)">{{ c.label }} ✕</button></div>
+                <div class="selected"><button v-for="(c, i) in f.careers" :key="c.id" type="button" @click="f.careers.splice(i, 1)">{{ c.label }} <Icon name="x" :size="12" /></button></div>
                 <input v-model="picker.q" placeholder="Cari karier (judul atau kode KBJI)…" aria-label="Cari karier" @input="findCareers">
                 <div class="picker-results"><button v-for="c in picker.found" :key="c.id" type="button" @click="f.careers.push(c); picker.found = picker.found.filter((x) => x.id !== c.id)">+ {{ c.label }}</button></div>
             </div>

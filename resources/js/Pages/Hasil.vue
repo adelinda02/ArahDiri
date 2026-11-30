@@ -12,6 +12,7 @@ import TabKarier from '../Components/Hasil/TabKarier.vue';
 import TabKampus from '../Components/Hasil/TabKampus.vue';
 import { ORDER, KARTU, DIM, ICON, artiKombinasi, pros, devAreas } from '../lib/riasec';
 import { toast } from '../lib/toast';
+import Icon from '../Components/Icon.vue';
 
 const props = defineProps({
     result: { type: Object, default: null }, // { code, raw, norm, rank, max, level, completed_at }
@@ -83,7 +84,7 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
 
     <div v-else class="hasil-mobile-frame">
         <div class="hasil-top-header">
-            <Go href="/beranda" class="hasil-back-btn"><span style="font-size:1.2rem;line-height:1">‹</span><span>Beranda</span></Go>
+            <Go href="/beranda" class="hasil-back-btn"><Icon name="chevron-left" :size="18" /><span>Beranda</span></Go>
             <div style="text-align:center">
                 <div style="font-size:0.95rem;font-weight:800;color:var(--ink)">Rekomendasi Hasil Tes</div>
                 <div style="font-size:0.75rem;color:var(--muted);font-weight:600">Model RIASEC · {{ total }} Soal</div>
@@ -99,7 +100,6 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
             <div class="kartu-bakat-container">
                 <div class="kartu-bakat-header-row">
                     <div class="kartu-bakat-title-wrap">
-                        <span class="kartu-bakat-back-icon" title="Kembali ke Beranda" role="link" tabindex="0" @click="router.visit('/beranda')" @keydown.enter="router.visit('/beranda')">‹</span>
                         <div>
                             <div class="kartu-bakat-eyebrow">HASIL TES MINAT RIASEC</div>
                             <h2 class="kartu-bakat-main-title">Kenali tiga minat terkuatmu</h2>
@@ -107,7 +107,7 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
                         </div>
                     </div>
                     <div class="kartu-bakat-actions">
-                        <button type="button" class="btn-bakat-action btn-bakat-outline" @click="restart"><span>↻</span><span>Ulangi Tes</span></button>
+                        <button type="button" class="btn-bakat-action btn-bakat-outline" @click="restart"><Icon name="refresh" :size="14" /><span>Ulangi Tes</span></button>
                         <button type="button" class="btn-bakat-action btn-bakat-primary" @click="share">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></svg>
                             <span>Bagikan</span>
@@ -144,7 +144,7 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
                         <div class="hasil-arti-disclaimer">Ini adalah gambaran kecenderungan minat, bukan batasan kemampuan atau penentu karier mutlak.</div>
                     </div>
                 </div>
-                <button type="button" class="hasil-scroll-down-btn" aria-label="Lihat Rekomendasi Pilihan" @click="scrollToRec"><span>↓</span></button>
+                <button type="button" class="hasil-scroll-down-btn" aria-label="Lihat Rekomendasi Pilihan" @click="scrollToRec"><Icon name="arrow-down" :size="18" /></button>
             </div>
 
             <section class="ad-dimensions">
@@ -204,6 +204,8 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
         <TabJurusan v-else-if="tab === 'jurusan' && recs" :recs="recs" :start="startIdx" />
         <TabKarier v-else-if="tab === 'karir' && recs" :recs="recs" />
         <TabKampus v-else-if="tab === 'kampus' && recs" :recs="recs" />
+
+        <p v-if="recs" class="hasil-report-link">Rekomendasinya terasa tidak cocok denganmu? <button type="button" @click="reporting = true">Beri tahu kami</button></p>
 
         <div id="cp"></div>
     </div>

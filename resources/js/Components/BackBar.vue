@@ -18,7 +18,7 @@ function goBack() {
 
 <template>
     <div class="back-bar">
-        <button v-if="back" type="button" class="btn-back" title="Kembali ke halaman sebelumnya" @click="goBack"><Icon name="back" /><span>Kembali</span></button>
-        <Go v-else :href="home" class="btn-back"><Icon name="back" /><span>Kembali ke Beranda</span></Go>
+        <button v-if="back" type="button" class="btn-back" title="Kembali ke halaman sebelumnya" @click="goBack"><Icon name="back" :size="18" /><span>Kembali</span></button>
+        <Go v-else :href="home" class="btn-back"><Icon name="back" :size="18" /><span>Kembali ke Beranda</span></Go>
     </div>
 </template>

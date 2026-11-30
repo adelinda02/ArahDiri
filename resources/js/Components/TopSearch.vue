@@ -52,7 +52,7 @@ const total = () => res.value.programs.length + res.value.careers.length + res.v
             </button>
             <input ref="input" v-model="q" type="text" id="top-search" class="top-search-input" placeholder="Cari jurusan, karier, kampus..." autocomplete="off" aria-label="Pencarian cepat"
                 @focus="show" @click.stop="show" @input="show" @keydown.esc="open = false; $event.target.blur()">
-            <button type="button" class="search-clear-btn" id="search-clear" aria-label="Hapus pencarian" title="Hapus" :style="{ display: q.trim() ? 'flex' : 'none' }" @click.stop="clear">×</button>
+            <button type="button" class="search-clear-btn" id="search-clear" aria-label="Hapus pencarian" title="Hapus" :style="{ display: q.trim() ? 'flex' : 'none' }" @click.stop="clear"><Icon name="x" :size="12" /></button>
         </form>
         <div class="search-dropdown" id="search-dropdown" v-show="open">
             <template v-if="!q.trim()">
@@ -65,7 +65,7 @@ const total = () => res.value.programs.length + res.value.careers.length + res.v
                 <div class="search-empty">Tidak ada saran cepat untuk &ldquo;<b>{{ q.trim() }}</b>&rdquo;. Tekan Enter untuk mencari lebih luas di semua basis data.</div>
                 <div style="padding-top:10px;border-top:1px solid var(--surface-2);margin-top:6px">
                     <button type="button" class="btn btn-primary" style="width:100%;font-size:.85rem;padding:9px;justify-content:center" @click="submit">
-                        <span> Cari Semua Data untuk &ldquo;{{ q.trim() }}&rdquo; (Enter) →</span>
+                        <span> Cari Semua Data untuk &ldquo;{{ q.trim() }}&rdquo; (Enter) <Icon name="arrow-right" :size="14" /></span>
                     </button>
                 </div>
             </template>
@@ -94,7 +94,7 @@ const total = () => res.value.programs.length + res.value.careers.length + res.v
                 <div style="padding-top:10px;border-top:1px solid var(--surface-2);margin-top:6px">
                     <button type="button" class="btn btn-primary" style="width:100%;padding:10px 14px;border-radius:10px;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px" @click="submit">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-                        <span>Lihat Semua Hasil Pencarian untuk &ldquo;{{ q.trim() }}&rdquo; (Tekan Enter) →</span>
+                        <span>Lihat Semua Hasil Pencarian untuk &ldquo;{{ q.trim() }}&rdquo; (Tekan Enter) <Icon name="arrow-right" :size="14" /></span>
                     </button>
                 </div>
             </template>

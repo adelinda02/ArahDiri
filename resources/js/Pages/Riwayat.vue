@@ -3,6 +3,7 @@
 import { Head, router } from '@inertiajs/vue3';
 import Go from '../Components/Go.vue';
 import BackBar from '../Components/BackBar.vue';
+import Icon from '../Components/Icon.vue';
 
 const props = defineProps({ items: { type: Array, required: true }, max: { type: Object, required: true } });
 const ORDER = ['R', 'I', 'A', 'S', 'E', 'C'];
@@ -63,7 +64,7 @@ const trash = '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2
                 <div v-for="t in ORDER" :key="t" class="hist-dim-card"><b>{{ NAMA[t] }}</b><span>{{ pct(it.norm[t]) }}% <small>({{ it.raw[t] }}/{{ max[t] }})</small></span></div>
             </div>
             <div class="btn-row" style="margin-top:16px;gap:10px;align-items:center;flex-wrap:wrap">
-                <Go :href="`/hasil/${it.id}`" class="btn btn-primary" style="font-size:0.86rem;padding:8px 16px">Buka Hasil Rekomendasi →</Go>
+                <Go :href="`/hasil/${it.id}`" class="btn btn-primary" style="font-size:0.86rem;padding:8px 16px">Buka Hasil Rekomendasi <Icon name="arrow-right" :size="14" /></Go>
                 <a :href="`/hasil/${it.id}/cetak`" target="_blank" rel="noopener" class="btn" style="font-size:0.86rem;padding:8px 16px">Unduh PDF</a>
                 <Go v-if="i === 0" href="/tes" class="btn" style="font-size:0.86rem;padding:8px 16px">Mulai Tes Kembali</Go>
             </div>

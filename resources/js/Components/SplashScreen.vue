@@ -1,6 +1,7 @@
 <script setup>
 // Layar pembuka v14: progres 0→100% (±1,4 detik), bisa dilewati dengan klik.
 import { ref, onMounted, onBeforeUnmount } from 'vue';
+import Icon from './Icon.vue';
 
 const progress = ref(0);
 const status = ref('Menyiapkan kompas masa depan...');
@@ -39,6 +40,6 @@ onBeforeUnmount(() => clearInterval(timer));
                 <p class="splash-loading-text" id="splash-status-text">{{ status }}</p>
             </div>
         </div>
-        <button type="button" class="splash-skip-btn" title="Lewati layar pembuka" @click.stop="dismiss">Lewati &#8250;</button>
+        <button type="button" class="splash-skip-btn" title="Lewati layar pembuka" @click.stop="dismiss">Lewati <Icon name="chevron-right" :size="14" /></button>
     </div>
 </template>

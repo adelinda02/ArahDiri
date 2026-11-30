@@ -5,6 +5,7 @@ import Go from '../Go.vue';
 import LineIcon from './LineIcon.vue';
 import { fitLabel, neutralFit, zoneText, KIND_ICON } from '../../lib/format';
 import { becauseText } from '../../lib/riasec';
+import Icon from '../Icon.vue';
 
 const props = defineProps({ recs: { type: Object, required: true } });
 // Mahasiswa yang suka jurusannya: angka kecocokan tanpa label "kurang cocok".
@@ -73,7 +74,7 @@ const UI_ICON = {
                         <span v-if="c.zone" class="rk-foot-item rk-foot-edu"><LineIcon :paths="UI_ICON.edu" /><span>Pendidikan: <b>{{ c.zone }}</b></span></span>
                         <span class="rk-foot-item rk-foot-code">
                             <LineIcon :paths="UI_ICON.book" />
-                            <span class="rk-code-text"><span>KBJI {{ c.code }}</span><Go :href="'/karier/' + c.code" class="rk-link">Lihat di katalog →</Go></span>
+                            <span class="rk-code-text"><span>KBJI {{ c.code }}</span><Go :href="'/karier/' + c.code" class="rk-link">Lihat di katalog <Icon name="arrow-right" :size="14" /></Go></span>
                         </span>
                     </div>
                 </article>
@@ -81,6 +82,6 @@ const UI_ICON = {
         </div>
 
         <p v-if="!groups.length" class="lead">Belum ada karier untuk hasil ini.</p>
-        <div class="rk-actions"><Go href="/karier" class="rk-explore"><LineIcon :paths="UI_ICON.layers" />Jelajahi katalog karier <span aria-hidden="true">→</span></Go></div>
+        <div class="rk-actions"><Go href="/karier" class="rk-explore"><LineIcon :paths="UI_ICON.layers" />Jelajahi katalog karier <Icon name="arrow-right" :size="14" /></Go></div>
     </section>
 </template>

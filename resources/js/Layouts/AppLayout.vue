@@ -1,6 +1,6 @@
 <script setup>
 // Cangkang halaman ArahDiri v14: splash, header (brand, nav, cari, akun, tema), konten, footer, toast, navigasi bawah.
-import { computed, ref, watch, onMounted } from 'vue';
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { usePage, router } from '@inertiajs/vue3';
 import Go from '../Components/Go.vue';
 import Icon from '../Components/Icon.vue';
@@ -45,13 +45,20 @@ router.on('navigate', () => {
     mainKey.value++;
 });
 
-// Pesan kilat dari server ditampilkan sebagai toast v14.
-watch(() => page.props.flash, (f) => { if (f?.status) toast(f.status); else if (f?.error) toast(f.error); }, { deep: true });
-onMounted(() => {
-    readTheme();
-    const f = page.props.flash;
-    if (f?.status || f?.error) setTimeout(() => toast(f.status || f.error), 1600);
-});
+// Pesan kilat dari server: tampilkan tepat satu kali (jangan diulang lewat onMounted).
+let lastFlash = '';
+watch(() => page.props.flash, (f) => {
+    const msg = (f?.status || f?.error || '').trim();
+    if (!msg) { lastFlash = ''; return; }
+    if (msg === lastFlash) return;
+    lastFlash = msg;
+    toast(msg);
+}, { deep: true, immediate: true });
+watch(hideBottomNav, (hide) => {
+    document.documentElement.classList.toggle('has-bottom-nav', !hide);
+}, { immediate: true });
+onMounted(() => { readTheme(); });
+onBeforeUnmount(() => document.documentElement.classList.remove('has-bottom-nav'));
 </script>
 
 <template>
@@ -77,7 +84,7 @@ onMounted(() => {
             <nav class="ad-nav" aria-label="Navigasi utama">
                 <Go :href="home" :aria-current="current('mulai') ? 'page' : null">Beranda</Go>
                 <details ref="explore" class="ad-explore">
-                    <summary>Eksplorasi <span aria-hidden="true">⌄</span></summary>
+                    <summary>Eksplorasi <Icon name="chevron-down" :size="14" /></summary>
                     <div class="ad-dropdown">
                         <Go :href="VIEW_URL.jurusan" :aria-current="current('jurusan') ? 'page' : null"><b>Jurusan</b><small>Temukan bidang studi</small></Go>
                         <Go :href="VIEW_URL.karier" :aria-current="current('karier') ? 'page' : null"><b>Karier</b><small>Jelajahi profesi</small></Go>

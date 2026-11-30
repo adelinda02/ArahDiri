@@ -5,6 +5,7 @@ import { fitLabel, neutralFit, accLine, campusPlace, campusShort, ownershipLabel
 import { DIM, ICON as DIM_ICON, becauseText } from '../../lib/riasec';
 import Go from '../Go.vue';
 import LineIcon from './LineIcon.vue';
+import Icon from '../Icon.vue';
 
 const props = defineProps({ recs: { type: Object, required: true }, start: { type: Number, default: 0 } });
 
@@ -76,13 +77,13 @@ const UI_ICON = {
             </div>
 
             <details v-if="cur.data.description" class="acc-card rec-acc" open>
-                <summary><span class="acc-title-wrap"><span class="acc-title">Apa yang dikerjakan {{ cur.data.title }}?</span></span><span class="acc-chevron">›</span></summary>
-                <div class="acc-body"><p>{{ cur.data.description }}</p><p style="margin-top:8px"><Go :href="'/karier/' + cur.data.id">Lihat di katalog karier →</Go></p></div>
+                <summary><span class="acc-title-wrap"><span class="acc-title">Apa yang dikerjakan {{ cur.data.title }}?</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
+                <div class="acc-body"><p>{{ cur.data.description }}</p><p style="margin-top:8px"><Go :href="'/karier/' + cur.data.id">Lihat di katalog karier <Icon name="arrow-right" :size="14" /></Go></p></div>
             </details>
 
             <!-- YA: jurusan yang sejalan dengan karier ini, tanpa kampus -->
             <details v-if="now?.feels_mismatch" class="acc-card rec-acc" open>
-                <summary><span class="acc-title-wrap"><span class="acc-title">Jurusan yang sejalan dengan karier ini</span></span><span class="acc-chevron">›</span></summary>
+                <summary><span class="acc-title-wrap"><span class="acc-title">Jurusan yang sejalan dengan karier ini</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
                 <div class="acc-body">
                     <ul class="rx-career-list">
                         <li v-for="p in cur.data.programs" :key="p.id">
@@ -92,14 +93,14 @@ const UI_ICON = {
                                 <template v-if="p.field">Bidang {{ p.field }}. </template>
                                 Dibuka di {{ p.offerings_count }} kampus di Indonesia.
                             </p>
-                            <small><template v-if="p.subjects?.length">Mapel pendukung: {{ p.subjects.join(', ') }} · </template><Go :href="'/jurusan/' + p.id">lihat di katalog jurusan →</Go></small>
+                            <small><template v-if="p.subjects?.length">Mapel pendukung: {{ p.subjects.join(', ') }} · </template><Go :href="'/jurusan/' + p.id">lihat di katalog jurusan <Icon name="arrow-right" :size="14" /></Go></small>
                         </li>
                     </ul>
                 </div>
             </details>
 
             <details class="acc-card rec-acc" open>
-                <summary><span class="acc-title-wrap"><span class="acc-title">Langkah selanjutnya</span></span><span class="acc-chevron">›</span></summary>
+                <summary><span class="acc-title-wrap"><span class="acc-title">Langkah selanjutnya</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
                 <div class="acc-body">
                     <ol v-if="now?.feels_mismatch" class="rx-steps">
                         <li>Pelajari keseharian seorang {{ cur.data.title }}: tugasnya, tempat kerjanya, dan keahlian yang dibutuhkan.</li>
@@ -131,11 +132,11 @@ const UI_ICON = {
                 </div>
             </div>
             <details v-if="cur.data.description" class="acc-card rec-acc" open>
-                <summary><span class="acc-title-wrap"><span class="acc-title">Apa yang dikerjakan {{ cur.data.title }}?</span></span><span class="acc-chevron">›</span></summary>
-                <div class="acc-body"><p>{{ cur.data.description }}</p><p style="margin-top:8px"><Go :href="'/karier/' + cur.data.id">Lihat di katalog karier →</Go></p></div>
+                <summary><span class="acc-title-wrap"><span class="acc-title">Apa yang dikerjakan {{ cur.data.title }}?</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
+                <div class="acc-body"><p>{{ cur.data.description }}</p><p style="margin-top:8px"><Go :href="'/karier/' + cur.data.id">Lihat di katalog karier <Icon name="arrow-right" :size="14" /></Go></p></div>
             </details>
             <details class="acc-card rec-acc" open>
-                <summary><span class="acc-title-wrap"><span class="acc-title">Langkah 1 · SMA arah {{ cur.data.sma.name }}</span></span><span class="acc-chevron">›</span></summary>
+                <summary><span class="acc-title-wrap"><span class="acc-title">Langkah 1 · SMA arah {{ cur.data.sma.name }}</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
                 <div class="acc-body">
                     <p>Mata pelajaran pilihan arah {{ cur.data.sma.name }}: <b>{{ cur.data.sma.subjects.join(', ') }}</b>.</p>
                     <p v-if="!cur.data.sma.any && cur.data.sma.via.length" style="margin-top:8px">Yang paling penting untuk prodinya nanti: <b>{{ cur.data.sma.via.join(', ') }}</b> (mapel pendukung SNBP).</p>
@@ -144,7 +145,7 @@ const UI_ICON = {
                 </div>
             </details>
             <details class="acc-card rec-acc" open>
-                <summary><span class="acc-title-wrap"><span class="acc-title">Langkah 1 (pilihan lain) · SMK</span></span><span class="acc-chevron">›</span></summary>
+                <summary><span class="acc-title-wrap"><span class="acc-title">Langkah 1 (pilihan lain) · SMK</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
                 <div class="acc-body">
                     <ul v-if="cur.data.smk.length" class="klist rec-next">
                         <li v-for="k in cur.data.smk" :key="k.code">
@@ -157,12 +158,12 @@ const UI_ICON = {
                 </div>
             </details>
             <details class="acc-card rec-acc" open>
-                <summary><span class="acc-title-wrap"><span class="acc-title">Langkah 2 · Kuliah</span></span><span class="acc-chevron">›</span></summary>
+                <summary><span class="acc-title-wrap"><span class="acc-title">Langkah 2 · Kuliah</span></span><span class="acc-chevron"><Icon name="chevron-right" :size="16" /></span></summary>
                 <div class="acc-body">
                     <ul class="klist rec-next">
                         <li v-for="p in cur.data.programs" :key="p.id">
                             <b>{{ p.name }}</b> ({{ p.level }}) · {{ fit(p.score).label.toLowerCase() }} {{ fit(p.score).pct }}%<br>
-                            <span><template v-if="p.subjects.length">Mapel pendukung SNBP<template v-if="recs.snbp?.source"> ({{ recs.snbp.source }})</template>: {{ p.subjects.join(' dan/atau ') }} · </template>dibuka di {{ p.offerings_count }} kampus · <Go :href="'/jurusan/' + p.id">lihat kampus →</Go></span>
+                            <span><template v-if="p.subjects.length">Mapel pendukung SNBP<template v-if="recs.snbp?.source"> ({{ recs.snbp.source }})</template>: {{ p.subjects.join(' dan/atau ') }} · </template>dibuka di {{ p.offerings_count }} kampus · <Go :href="'/jurusan/' + p.id">lihat kampus <Icon name="arrow-right" :size="14" /></Go></span>
                         </li>
                     </ul>
                     <p style="margin-top:10px">Kampus belum perlu dipilih sekarang; daftar kampus dan akreditasinya ada di katalog jurusan.</p>
@@ -242,7 +243,7 @@ const UI_ICON = {
                             <div class="rd-career-meta">
                                 <span>KBJI {{ c.code }}</span>
                                 <small v-if="zoneText(c.zone_min, c.zone_max)">{{ zoneText(c.zone_min, c.zone_max) }}</small>
-                                <Go :href="'/karier/' + c.code" class="rd-link">Katalog karier →</Go>
+                                <Go :href="'/karier/' + c.code" class="rd-link">Katalog karier <Icon name="arrow-right" :size="14" /></Go>
                             </div>
                             <span v-if="c.score != null" class="fit-badge rd-career-fit" :class="'fit-' + fit(c.score).tone" title="Kecocokan dengan minatmu">{{ fit(c.score).pct }}%</span>
                         </li>
@@ -264,7 +265,7 @@ const UI_ICON = {
                             <div>
                                 <h3>{{ cur.data.campus.name }}</h3>
                                 <p class="rd-campus-place"><LineIcon :paths="UI_ICON.pin" />{{ ownershipLabel(cur.data.campus) }}<template v-if="campusPlace(cur.data.campus)"> · {{ campusPlace(cur.data.campus) }}</template></p>
-                                <p v-if="cur.data.campus.website" class="rd-campus-site"><a :href="siteUrl(cur.data.campus.website)" target="_blank" rel="noopener">Situs resmi kampus ↗</a></p>
+                                <p v-if="cur.data.campus.website" class="rd-campus-site"><a :href="siteUrl(cur.data.campus.website)" target="_blank" rel="noopener">Situs resmi kampus <Icon name="arrow-up-right" :size="14" /></a></p>
                             </div>
                         </div>
                         <div class="rd-campus-acc">
@@ -284,7 +285,7 @@ const UI_ICON = {
                             </li>
                         </ul>
                     </template>
-                    <Go :href="'/jurusan/' + cur.data.id" class="rd-all-btn">Lihat semua {{ cur.data.offerings_count || '' }} kampus yang membuka prodi ini <span aria-hidden="true">→</span></Go>
+                    <Go :href="'/jurusan/' + cur.data.id" class="rd-all-btn">Lihat semua {{ cur.data.offerings_count || '' }} kampus yang membuka prodi ini <Icon name="arrow-right" :size="14" /></Go>
                 </div>
             </details>
 

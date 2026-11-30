@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import { Head, usePage, router } from '@inertiajs/vue3';
 import Go from '../Components/Go.vue';
 import { VIEW_URL } from '../lib/routes';
+import Icon from '../Components/Icon.vue';
 
 const props = defineProps({
     copy: { type: Object, default: () => ({}) },
@@ -35,7 +36,7 @@ function scrollTo(sel) {
                 <p>{{ heroDesc }}</p>
                 <div class="v2-actions">
                     <Go :href="target" class="ed-button">{{ user ? 'Lanjut ke beranda' : 'Mulai kenali dirimu' }} </Go>
-                    <button type="button" class="v2-link" @click="scrollTo('#landing-features')">Jelajahi dulu <span>↓</span></button>
+                    <button type="button" class="v2-link" @click="scrollTo('#landing-features')">Jelajahi dulu <Icon name="arrow-down" :size="14" /></button>
                 </div>
                 <div class="v2-hero-meta"><span><b>50</b> pertanyaan</span><span><b>6</b> dimensi minat</span><span>Tanpa batas waktu</span></div>
             </div>
@@ -45,12 +46,12 @@ function scrollTo(sel) {
                 <div class="v2-photo-bottom"><span>01 / Mengenal diri</span><h2>Bukan harus jadi siapa.<br>Tapi ingin jadi apa.</h2></div>
             </div>
         </section>
-        <div class="v2-audience"><span>UNTUK SETIAP LANGKAHMU</span><span>SMP</span><span>SMA / SMK</span><span>Mahasiswa</span><span>Masa depan punya banyak jalan ↗</span></div>
+        <div class="v2-audience"><span>UNTUK SETIAP LANGKAHMU</span><span>SMP</span><span>SMA / SMK</span><span>Mahasiswa</span><span>Masa depan punya banyak jalan <Icon name="arrow-up-right" :size="14" /></span></div>
 
         <section class="ed-section" id="landing-features">
             <div class="ed-section-head">
                 <div><div class="ed-kicker">Jelajahi kemungkinan</div><h2>Dunia luas.<br>Pilihanmu juga.</h2></div>
-                <Go :href="VIEW_URL.jurusan" class="ed-text-link">Mulai eksplorasi ↗</Go>
+                <Go :href="VIEW_URL.jurusan" class="ed-text-link">Mulai eksplorasi <Icon name="arrow-up-right" :size="14" /></Go>
             </div>
             <div class="ed-projects">
                 <Go v-for="p in projects" :key="p[1]" :href="p[0]" class="ed-project">
@@ -66,7 +67,7 @@ function scrollTo(sel) {
                 <div class="ed-kicker">Langkah kecil, arah yang jelas</div>
                 <h2>Tidak perlu tahu<br>semuanya sekarang.</h2>
                 <p>ArahDiri membantumu menghubungkan minat dengan pilihan pendidikan dan karier. Jalani satu langkah pada satu waktu.</p>
-                <Go :href="target" class="ed-text-link">Temukan langkah pertamamu ↗</Go>
+                <Go :href="target" class="ed-text-link">Temukan langkah pertamamu <Icon name="arrow-up-right" :size="14" /></Go>
             </div>
             <div>
                 <div class="ed-step"><span>01 /</span><div><h3>Kenali dirimu.</h3><p>Pilih jenjang pendidikanmu dan jawab pertanyaan tes berdasarkan hal yang benar-benar menarik bagimu.</p></div></div>
@@ -80,7 +81,7 @@ function scrollTo(sel) {
                 <div class="ed-kicker">Kenalan dengan RIASEC</div>
                 <h2>Kamu lebih dari<br>satu tipe.</h2>
                 <p>Enam dimensi minat Holland membantu membaca aktivitas yang kamu sukai. Kombinasinya menjadi titik awal untuk mengeksplorasi pilihanmu—bukan batasan masa depanmu.</p>
-                <Go :href="VIEW_URL.tes" class="ed-text-link">Lihat panduan tes ↗</Go>
+                <Go :href="VIEW_URL.tes" class="ed-text-link">Lihat panduan tes <Icon name="arrow-up-right" :size="14" /></Go>
             </div>
             <div class="ed-types">
                 <div v-for="t in types" :key="t[0]" class="ed-type"><b>{{ t[0] }}</b><span>{{ t[1] }}</span></div>
@@ -91,11 +92,5 @@ function scrollTo(sel) {
             <div><h2>Arah berikutnya,<br>dimulai dari kamu.</h2><p>Ambil waktu sejenak. Kenali potensimu lebih dekat.</p></div>
             <Go :href="target" class="ed-button">Temukan arahku </Go>
         </section>
-
-        <footer class="ed-footer">
-            <strong>ArahDiri ↗</strong>
-            <span>Panduan penjurusan &amp; karier</span>
-            <span>© 2026 ArahDiri ·  · <Go :href="VIEW_URL.referensi" class="v2-link">Panduan &amp; referensi</Go></span>
-        </footer>
     </div>
 </template>

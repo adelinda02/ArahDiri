@@ -1216,8 +1216,58 @@ a.ed-project, .v2-explore-grid > a, .v2-shortcuts > a { color: inherit; text-dec
     .q-slide-next-enter-active, .q-slide-next-leave-active, .q-slide-prev-enter-active, .q-slide-prev-leave-active { transition: opacity 300ms ease-in-out; }
     .q-slide-next-enter-from, .q-slide-next-leave-to, .q-slide-prev-enter-from, .q-slide-prev-leave-to { transform: none; }
 }
-@media (max-width: 480px) {
-    .quiz-nav-btn { padding: 12px 16px; }
+/* HP: dua tombol navigasi berbagi lebar kartu, label panjang tidak mendorong kartu keluar layar. */
+@media (max-width: 560px) {
+    .quiz-card {
+        padding: 16px 14px 16px;
+    }
+    .quiz-top-bar {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+    }
+    .quiz-back-btn {
+        padding: 4px 0;
+        font-size: .82rem;
+    }
+    .quiz-back-placeholder { display: none; }
+    .quiz-step-badge {
+        margin-left: auto;
+        font-size: .82rem;
+    }
+    .quiz-qlead {
+        font-size: .78rem;
+        letter-spacing: .04em;
+    }
+    .quiz-qtext {
+        font-size: 1.12rem;
+        margin-bottom: 16px;
+    }
+    .quiz-progress { margin-bottom: 18px; }
+    .quiz-answers { gap: 8px; }
+    .quiz-ans-btn {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 48px;
+        padding: 12px 14px;
+    }
+    .quiz-nav {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+        margin-top: 16px;
+    }
+    .quiz-nav-btn {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        justify-content: center;
+        padding: 12px 10px;
+        gap: 6px;
+        font-size: .88rem;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+    }
 }
 
 /* ---- Hasil: 6 dimensi RIASEC — dominan (biru terang) vs lainnya (navy) ---- */
@@ -1271,3 +1321,213 @@ a.ed-project, .v2-explore-grid > a, .v2-shortcuts > a { color: inherit; text-dec
 .ed-button.ad-retest:hover, .v2-next .ed-button.ad-retest:hover { background: var(--accent-soft) !important; }
 .v2-next .ed-button.ad-retest { color: #FFFFFF !important; border-color: rgba(255, 255, 255, .7) !important; }
 .v2-next .ed-button.ad-retest:hover { background: rgba(255, 255, 255, .12) !important; }
+
+/* ---------- Form login/daftar/lupa sandi: placeholder rata kiri + margin kartu di mobile ---------- */
+/* Padding kiri 42px sebelumnya disediakan untuk .login-input-icon yang tidak dirender. */
+.login-input { padding-left: 14px; text-align: left; }
+.login-wrap {
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: var(--ad-gutter, 16px);
+    padding-right: var(--ad-gutter, 16px);
+}
+.login-wrap .login-card {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Ikon dari Components/Icon.vue */
+.ad-icon { display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
+.ad-explore summary { display: inline-flex; align-items: center; gap: 0; }
+.ad-explore summary .ad-icon { margin-left: 6px; transition: transform .18s ease; vertical-align: middle; }
+.ad-explore[open] summary .ad-icon { transform: rotate(180deg); }
+.search-clear-btn .ad-icon { display: block; }
+.star-close, .career-modal-close { display: inline-flex; align-items: center; justify-content: center; }
+.v2-shortcuts b .ad-icon { display: block; width: 18px; height: 18px; }
+.acc-chevron .ad-icon { display: block; }
+.kartu-bakat-back-icon { display: inline-flex; align-items: center; justify-content: center; }
+.hasil-scroll-down-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+/* ---------- Notifikasi: di bawah header, tidak menutupi kartu/nav, bisa ditutup ---------- */
+.toast {
+    top: calc(76px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    transform: translate(-50%, -10px);
+    pointer-events: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    z-index: 1200;
+    max-width: min(480px, calc(100vw - 32px));
+    box-shadow: 0 8px 28px rgba(7, 15, 31, .18);
+    line-height: 1.45;
+    padding: 12px 10px 12px 18px;
+}
+.toast.show {
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+.toast-msg { flex: 1; min-width: 0; }
+.toast-close {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    padding: 0;
+    opacity: .85;
+}
+.toast-close:hover,
+.toast-close:focus-visible { opacity: 1; background: rgba(255, 255, 255, .14); }
+
+/* ---------- Ruang aman di atas bilah navigasi bawah ---------- */
+/* Pill 64px + jarak dari tepi 16px + napas 16px + safe area. */
+html.has-bottom-nav {
+    scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+}
+html.has-bottom-nav body {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html:not(.has-bottom-nav) body {
+    padding-bottom: 0 !important;
+}
+
+/* ---------- Tipografi: letter-spacing lebih longgar agar kata tidak menempel ---------- */
+h1, h2, h3, h4, .h1, .h2, .h3,
+.view-head .h2, .hero-title-main, .splash-title, .katalog-title,
+.sec-title, .sect-title, .panduan-header-title, .landing-section-title,
+.card-title, .hasil-card-title, .fav-card-title, .c-ladder-title,
+.profile-menu-name, .exp-card-title, .landing-feature-title,
+.panduan-content h4, .panduan-content h3,
+.rd-title-text h2, .rr-head h2, .rg-head h2,
+.kartu-bakat-main-title, .v2-dash-heading h1, .v2-next h2 {
+    letter-spacing: -0.01em;
+}
+h3, h4, .h3, .panduan-header-title, .panduan-content h4,
+.card-title, .hasil-card-title, .landing-feature-title, .landing-section-title,
+.btn-back, .btn-back span, .panduan-back-btn {
+    letter-spacing: 0;
+}
+
+
+/* ---------- Gutter mobile: 16px di semua halaman (selaras kartu masuk) ---------- */
+:root {
+    --ad-gutter: 16px;
+}
+
+@media (max-width: 639px) {
+    :root {
+        --container-pad: var(--ad-gutter);
+    }
+
+    /* Cangkang halaman yang tidak memakai --container-pad */
+    .ed-shell {
+        padding-left: var(--ad-gutter);
+        padding-right: var(--ad-gutter);
+    }
+    .ed-local-note {
+        padding-left: var(--ad-gutter);
+        padding-right: var(--ad-gutter);
+    }
+
+    /* Logo header sebelumnya ditarik -6px ke tepi */
+    .top-row .brand {
+        margin-left: 0;
+    }
+
+    /* Panel admin */
+    html .admin-app .main,
+    .admin-app .main {
+        padding-left: var(--ad-gutter);
+        padding-right: var(--ad-gutter);
+    }
+
+    /* Baris audiens landing tidak boleh memaksa lebar melebihi layar */
+    .v2-audience {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        column-gap: 12px;
+        row-gap: 8px;
+    }
+
+    .star-filters,
+    .star-grid,
+    .ed-projects,
+    .ed-process,
+    .ed-section,
+    .v2-hero,
+    .v2-explore-grid,
+    .v2-dashboard,
+    .fav-grid,
+    .hist-grid,
+    .hasil-mobile-frame,
+    .kartu-bakat-container,
+    .panduan-card,
+    .quiz-card,
+    .login-card,
+    .profile-page-wrap,
+    .langkah-header-card {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .star-filters input,
+    .star-filters select,
+    .star-catalog,
+    .star-catalog h1,
+    .star-catalog p {
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+}
+
+/* 03-velvet memaksa .wrap dan .top-row ke 18px !important di ≤700px. Samakan ke --container-pad. */
+@media (max-width: 700px) {
+    .wrap,
+    .wrap.top-row,
+    .top-row {
+        padding-left: var(--container-pad) !important;
+        padding-right: var(--container-pad) !important;
+    }
+    .wrap .wrap {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+/* Wrap bersarang (Tes panduan/soal) tidak menambah gutter kedua di segala lebar. */
+.wrap .wrap {
+    padding-inline: 0;
+}
+
+/* Landing desktop: baris audiens dan keterangan kartu eksplorasi lebih mudah dibaca. */
+@media (min-width: 1024px) {
+    .v2-audience {
+        font-size: 17px;
+        padding: 26px 0;
+    }
+    .v2-audience > span:first-child,
+    .v2-audience > span:last-child {
+        font-size: 14px;
+        letter-spacing: 0.06em;
+    }
+    .v2-audience > span:last-child svg {
+        width: 16px;
+        height: 16px;
+    }
+    .ed-project small {
+        font-size: 14px;
+        letter-spacing: 0.02em;
+    }
+    .ed-project p {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+}

@@ -4,6 +4,7 @@ import { Head, router, usePage } from '@inertiajs/vue3';
 import AdminLayout from '../../Layouts/AdminLayout.vue';
 import Topline from '../../Components/Admin/Topline.vue';
 import Pager from '../../Components/Admin/Pager.vue';
+import Icon from '../../Components/Icon.vue';
 
 defineOptions({ layout: AdminLayout });
 const props = defineProps({ type: String, items: Object, filters: Object });
@@ -104,7 +105,7 @@ const when = (s) => (s ? new Date(String(s).replace(' ', 'T') + (String(s).inclu
         <template v-if="ed">
             <div class="dialog-head">
                 <div><span class="eyebrow">{{ TYPES[ed.jenis] }} · {{ ed.id }}</span><h2 id="ed-title">{{ ed.title || ed.name }}</h2></div>
-                <button type="button" class="quiet" aria-label="Tutup" @click="dlg.close()">✕</button>
+                <button type="button" class="quiet" aria-label="Tutup" @click="dlg.close()"><Icon name="x" :size="16" /></button>
             </div>
             <p v-if="errors.stamp" class="error">{{ errors.stamp }}</p>
             <dl v-if="ed.info" class="kat-info"><template v-for="(v, k) in ed.info" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></template></dl>
@@ -128,8 +129,8 @@ const when = (s) => (s ? new Date(String(s).replace(' ', 'T') + (String(s).inclu
                     <div class="relation">
                         <h3>Karier terkait (urutan = peringkat)</h3>
                         <small>Karier pertama adalah karier utama prodi. Dipakai untuk rekomendasi karier dan jalur SMP.</small>
-                        <div class="selected"><button v-for="(c, i) in f.careers" :key="c.id" type="button" title="Klik untuk menghapus" @click="f.careers.splice(i, 1)">{{ i + 1 }}. {{ c.label }} ✕</button></div>
-                        <div v-if="f.careers.length > 1" class="selected"><button v-for="(c, i) in f.careers.slice(1)" :key="c.id" type="button" class="quiet" @click="moveUp(i + 1)">↑ {{ c.label.split(' · ')[1] }}</button></div>
+                        <div class="selected"><button v-for="(c, i) in f.careers" :key="c.id" type="button" title="Klik untuk menghapus" @click="f.careers.splice(i, 1)">{{ i + 1 }}. {{ c.label }} <Icon name="x" :size="12" /></button></div>
+                        <div v-if="f.careers.length > 1" class="selected"><button v-for="(c, i) in f.careers.slice(1)" :key="c.id" type="button" class="quiet" @click="moveUp(i + 1)"><Icon name="arrow-up" :size="14" /> {{ c.label.split(' · ')[1] }}</button></div>
                         <input v-model="picker.q" placeholder="Cari karier (judul atau kode KBJI)…" aria-label="Cari karier" @input="findCareers">
                         <div class="picker-results"><button v-for="c in picker.found" :key="c.id" type="button" @click="addCareer(c)">+ {{ c.label }}</button></div>
                     </div>

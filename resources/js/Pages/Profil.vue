@@ -5,6 +5,7 @@ import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import Go from '../Components/Go.vue';
 import { AVATARS } from '../lib/avatars';
 import { ADMIN_EMAIL } from '../lib/contact';
+import Icon from '../Components/Icon.vue';
 
 const props = defineProps({ account: Object, result: Object, levels: Object, avatars: Array });
 const NAMA = { R: 'Realistis', I: 'Investigatif', A: 'Artistik', S: 'Sosial', E: 'Enterprising', C: 'Konvensional' };
@@ -109,7 +110,7 @@ const MENU = [
                 </div>
                 <p class="profile-riasec-desc">Kecenderungan minat dominanmu adalah <b>{{ top3.map((t) => NAMA[t]).join(', ') }}</b> ({{ result.code }}). Rekomendasi sesuai jenjangmu sudah tersimpan.</p>
                 <div class="profile-riasec-actions">
-                    <Go href="/hasil" class="btn btn-primary" style="font-size:.88rem;padding:9px 18px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg><span>Buka Detail Lengkap Rekomendasi &amp; Radar Skor →</span></Go>
+                    <Go href="/hasil" class="btn btn-primary" style="font-size:.88rem;padding:9px 18px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg><span>Buka Detail Lengkap Rekomendasi &amp; Radar Skor <Icon name="arrow-right" :size="14" /></span></Go>
                     <Go href="/tes?ulang=1" class="btn btn-outline" style="font-size:.88rem;padding:9px 16px">Ulangi Tes</Go>
                 </div>
             </template>
@@ -239,7 +240,7 @@ const MENU = [
                                 <div style="flex:1;min-width:0">
                                     <div style="font-weight:800;font-size:1.05rem;color:var(--ink)">{{ edit.name || 'Nama Pengguna' }}</div>
                                     <div style="font-size:0.82rem;color:var(--muted);margin-top:2px">{{ edit.school || 'Sekolah / Kampus' }}</div>
-                                    <div style="font-size:0.75rem;color:var(--accent);font-weight:700;margin-top:4px">● Pratinjau Tampilan Profil</div>
+                                    <div style="font-size:0.75rem;color:var(--accent);font-weight:700;margin-top:4px"><Icon name="dot" :size="10" /> Pratinjau Tampilan Profil</div>
                                 </div>
                             </div>
                             <div class="pform-group">
@@ -280,7 +281,7 @@ const MENU = [
                             <p>Kamu bisa mengubah profil, menghapus riwayat tes, atau menghapus akun beserta seluruh hasil tes kapan saja lewat menu Pengaturan.</p>
                             <h4>5. Untuk orang tua</h4>
                             <p>Banyak pengguna ArahDiri masih di bawah umur. Orang tua atau wali dapat mendampingi anak saat membuat akun dan membaca hasil bersama guru BK.</p>
-                            <p><Go href="/privasi" class="v2-link">Baca kebijakan privasi lengkap ↗</Go></p>
+                            <p><Go href="/privasi" class="v2-link">Baca kebijakan privasi lengkap <Icon name="arrow-up-right" :size="14" /></Go></p>
                         </div>
                         <div class="pmodal-footer"><button type="button" class="btn btn-primary" @click="close">Saya Mengerti</button></div>
                     </template>
@@ -298,7 +299,7 @@ const MENU = [
                             <h4>Metode</h4>
                             <p>Tes 50 pernyataan berbasis model minat Holland (RIASEC): Realistic, Investigative, Artistic, Social, Enterprising, dan Conventional. Profil minat pekerjaan dari O*NET 31.0 dipadankan dengan jabatan KBJI 2026.</p>
                             <h4>Data</h4>
-                            <p>Katalog perguruan tinggi dan prodi PDDikti, akreditasi Direktori BAN-PT, dan Spektrum Keahlian SMK. <Go href="/referensi" class="v2-link">Lihat sumber lengkap ↗</Go></p>
+                            <p>Katalog perguruan tinggi dan prodi PDDikti, akreditasi Direktori BAN-PT, dan Spektrum Keahlian SMK. <Go href="/referensi" class="v2-link">Lihat sumber lengkap <Icon name="arrow-up-right" :size="14" /></Go></p>
                             <h4>Kontak admin</h4>
                             <p>Untuk mengubah jenjang pendidikan, jika tidak bisa mereset kata sandi lewat email, atau melaporkan masalah, hubungi admin ArahDiri lewat email. Sebutkan nama pengguna, email, atau nomor HP akunmu.</p>
                             <a class="about-contact" :href="'mailto:' + ADMIN_EMAIL + '?subject=' + encodeURIComponent('Bantuan akun ArahDiri')">

@@ -46,6 +46,7 @@ class RegisterController extends Controller
         $user->profile()->create();
 
         AuditLog::record('register', $user->id, meta: ['level' => $user->level]);
+        $user->forceFill(['last_login_at' => now()])->save();
         Auth::login($user);
         $request->session()->regenerate();
 

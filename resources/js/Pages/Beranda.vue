@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import { Head, usePage } from '@inertiajs/vue3';
 import Go from '../Components/Go.vue';
 import { VIEW_URL } from '../lib/routes';
+import Icon from '../Components/Icon.vue';
 
 const props = defineProps({
     latest: { type: Object, default: null }, // { holland_code, completed_at }
@@ -22,7 +23,7 @@ const isMhs = computed(() => user.value.level === 'mhs');
                 <h1>Halo, {{ user.name }}.</h1>
                 <p>Langkah kecil hari ini, arah yang lebih jelas esok hari.</p>
             </div>
-            <Go :href="VIEW_URL.profil" class="v2-link">Profil saya ↗</Go>
+            <Go :href="VIEW_URL.profil" class="v2-link">Profil saya <Icon name="arrow-up-right" :size="14" /></Go>
         </div>
 
         <div class="v2-dash-main">
@@ -54,9 +55,9 @@ const isMhs = computed(() => user.value.level === 'mhs');
         </div>
 
         <div class="v2-shortcuts">
-            <Go :href="VIEW_URL.langkah"><span>Rencana pengembangan</span><small>Susun langkah dan tandai progresmu</small><b>↗</b></Go>
-            <Go :href="VIEW_URL.favorit"><span>Pilihan tersimpan</span><small>Lihat jurusan, karier, dan kampus favorit</small><b>↗</b></Go>
-            <Go :href="VIEW_URL.riwayat"><span>Riwayat tes</span><small>Kembali ke hasil perjalanan sebelumnya</small><b>↗</b></Go>
+            <Go :href="VIEW_URL.langkah"><span>Rencana pengembangan</span><small>Susun langkah dan tandai progresmu</small><b><Icon name="arrow-up-right" :size="18" /></b></Go>
+            <Go :href="VIEW_URL.favorit"><span>Pilihan tersimpan</span><small>Lihat jurusan, karier, dan kampus favorit</small><b><Icon name="arrow-up-right" :size="18" /></b></Go>
+            <Go :href="VIEW_URL.riwayat"><span>Riwayat tes</span><small>Kembali ke hasil perjalanan sebelumnya</small><b><Icon name="arrow-up-right" :size="18" /></b></Go>
         </div>
     </div>
 </template>
