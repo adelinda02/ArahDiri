@@ -1,11 +1,13 @@
 <script setup>
-// Profil v14 (vProfil): kartu profil, kartu hasil RIASEC, Pusat Pengaturan Akun + modal-modalnya.
+// Profil: banner sapaan, kartu hasil RIASEC, kartu Pengaturan akun + modal-modalnya (logika & data tidak diubah).
 import { computed, ref, onMounted } from 'vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import Go from '../Components/Go.vue';
 import { AVATARS } from '../lib/avatars';
 import { ADMIN_EMAIL } from '../lib/contact';
 import Icon from '../Components/Icon.vue';
+import LineIcon from '../Components/Hasil/LineIcon.vue';
+import { initials } from '../lib/format';
 
 const props = defineProps({ account: Object, result: Object, levels: Object, avatars: Array });
 const NAMA = { R: 'Realistis', I: 'Investigatif', A: 'Artistik', S: 'Sosial', E: 'Enterprising', C: 'Konvensional' };
@@ -17,7 +19,14 @@ const isDark = ref(document.documentElement.getAttribute('data-theme') === 'dark
 function open(m) { modal.value = m; document.body.style.overflow = 'hidden'; }
 function close() { modal.value = null; document.body.style.overflow = ''; }
 // Masuk dengan kata sandi sementara dari admin → langsung buka Pengaturan Akun untuk menggantinya.
-onMounted(() => { if (usePage().props.auth.user?.must_change_password) open('settings'); });
+onMounted(() => {
+    if (usePage().props.auth.user?.must_change_password) return open('settings');
+    // Dari menu akun di header: /profil?buka=pengaturan → langsung buka jendela Pengaturan.
+    if (new URLSearchParams(window.location.search).get('buka') === 'pengaturan') {
+        open('settings');
+        window.history.replaceState(window.history.state, '', window.location.pathname);
+    }
+});
 function setTheme(next) {
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('arahdiri-theme', next); } catch (e) { /* mode privat */ }
@@ -26,6 +35,23 @@ function setTheme(next) {
 // Pengaturan: bagian mana yang sedang dibuka (null | 'pw' | 'others'). Wajib ganti sandi → langsung terbuka.
 const openSec = ref(usePage().props.auth.user?.must_change_password ? 'pw' : null);
 function toggleSec(s) { openSec.value = openSec.value === s ? null : s; }
+// Tombol "Ganti Password" di banner → jendela Pengaturan dengan bagian kata sandi terbuka.
+function openPassword() { openSec.value = 'pw'; open('settings'); }
+
+// Banner: karakter avatar bila dipilih, selain itu inisial nama (helper yang sama dengan menu akun).
+const avatarSvg = computed(() => AVATARS[props.account.avatar] ?? null);
+const INFO_IC = {
+    school: '<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/><path d="M10 10h4"/>',
+    level: '<path d="m22 10-10-5-10 5 10 5 10-5Z"/><path d="M6 12v5c3.5 2.7 8.5 2.7 12 0v-5M22 10v6"/>',
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/>',
+    mail: '<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 7 9 6 9-6"/>',
+};
+const info = computed(() => [
+    ['school', 'Sekolah / kampus', props.account.current_program || props.account.school],
+    ['level', 'Jenjang', props.account.level_label],
+    ['phone', 'Nomor HP', props.account.phone],
+    ['mail', 'Email', props.account.email],
+]);
 
 const edit = useForm({
     name: props.account.name, email: props.account.email, phone: props.account.phone, level: props.account.level,
@@ -64,67 +90,73 @@ const ICONS = {
     history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
 };
 const MENU = [
-    ['settings', 'Menu Pengaturan', 'Mode tampilan, ganti kata sandi, dan keluar dari semua perangkat.'],
-    ['privacy', 'Menu Kebijakan Privasi', 'Data apa yang disimpan ArahDiri dan untuk apa.'],
-    ['about', 'Menu Tentang Kami', 'Memuat informasi serta latar belakang dari aplikasi ArahDiri.'],
-    ['terms', 'Menu Ketentuan Layanan', 'Berisi aturan dan syarat penggunaan aplikasi.'],
-    ['logout', 'Menu Keluar', 'Berfungsi untuk melakukan logout dari akun ArahDiri.'],
+    ['settings', 'Pengaturan', 'Mode tampilan, ganti kata sandi, dan keluar dari semua perangkat.'],
+    ['privacy', 'Kebijakan Privasi', 'Data apa yang disimpan ArahDiri dan untuk apa.'],
+    ['about', 'Tentang Kami', 'Memuat informasi serta latar belakang dari aplikasi ArahDiri.'],
+    ['terms', 'Ketentuan Layanan', 'Berisi aturan dan syarat penggunaan aplikasi.'],
+    ['logout', 'Keluar', 'Berfungsi untuk melakukan logout dari akun ArahDiri.'],
 ];
 </script>
 
 <template>
     <Head title="Profil" />
-    <div class="wrap profile-page-wrap">
-        <div class="profile-header-card">
-            <div class="profile-header-main">
-                <div class="profile-avatar-container">
-                    <div class="profile-avatar-ring" v-html="AVATARS[account.avatar] || AVATARS.avatar1"></div>
-                    <button type="button" class="profile-avatar-badge" title="Ubah karakter profil" @click="open('edit')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" v-html="pen"></svg></button>
-                </div>
-                <div class="profile-info-content">
-                    <div class="profile-title-row">
-                        <h2 class="profile-user-name">{{ account.name }}</h2>
-                        <span class="profile-status-pill" title="Akun terdaftar"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12" /></svg>Akun Terdaftar</span>
-                    </div>
-                    <p class="profile-user-email"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg><span>{{ account.email }}</span></p>
-                    <div class="profile-meta-tags">
-                        <span class="profile-meta-chip">Jenjang: <b>{{ account.level_label }}</b></span>
-                        <span v-if="account.current_program || account.school" class="profile-meta-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>{{ account.current_program || account.school }}</span>
-                    </div>
-                    <p class="profile-bio-text">"{{ account.bio || 'Masa Depanmu, Pilihanmu, Arahmu!' }}"</p>
-                </div>
-            </div>
-            <div class="profile-header-actions">
-                <button type="button" class="btn profile-edit-btn" @click="open('edit')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" v-html="pen"></svg><span>Edit Profil</span></button>
-            </div>
-        </div>
+    <div class="wrap profile-page-wrap pf-page">
+        <header class="pf-head">
+            <h1 class="pf-title">Profil Saya</h1>
+            <p class="pf-sub">Kelola dan perbarui informasi pribadimu agar rekomendasi ArahDiri makin pas.</p>
+        </header>
 
-        <div class="profile-riasec-card">
-            <template v-if="result">
-                <div class="profile-riasec-header">
-                    <div class="profile-riasec-badge">
-                        <span class="tag" style="background:var(--accent-soft);color:var(--accent);font-weight:700"> Hasil Asesmen Holland</span>
-                        <h3>Kode Minat: <span class="profile-riasec-code">{{ result.code }}</span></h3>
-                    </div>
-                    <div class="profile-riasec-top3"><span v-for="t in top3" :key="t" class="riasec-top-chip"><b>{{ t }}</b> {{ NAMA[t] }}</span></div>
+        <section class="pf-banner" aria-label="Ringkasan profil">
+            <span class="pf-orb pf-orb--1" aria-hidden="true"></span>
+            <span class="pf-orb pf-orb--2" aria-hidden="true"></span>
+            <span class="pf-orb pf-orb--3" aria-hidden="true"></span>
+
+            <div class="pf-avatar-wrap">
+                <div v-if="avatarSvg" class="pf-avatar pf-avatar--art" v-html="avatarSvg"></div>
+                <div v-else class="pf-avatar" aria-hidden="true">{{ initials(account.name) }}</div>
+                <button type="button" class="pf-avatar-edit" title="Ubah karakter profil" aria-label="Ubah karakter profil" @click="open('edit')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" v-html="pen"></svg></button>
+            </div>
+
+            <div class="pf-main">
+                <div class="pf-hello-row">
+                    <h2 class="pf-hello">Halo, {{ account.name }}</h2>
+                    <span class="pf-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>Akun Terdaftar</span>
                 </div>
-                <p class="profile-riasec-desc">Kecenderungan minat dominanmu adalah <b>{{ top3.map((t) => NAMA[t]).join(', ') }}</b> ({{ result.code }}). Rekomendasi sesuai jenjangmu sudah tersimpan.</p>
-                <div class="profile-riasec-actions">
-                    <Go href="/hasil" class="btn btn-primary" style="font-size:.88rem;padding:9px 18px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg><span>Buka Detail Lengkap Rekomendasi &amp; Radar Skor <Icon name="arrow-right" :size="14" /></span></Go>
-                    <Go href="/tes?ulang=1" class="btn btn-outline" style="font-size:.88rem;padding:9px 16px">Ulangi Tes</Go>
+                <ul class="pf-info">
+                    <li v-for="row in info" :key="row[0]" :class="{ 'is-empty': !row[2] }">
+                        <LineIcon :paths="INFO_IC[row[0]]" />
+                        <span class="pf-sr">{{ row[1] }}: </span>
+                        <span class="pf-info-val">{{ row[2] || '-' }}</span>
+                    </li>
+                </ul>
+                <p class="pf-quote">"{{ account.bio || 'Masa Depanmu, Pilihanmu, Arahmu!' }}"</p>
+            </div>
+
+            <div class="pf-actions">
+                <button type="button" class="pf-btn pf-btn--ghost" @click="openPassword">Ganti Password</button>
+                <button type="button" class="pf-btn pf-btn--solid" @click="open('edit')">Perbarui Profil</button>
+            </div>
+        </section>
+
+        <section class="pf-card pf-riasec" aria-labelledby="pf-riasec-title">
+            <h3 id="pf-riasec-title" class="pf-card-title">Hasil Asesmen Holland</h3>
+            <template v-if="result">
+                <p class="pf-code">Kode minat <b>{{ result.code }}</b></p>
+                <div class="pf-chips"><span v-for="t in top3" :key="t" class="pf-chip" :class="'pf-chip--' + t"><b>{{ t }}</b> · {{ NAMA[t] }}</span></div>
+                <p class="pf-desc">Kecenderungan minat dominanmu adalah <b>{{ top3.map((t) => NAMA[t]).join(', ') }}</b>. Rekomendasi sesuai jenjangmu sudah tersimpan.</p>
+                <div class="pf-card-actions">
+                    <Go href="/hasil" class="btn btn-primary">Lihat rekomendasi &amp; radar skor</Go>
+                    <Go href="/tes?ulang=1" class="btn btn-outline">Ulangi tes</Go>
                 </div>
             </template>
             <template v-else>
-                <p class="profile-riasec-desc">Kamu belum menyelesaikan tes minat.</p>
-                <div class="profile-riasec-actions"><Go href="/tes" class="btn btn-primary">Mulai Tes RIASEC</Go></div>
+                <p class="pf-desc">Kamu belum menyelesaikan tes minat.</p>
+                <div class="pf-card-actions"><Go href="/tes" class="btn btn-primary">Mulai Tes RIASEC</Go></div>
             </template>
-        </div>
+        </section>
 
-        <section class="profile-options-section">
-            <div class="profile-section-heading">
-                <h3 class="profile-section-title">Pusat Pengaturan Akun</h3>
-                <p class="profile-section-subtitle">Sesuaikan preferensi aplikasi, lihat riwayat tes, tinjau kebijakan privasi, informasi kami, serta ketentuan layanan ArahDiri.</p>
-            </div>
+        <section class="pf-card profile-options-section" aria-labelledby="pf-settings-title">
+            <h3 id="pf-settings-title" class="pf-card-title">Pengaturan akun</h3>
             <div class="profile-menu-grid">
                 <a v-if="isAdmin" href="/admin" class="profile-menu-item" style="text-decoration:none;color:inherit">
                     <div class="profile-menu-icon-box ic-settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></svg></div>
@@ -133,7 +165,7 @@ const MENU = [
                 </a>
                 <Link href="/riwayat" class="profile-menu-item" style="text-decoration:none;color:inherit">
                     <div class="profile-menu-icon-box ic-history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" v-html="ICONS.history"></svg></div>
-                    <div class="profile-menu-text"><h4 class="profile-menu-name">Menu Riwayat Tes</h4><p class="profile-menu-desc">Lihat dan buka kembali hasil tes sebelumnya.</p></div>
+                    <div class="profile-menu-text"><h4 class="profile-menu-name">Riwayat Tes</h4><p class="profile-menu-desc">Lihat dan buka kembali hasil tes sebelumnya.</p></div>
                     <div class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6" /></svg></div>
                 </Link>
                 <article v-for="m in MENU" :key="m[0]" class="profile-menu-item" :class="{ 'item-logout': m[0] === 'logout' }" role="button" tabindex="0" @click="open(m[0])" @keydown.enter="open(m[0])">
@@ -142,6 +174,11 @@ const MENU = [
                     <div class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6" /></svg></div>
                 </article>
             </div>
+        </section>
+
+        <section class="pf-about" aria-labelledby="pf-about-title">
+            <h3 id="pf-about-title">Mengenal ArahDiri</h3>
+            <p>ArahDiri membantumu mengenali minat lewat tes berbasis model Holland (RIASEC), lalu menghubungkannya dengan pilihan program SMK, jurusan kuliah, kampus, dan karier yang relevan. Hasilnya adalah bahan diskusi, bukan keputusan akhir. Bicarakan bersama orang tua dan guru BK sebelum menentukan langkah.</p>
         </section>
     </div>
 

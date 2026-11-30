@@ -6,6 +6,8 @@ import Go from '../Components/Go.vue';
 import Icon from '../Components/Icon.vue';
 import TopSearch from '../Components/TopSearch.vue';
 import SplashScreen from '../Components/SplashScreen.vue';
+import AccountMenu from '../Components/AccountMenu.vue';
+import SiteFooter from '../Components/SiteFooter.vue';
 import { VIEW_URL, homeUrl } from '../lib/routes';
 import { toast } from '../lib/toast';
 
@@ -98,9 +100,7 @@ onBeforeUnmount(() => document.documentElement.classList.remove('has-bottom-nav'
             <TopSearch />
 
             <div class="top-actions">
-                <Go v-if="user" :href="VIEW_URL.profil" class="pill auth-pill" id="authpill" :title="`Buka Profil Pengguna (${user.name})`">
-                    <Icon name="user" /><span><b>{{ user.name }}</b></span>
-                </Go>
+                <AccountMenu v-if="user" :user="user" />
                 <Go v-else :href="VIEW_URL.login" class="pill auth-pill" id="authpill" title="Halaman Masuk & Pendaftaran Akun">
                     <Icon name="login" /><span><b>Masuk / Daftar</b></span>
                 </Go>
@@ -116,9 +116,7 @@ onBeforeUnmount(() => document.documentElement.classList.remove('has-bottom-nav'
         <p v-if="isAuthView" class="ed-local-note">Akun dan progres baru tersimpan pribadi di server. Akun demo lama tidak otomatis menjadi akun terdaftar.</p>
     </main>
 
-    <footer class="wrap foot">
-        <p>ArahDiri 2026 by Alya, Yuni, Linda · <Go href="/referensi" class="v2-link">Panduan &amp; referensi</Go> · <Go href="/privasi" class="v2-link">Kebijakan privasi</Go></p>
-    </footer>
+    <SiteFooter />
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <nav class="bottom-nav-bar" id="bottom-nav-bar" aria-label="Navigasi Bawah" :style="{ display: hideBottomNav ? 'none' : 'block' }">

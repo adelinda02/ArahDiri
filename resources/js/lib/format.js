@@ -80,3 +80,11 @@ export const siteUrl = (w) => (w ? (w.startsWith('http') ? w : 'https://' + w) :
 
 /** Lencana netral (tanpa penilaian cocok/kurang cocok), mis. untuk profesi dari jurusan yang sudah dipilih pengguna. */
 export const neutralFit = (score) => ({ pct: pct(score), label: 'Kecocokan minat', tone: 'good' });
+
+/** Inisial nama untuk avatar (mis. "Ariana Celsi" -> "AC", "ariana" -> "AR"). Dipakai di banner profil dan menu akun. */
+export function initials(name) {
+    const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '?';
+    const s = parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : parts[0].slice(0, 2);
+    return s.toUpperCase();
+}
