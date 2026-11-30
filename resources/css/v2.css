@@ -1826,3 +1826,14 @@ main#app { padding-bottom: 40px; }
 .dm-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: #1D70B8; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .dm-trigger:hover { text-decoration: underline; }
 :root[data-theme="dark"] .dm-trigger { color: #8cc4ef; }
+
+/* =====================================================================
+ * BILAH NAVIGASI BAWAH: hanya di HP (<768px). Tablet & desktop memakai navigasi header,
+ * jadi bar disembunyikan dan ruang bawah tambahannya dihapus.
+ * Di HP: padding bawah = tinggi bar (56px) + jarak dari tepi (15px) + napas + safe area (aturan 112px di atas).
+ * ===================================================================== */
+@media (min-width: 768px) {
+    .bottom-nav-bar { display: none !important; }
+    html.has-bottom-nav { scroll-padding-bottom: 0; }
+    html.has-bottom-nav body { padding-bottom: 0 !important; }
+}

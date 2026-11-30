@@ -131,14 +131,11 @@ onBeforeUnmount(() => document.documentElement.classList.remove('has-bottom-nav'
                 <div class="bnav-icon-wrap"><Icon name="compass" /></div>
                 <span class="bnav-label">Eksplor</span>
             </Go>
-            <Go :href="VIEW_URL.favorit" class="bottom-nav-item" :class="{ active: current('favorit') }" title="Daftar Destinasi & Item yang Disimpan" id="bnav-fav">
-                <div class="bnav-icon-wrap">
-                    <Icon name="heart" />
-                    <span v-if="user?.favorites_count" class="bnav-badge" id="bnav-fav-badge">{{ user.favorites_count }}</span>
-                </div>
-                <span class="bnav-label">Favorit</span>
+            <Go :href="VIEW_URL.tes" class="bottom-nav-item" :class="{ active: current('tes') }" title="Mulai atau lanjutkan Tes Minat" id="bnav-tes">
+                <div class="bnav-icon-wrap"><Icon name="clipboard" /></div>
+                <span class="bnav-label">Tes Minat</span>
             </Go>
-            <Go :href="user ? VIEW_URL.profil : VIEW_URL.login" class="bottom-nav-item" :class="{ active: ['profil', 'riwayat', 'langkah', 'hasil'].includes(view) }" title="Halaman Akun & Profil Aktif" id="bnav-account">
+            <Go :href="user ? VIEW_URL.profil : VIEW_URL.login" class="bottom-nav-item" :class="{ active: ['profil', 'riwayat', 'langkah', 'hasil', 'favorit'].includes(view) }" title="Halaman Akun & Profil Aktif" id="bnav-account">
                 <div class="bnav-icon-wrap"><Icon name="account" /></div>
                 <span class="bnav-label">Akun</span>
             </Go>
