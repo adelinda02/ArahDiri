@@ -30,7 +30,9 @@ const COLUMNS = [
         title: 'Bantuan',
         links: [
             { label: 'Panduan & Referensi', href: '/referensi' },
+            { label: 'Tentang Kami', href: '/profil?buka=about' },
             { label: 'Kebijakan Privasi', href: '/privasi' },
+            { label: 'Ketentuan Layanan', href: '/profil?buka=terms' },
         ],
     },
 ];

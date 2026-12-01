@@ -1,6 +1,6 @@
 <script setup>
 // Profil: banner sapaan, kartu hasil RIASEC, kartu Pengaturan akun + modal-modalnya (logika & data tidak diubah).
-import { computed, ref, onMounted } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import Go from '../Components/Go.vue';
 import { AVATARS } from '../lib/avatars';
@@ -17,16 +17,26 @@ const modal = ref(null); // settings | edit | privacy | about | terms | logout |
 const isDark = ref(document.documentElement.getAttribute('data-theme') === 'dark');
 
 function open(m) { modal.value = m; document.body.style.overflow = 'hidden'; }
-function close() { modal.value = null; document.body.style.overflow = ''; }
-// Masuk dengan kata sandi sementara dari admin → langsung buka Pengaturan Akun untuk menggantinya.
-onMounted(() => {
-    if (usePage().props.auth.user?.must_change_password) return open('settings');
-    // Dari menu akun di header: /profil?buka=pengaturan → langsung buka jendela Pengaturan.
-    if (new URLSearchParams(window.location.search).get('buka') === 'pengaturan') {
-        open('settings');
+function close() {
+    modal.value = null;
+    document.body.style.overflow = '';
+    if (new URLSearchParams(window.location.search).get('buka')) {
         window.history.replaceState(window.history.state, '', window.location.pathname);
     }
+}
+// Masuk dengan kata sandi sementara dari admin → langsung buka Pengaturan Akun untuk menggantinya.
+// Dari menu akun / footer: /profil?buka=pengaturan|about|terms|privasi → buka jendela terkait.
+const BUKA = { pengaturan: 'settings', about: 'about', terms: 'terms', privasi: 'privacy', privacy: 'privacy' };
+function openFromQuery() {
+    const b = new URLSearchParams(window.location.search).get('buka');
+    if (b && BUKA[b]) open(BUKA[b]);
+}
+onMounted(() => {
+    if (usePage().props.auth.user?.must_change_password) return open('settings');
+    openFromQuery();
 });
+// Bila sudah berada di /profil lalu diklik dari footer, URL berubah tanpa remount.
+watch(() => usePage().url, openFromQuery);
 function setTheme(next) {
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('arahdiri-theme', next); } catch (e) { /* mode privat */ }
@@ -87,15 +97,7 @@ const ICONS = {
     about: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
     terms: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
-    history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
 };
-const MENU = [
-    ['settings', 'Pengaturan', 'Mode tampilan, ganti kata sandi, dan keluar dari semua perangkat.'],
-    ['privacy', 'Kebijakan Privasi', 'Data apa yang disimpan ArahDiri dan untuk apa.'],
-    ['about', 'Tentang Kami', 'Memuat informasi serta latar belakang dari aplikasi ArahDiri.'],
-    ['terms', 'Ketentuan Layanan', 'Berisi aturan dan syarat penggunaan aplikasi.'],
-    ['logout', 'Keluar', 'Berfungsi untuk melakukan logout dari akun ArahDiri.'],
-];
 </script>
 
 <template>
@@ -153,27 +155,6 @@ const MENU = [
                 <p class="pf-desc">Kamu belum menyelesaikan tes minat.</p>
                 <div class="pf-card-actions"><Go href="/tes" class="btn btn-primary">Mulai Tes RIASEC</Go></div>
             </template>
-        </section>
-
-        <section class="pf-card profile-options-section" aria-labelledby="pf-settings-title">
-            <h3 id="pf-settings-title" class="pf-card-title">Pengaturan akun</h3>
-            <div class="profile-menu-grid">
-                <a v-if="isAdmin" href="/admin" class="profile-menu-item" style="text-decoration:none;color:inherit">
-                    <div class="profile-menu-icon-box ic-settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></svg></div>
-                    <div class="profile-menu-text"><h4 class="profile-menu-name">Panel Admin</h4><p class="profile-menu-desc">Ringkasan, data hasil, akreditasi, katalog, dan konten.</p></div>
-                    <div class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6" /></svg></div>
-                </a>
-                <Link href="/riwayat" class="profile-menu-item" style="text-decoration:none;color:inherit">
-                    <div class="profile-menu-icon-box ic-history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" v-html="ICONS.history"></svg></div>
-                    <div class="profile-menu-text"><h4 class="profile-menu-name">Riwayat Tes</h4><p class="profile-menu-desc">Lihat dan buka kembali hasil tes sebelumnya.</p></div>
-                    <div class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6" /></svg></div>
-                </Link>
-                <article v-for="m in MENU" :key="m[0]" class="profile-menu-item" :class="{ 'item-logout': m[0] === 'logout' }" role="button" tabindex="0" @click="open(m[0])" @keydown.enter="open(m[0])">
-                    <div class="profile-menu-icon-box" :class="'ic-' + m[0]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" v-html="ICONS[m[0]]"></svg></div>
-                    <div class="profile-menu-text"><h4 class="profile-menu-name">{{ m[1] }}</h4><p class="profile-menu-desc">{{ m[2] }}</p></div>
-                    <div class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6" /></svg></div>
-                </article>
-            </div>
         </section>
 
         <section class="pf-about" aria-labelledby="pf-about-title">

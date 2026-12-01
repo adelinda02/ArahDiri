@@ -375,12 +375,9 @@ body{background:radial-gradient(ellipse at 0 0,#b3cce055,transparent 42%),radial
 .dev-chk-hint{color:var(--muted, #1d70b8)}
 .profile-header-card::before{background:radial-gradient(circle at 10% 20%,rgba(11,60,93,0.06),transparent 55%),radial-gradient(circle at 90% 80%,rgba(11,60,93,0.06),transparent 55%)}
 .profile-avatar-ring{box-shadow:0 6px 20px rgba(11,60,93,0.22)}
-.profile-menu-item:hover{box-shadow:0 10px 24px -6px rgba(11,60,93,0.1)}
-.profile-menu-item.item-logout:hover{border-color:#5aa9e6}
 .ic-settings{color:#1d70b8}
 .ic-edit{color:#1d70b8}
 .ic-logout{color:#1d70b8}
-.profile-menu-item.item-logout:hover .profile-menu-arrow{color:#1d70b8}
 .avatar-pick-item.active{box-shadow:0 4px 14px rgba(11,60,93,0.3)}
 .pwd-strength-fill{background:#5aa9e6}
 .pwd-strength-fill.weak{background:#5aa9e6}
@@ -1004,9 +1001,6 @@ a.ed-project, .v2-explore-grid > a, .v2-shortcuts > a { color: inherit; text-dec
 .fp-alert { margin: 16px 0 0; padding: 10px 14px; border-radius: 12px; background: #FDECEA; border: 1px solid #F5C2BD; color: #8A1C12; font-size: .86rem; }
 .login-sub-row a.login-link-btn, .login-sub-row button.login-link-btn { text-decoration: none; }
 
-/* Profil: ikon kartu "Menu Riwayat Tes" */
-.ic-history { background: rgba(29, 112, 184, .12); color: #1D70B8; }
-:root[data-theme="dark"] .ic-history { background: rgba(90, 169, 230, .16); color: #5AA9E6; }
 
 /* Profil: jenjang terkunci untuk pengguna biasa */
 #prof-level:disabled { opacity: 1; cursor: default; color: var(--ink); -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none !important; }
@@ -1640,7 +1634,7 @@ h3, h4, .h3, .panduan-header-title, .panduan-content h4,
 .pf-banner .pf-btn--solid { background: #fff; color: var(--pf-blue); }
 .pf-banner .pf-btn--solid:hover { background: #eef4ff; }
 
-.pf-card, .pf-page .pf-card.profile-options-section { margin: 18px 0 0; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--glass-shadow); }
+.pf-card { margin: 18px 0 0; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--glass-shadow); }
 .pf-page .pf-card-title { margin: 0 0 12px; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.08rem; }
 .pf-code { margin: 0 0 10px; color: var(--ink-secondary); font-size: .92rem; }
 .pf-code b { color: var(--accent); font-size: 1.15rem; letter-spacing: .1em; margin-left: 4px; }
@@ -1656,12 +1650,6 @@ h3, h4, .h3, .panduan-header-title, .panduan-content h4,
 .pf-page .pf-desc { margin: 12px 0 16px; color: var(--ink-secondary); line-height: 1.6; }
 .pf-card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-.pf-page .profile-menu-grid { margin-top: 0; }
-.pf-page .item-logout .profile-menu-icon-box { background: rgba(220, 38, 38, .1); color: #dc2626; }
-.pf-page .item-logout .profile-menu-name { color: #dc2626; }
-.pf-page .profile-menu-item.item-logout:hover { border-color: #fca5a5; }
-.pf-page .profile-menu-item.item-logout:hover .profile-menu-arrow { color: #dc2626; }
-
 .pf-about { margin: 18px 0 0; padding: 20px 24px; border-radius: 16px; background: var(--accent-soft); border: 1px solid var(--line); }
 .pf-page .pf-about h3 { margin: 0 0 8px; color: var(--ink); font-weight: 800; font-size: 1.05rem; }
 .pf-page .pf-about p { margin: 0; color: var(--ink-secondary); line-height: 1.65; }
@@ -1674,8 +1662,6 @@ h3, h4, .h3, .panduan-header-title, .panduan-content h4,
 :root[data-theme="dark"] .pf-chip--S { background: rgba(17, 113, 141, .26); color: #7dd3ec; }
 :root[data-theme="dark"] .pf-chip--E { background: rgba(154, 91, 19, .26); color: #fcd34d; }
 :root[data-theme="dark"] .pf-chip--C { background: rgba(29, 99, 176, .28); color: #93c5fd; }
-:root[data-theme="dark"] .pf-page .item-logout .profile-menu-icon-box { background: rgba(248, 113, 113, .14); color: #f87171; }
-:root[data-theme="dark"] .pf-page .item-logout .profile-menu-name { color: #f87171; }
 
 @media (max-width: 900px) {
     .pf-banner { grid-template-columns: auto minmax(0, 1fr); }
@@ -1691,7 +1677,7 @@ h3, h4, .h3, .panduan-header-title, .panduan-content h4,
     .pf-hello-row { justify-content: center; }
     .pf-info { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
     .pf-actions { width: 100%; min-width: 0; }
-    .pf-card, .pf-page .pf-card.profile-options-section, .pf-about { padding: 18px; }
+    .pf-card, .pf-about { padding: 18px; }
 }
 @media (max-width: 380px) {
     .pf-actions { flex-direction: column; }
