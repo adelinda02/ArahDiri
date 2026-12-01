@@ -33,7 +33,7 @@ const sim = (q) => '/admin/simulator?' + new URLSearchParams(q).toString();
             <span class="badge" :class="{ hidden: x.status === 'selesai' }">{{ x.status }}</span>
         </div>
         <p v-if="x.message" style="margin:12px 0">“{{ x.message }}”</p>
-        <p v-if="x.recs.length" style="margin:8px 0;font-size:13px"><b>Yang dilihat siswa:</b> <span v-for="(r, i) in x.recs" :key="i">{{ KIND[r.kind] || r.kind }} #{{ r.rank }} {{ r.name }} ({{ Math.round(r.score * 100) }}%)<template v-if="i < x.recs.length - 1"> · </template></span></p>
+        <p v-if="x.recs.length" style="margin:8px 0;font-size:var(--fs-caption)"><b>Yang dilihat siswa:</b> <span v-for="(r, i) in x.recs" :key="i">{{ KIND[r.kind] || r.kind }} #{{ r.rank }} {{ r.name }} ({{ Math.round(r.score * 100) }}%)<template v-if="i < x.recs.length - 1"> · </template></span></p>
         <div class="field" style="margin-top:10px"><label :for="'n' + x.id">Catatan admin</label><textarea :id="'n' + x.id" v-model="notes[x.id]" maxlength="2000" rows="2" placeholder="Temuan atau tindakan, mis. ubah kata kunci SMK 6.1"></textarea></div>
         <div class="actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
             <a v-if="x.simulate" :href="sim(x.simulate)"><button type="button">Buka di simulator</button></a>

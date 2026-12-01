@@ -4,6 +4,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import LineIcon from '../Hasil/LineIcon.vue';
+import KatalogIcon from '../KatalogIcon.vue';
 import CareerDetailModal from './CareerDetailModal.vue';
 import MajorDetailModal from './MajorDetailModal.vue';
 import CampusDetailModal from './CampusDetailModal.vue';
@@ -22,6 +23,16 @@ const title = computed(() => {
     if (status.value === 'ok' && data.value?.name) return data.value.name;
     if (status.value === 'notfound') return 'Data tidak ditemukan';
     return top.value?.title || 'Memuat detail…';
+});
+
+// Ikon pop-up jurusan & karier. Jurusan: jenjang adalah bagian pertama "meta" (mis. "D3 · Sosial · Kode minat CES").
+// Karier: id detail adalah kode KBJI.
+const catalogIcon = computed(() => {
+    const type = top.value?.type;
+    if (status.value !== 'ok' || !data.value) return null;
+    if (type === 'jurusan') return { type, key: `${data.value.name}|${String(data.value.meta ?? '').split(' · ')[0]}` };
+    if (type === 'karier') return { type, key: String(data.value.id) };
+    return null;
 });
 
 // Nama halaman asal untuk tombol "Kembali ke …".
@@ -130,11 +141,16 @@ onBeforeUnmount(() => {
                             <LineIcon paths='<path d="M18 6 6 18"/><path d="m6 6 12 12"/>' />
                         </button>
                     </div>
-                    <span class="dm-kind">Detail {{ TYPE_LABEL[top.type] }}</span>
-                    <h2 id="dm-title" ref="titleEl" class="dm-title" tabindex="-1">{{ title }}</h2>
-                    <p v-if="status === 'ok' && data?.meta" class="dm-meta">{{ data.meta }}</p>
-                    <div v-if="badges.length" class="dm-badges">
-                        <span v-for="b in badges" :key="b.text" class="dm-badge" :class="b.cls">{{ b.text }}</span>
+                    <div class="dm-head-main">
+                        <KatalogIcon v-if="catalogIcon" :type="catalogIcon.type" :lookup-key="catalogIcon.key" :size="96" />
+                        <div class="dm-head-text">
+                            <span class="dm-kind">Detail {{ TYPE_LABEL[top.type] }}</span>
+                            <h2 id="dm-title" ref="titleEl" class="dm-title" tabindex="-1">{{ title }}</h2>
+                            <p v-if="status === 'ok' && data?.meta" class="dm-meta">{{ data.meta }}</p>
+                            <div v-if="badges.length" class="dm-badges">
+                                <span v-for="b in badges" :key="b.text" class="dm-badge" :class="b.cls">{{ b.text }}</span>
+                            </div>
+                        </div>
                     </div>
                 </header>
 

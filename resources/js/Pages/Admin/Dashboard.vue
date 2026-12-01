@@ -116,7 +116,7 @@ const canLink = (h) => !isEditor || EDITOR_LINKS.includes(h.key);
 .db-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .db-head h2, .db-group { font-size: 17px; letter-spacing: -.01em; margin: 0; color: var(--ink); }
 .db-group { margin: 28px 0 12px; }
-.db-pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+.db-pill { font-size: var(--fs-caption); font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; }
 .db-pill.ok { background: #dcfce7; color: #166534; }
 .db-todo { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 12px; align-items: start; }
 .db-report { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 16px; border: 1.5px solid #1D70B8; background: #E3F0FB; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
@@ -124,7 +124,7 @@ const canLink = (h) => !isEditor || EDITOR_LINKS.includes(h.key);
 .db-report.empty { border-color: var(--line); background: white; }
 .db-report-n { flex: none; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; font-weight: 800; background: #1D70B8; color: #fff; }
 .db-report.empty .db-report-n { background: #E3F0FB; color: #1D70B8; }
-.db-report small, .dh-item small { display: block; color: var(--muted); margin-top: 3px; line-height: 1.45; font-size: 12.5px; }
+.db-report small, .dh-item small { display: block; color: var(--muted); margin-top: 3px; line-height: 1.45; font-size: var(--fs-caption); }
 .db-arrow { margin-left: auto; font-size: 22px; color: #1D70B8; }
 .db-health { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 .dh-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; background: white; }
@@ -132,7 +132,7 @@ const canLink = (h) => !isEditor || EDITOR_LINKS.includes(h.key);
 .dh-item.lv-warn { border-color: #fcd34d; background: #fffbeb; }
 a.dh-item:hover { border-color: #1D70B8; }
 .dh-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
-.panel h3 { font-size: 15px; margin: 0 0 6px; color: var(--ink); }
+.panel h3 { font-size: var(--fs-body); margin: 0 0 6px; color: var(--ink); }
 .panel h3 small { font-weight: 500; color: var(--muted); }
 .grid2 :deep(.bar-row), .grid2 .bar-row { grid-template-columns: minmax(120px, 1.1fr) 1fr 44px; margin: 16px 0; }
 .bar-row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

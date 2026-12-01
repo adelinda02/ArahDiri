@@ -185,8 +185,8 @@ const when = (s) => (s ? new Date(String(s).replace(' ', 'T') + (String(s).inclu
 .kat-check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .kat-check input { width: auto; }
 .kat-edited { background: #fff4d6; color: #8a5a00; }
-.kat-info { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 16px; font-size: 13px; }
+.kat-info { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 16px; font-size: var(--fs-caption); }
 .kat-info dt { color: var(--muted); }
 .kat-info dd { margin: 0; }
-.riasec label { display: grid; gap: 4px; font-weight: 700; font-size: 13px; }
+.riasec label { display: grid; gap: 4px; font-weight: 700; font-size: var(--fs-caption); }
 </style>

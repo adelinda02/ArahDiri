@@ -1,0 +1,95 @@
+/*
+ * Skala tipografi ArahDiri (terpusat). Dimuat paling akhir.
+ * Ukuran HP pada lebar 375px, desktop pada 1366px; di antaranya naik halus dengan clamp().
+ * Tidak ada teks di bawah --fs-caption (13px).
+ */
+:root {
+    --fs-caption: 0.8125rem;                                              /* 13 → 13 */
+    --fs-small: 0.875rem;                                                 /* 14 → 14 */
+    --fs-body: 1rem;                                                      /* 16 → 16 */
+    --fs-lead: clamp(1.0625rem, calc(1.0388rem + 0.1009vw), 1.125rem);    /* 17 → 18 */
+    --fs-h3: clamp(1.25rem, calc(1.1554rem + 0.4036vw), 1.5rem);          /* 20 → 24 */
+    --fs-h2: clamp(2rem, calc(1.7162rem + 1.2109vw), 2.75rem);            /* 32 → 44 */
+    --fs-h1: clamp(2.5rem, calc(1.9324rem + 2.4218vw), 4rem);             /* 40 → 64 */
+    --fs-ui: 0.9375rem;                                                   /* 15: menu & tombol */
+}
+
+/* ---------- Jenis huruf: Plus Jakarta Sans (mengganti Georgia dan huruf mono) ---------- */
+:root, :root[data-theme] { --font-mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+html body .ed-heading-row h1 em, html body .v2-hero h1 em,
+html body .v2-photo-bottom h2, html body .v2-next h2 { font-family: var(--font-body); font-weight: 500; }
+html body .ed-type b, html body .ad-letter { font-family: var(--font-body); font-weight: 700; }
+
+/* ---------- Judul ---------- */
+html body h1, html body h2, html body h3 { text-wrap: balance; }
+html body .v2-hero h1 { font-size: var(--fs-h1); }
+/* judul halaman dan judul bagian: satu ukuran */
+html body #app :is(.star-catalog h1, .pf-title, .v2-dash-heading h1, .login-card h1, h2.h2),
+html body #app :is(.ed-section-head h2, .ed-process h2, .ed-riasec h2, .ed-cta h2,
+    .v2-dash-section h2, .v2-next h2, .star-catalog h2) { font-size: var(--fs-h2); line-height: 1.15; }
+/* judul kartu */
+html body #app :is(.ed-project h3, .ed-step h3, .v2-explore-grid h3, .v2-level h3, .star-card h3, .v2-photo-bottom h2,
+    .rs-card-title, .aip-head h2, .aip-main h3, .pf-hello, .pf-card-title, .pf-about h3, .dev-guide-title,
+    .rb-nick, .quiz-qtext, .pastel-header-title) { font-size: var(--fs-h3); line-height: 1.3; }
+
+/* ---------- Paragraf dan deskripsi kartu ---------- */
+html body #app p:not(.eyebrow, .rb-eyebrow, .quiz-qlead, .aip-method, .ad-method, .ed-local-note, .site-foot-legal-name),
+html body .dm-dialog p:not(.dm-meta, .dm-small),
+html body .pmodal-body p { font-size: var(--fs-body); line-height: 1.6; }
+html body #app :is(.v2-hero-copy > p, .star-catalog > div > p:not(.star-notice), .pf-sub, p.lead) { font-size: var(--fs-lead); line-height: 1.6; }
+html body #app :is(.aip-method, .ad-method, .ed-local-note) { font-size: var(--fs-small) !important; line-height: 1.6; }
+
+/* ---------- Tautan teks, jenjang ---------- */
+html body #app :is(.v2-audience > span, .ed-text-link, .v2-link, .login-link-btn, .hasil-pdf-link, .star-detail, .panduan-back-btn) { font-size: var(--fs-body); }
+
+/* ---------- Menu navigasi dan tombol (15px) ---------- */
+html body :is(.ad-nav > a, .ad-nav > button, .ad-explore > summary, .ad-dropdown b, .bottom-nav-bar .bnav-label,
+    .pill.auth-pill, .acct-btn, .btn, .ed-button, .btn-back, .quiz-back-btn, .quiz-nav-btn, .quiz-ans-label,
+    .rb-btn, .rt-pill, .pf-btn, .dev-filter-btn, .smk-chips button, .smk-job, .panduan-btn-mulai),
+html body .admin-app :is(.sidebar nav button, .sidebar footer a, .sidebar footer button, main button) { font-size: var(--fs-ui) !important; }
+
+/* ---------- Label statistik, nomor "01 /", nama tipe RIASEC (small) ---------- */
+html body #app :is(.v2-hero-meta, .v2-hero-meta > span, .ed-project-line small, .ed-step > span, .v2-photo-bottom > span,
+    .ed-type span, .v2-index) { font-size: var(--fs-small); }
+html body #app .v2-hero-meta b { font-size: var(--fs-lead); }
+
+/* ---------- Kicker, subjudul logo, badge (caption, 700) ---------- */
+html body :is(.ed-kicker, .v2-label, .eyebrow, .rb-eyebrow, .dev-guide-eyebrow, .aip-kicker, .smk-jobs-label, .dm-kind,
+    .brand .brand-sub, .site-foot-badge, .pf-badge, .ad-dom-badge, .aip-badge, .fit-badge, .dev-cat-badge,
+    .quiz-step-badge, .dev-guide-meta-badge, .modal-tag-pill, .badge, .dm-badge, .db-pill,
+    .v2-photo-top, .v2-photo-top > span) { font-size: var(--fs-caption) !important; font-weight: 700; }
+html body #app .v2-audience > span:first-child { font-size: var(--fs-caption); font-weight: 700; }
+html body .admin-app :is(small, .sidebar small, .nav-group) { font-size: var(--fs-caption); }
+
+/* ---------- Footer ---------- */
+html body .site-foot .site-foot-link { font-size: var(--fs-small); }
+html body .site-foot .site-foot-title { font-size: var(--fs-body); }
+html body .site-foot .site-foot-desc { font-size: var(--fs-body); line-height: 1.6; }
+
+/* ---------- Hiasan lingkaran foto hero: di samping tulisan, tidak menimpanya ---------- */
+html body .v2-photo-top { gap: 12px; }
+html body .v2-photo-top > span:last-child { display: block; width: auto; height: auto; min-width: 0; border: 0; border-radius: 0; }
+html body .v2-photo-top::after { content: ""; flex: none; width: 36px; height: 36px; box-sizing: border-box; border: 1px solid #ffffff80; border-radius: 50%; }
+
+/* ---------- Penyesuaian agar tidak terpotong ---------- */
+/* subjudul logo disembunyikan bila tidak muat (tidak diperkecil) */
+@media (max-width: 1199.98px) { html body .brand .brand-sub { display: none !important; } }
+@media (max-width: 639.98px) {
+    html body .ed-section-head { flex-wrap: wrap; }
+    html body .ed-section-head > div { flex: 1 1 100%; }
+}
+html body .admin-app .toolbar { flex-wrap: wrap; }
+html body .riasec-radar-svg .rr-label { font-size: 14px; }
+html body #app code, html body .admin-app code { font-family: var(--font-body); font-size: var(--fs-small); }
+@media (max-width: 479.98px) { html body .ed-types { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html body .admin-app .sim-sliders { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); min-width: 0; }
+html body .admin-app .form-grid > .field { min-width: 0; }
+html body .brand .brand-sub { white-space: nowrap; }
+/* jarak agar teks yang membesar tidak menempel */
+html body #app .v2-explore-grid h3 { margin-bottom: 8px; }
+html body #app .ed-cta h2 + p, html body #app .star-notice { margin-top: 12px; }
+@media (max-width: 639.98px) {
+    html body .v2-dash-heading { flex-wrap: wrap; gap: 4px; }
+    html body .v2-dash-heading > .v2-link { white-space: nowrap; }
+    html body #app .rb-actions .rb-btn { padding-inline: 8px; gap: 6px; white-space: nowrap; }
+}

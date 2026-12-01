@@ -25,22 +25,22 @@
         header { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #204692; padding-bottom: 10px; margin-bottom: 16px; }
         header img { width: 44px; height: 44px; border-radius: 50%; }
         header b { font-size: 17pt; display: block; }
-        header small { color: #2654af; letter-spacing: .08em; font-size: 8pt; }
+        header small { color: #2654af; letter-spacing: .08em; font-size: 9.75pt; }
         h1 { font-size: 18pt; margin: 0 0 4px; }
         h2 { font-size: 13pt; margin: 22px 0 8px; color: #142c5d; border-left: 4px solid #295abb; padding-left: 8px; }
         h3 { font-size: 11.5pt; margin: 0 0 4px; }
         .meta { color: #2654af; font-size: 10pt; margin: 0 0 4px; }
-        .code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 20pt; font-weight: 700; color: #204692; }
+        .code { font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif; font-size: 20pt; font-weight: 700; color: #204692; }
         table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
         td, th { padding: 5px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
-        th { color: #2654af; font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; }
+        th { color: #2654af; font-size: 9.75pt; text-transform: uppercase; letter-spacing: .05em; }
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .bar { height: 8px; background: #e5ecf7; border-radius: 6px; overflow: hidden; }
         .bar i { display: block; height: 100%; background: #204692; }
         .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; break-inside: avoid; }
-        .card small, .note { color: #475569; font-size: 9.5pt; }
-        .pill { display: inline-block; background: #e5ecf7; color: #204692; border-radius: 99px; padding: 1px 8px; font-size: 9pt; font-weight: 700; margin-right: 4px; }
-        footer { margin-top: 22px; border-top: 1px solid #cbd5e1; padding-top: 8px; font-size: 8.5pt; color: #475569; }
+        .card small, .note { color: #475569; font-size: 9.75pt; }
+        .pill { display: inline-block; background: #e5ecf7; color: #204692; border-radius: 99px; padding: 1px 8px; font-size: 9.75pt; font-weight: 700; margin-right: 4px; }
+        footer { margin-top: 22px; border-top: 1px solid #cbd5e1; padding-top: 8px; font-size: 9.75pt; color: #475569; }
         .actions { max-width: 210mm; margin: 12px auto; display: flex; gap: 8px; justify-content: flex-end; }
         .actions button, .actions a { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid #204692; background: #204692; color: #fff; cursor: pointer; text-decoration: none; }
         .actions a { background: #fff; color: #204692; }

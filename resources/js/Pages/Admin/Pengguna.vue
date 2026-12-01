@@ -75,9 +75,9 @@ async function copy(t) { try { await navigator.clipboard.writeText(t); } catch (
 .pg-issued { border: 2px solid #334eac; margin-bottom: 18px; }
 .pg-level { white-space: nowrap; }
 .pg-level > span:first-child { margin-right: 8px; }
-.pg-level-btn { padding: 3px 10px !important; font-size: 12px !important; }
+.pg-level-btn { padding: 3px 10px !important; font-size: var(--fs-caption) !important; }
 .pg-level select { display: block; margin-bottom: 6px; min-width: 130px; }
 .pg-level-actions { display: inline-flex; gap: 6px; }
-.pg-level-actions button { padding: 4px 10px !important; font-size: 12px !important; }
+.pg-level-actions button { padding: 4px 10px !important; font-size: var(--fs-caption) !important; }
 .pg-pass { font-size: 20px; font-weight: 700; padding: 6px 12px; background: #e7f1ff; border-radius: 8px; letter-spacing: .04em; }
 </style>

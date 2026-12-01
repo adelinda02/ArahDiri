@@ -1,0 +1,579 @@
+/* Cermin SEMUA ukuran font dari v14/, dipetakan ke skala di tipografi.css (minimum 13px).
+   Urutan dan selektor sama dengan sumbernya agar cascade tidak berubah. Folder v14/ tidak disunting. */
+body{font-size:var(--fs-small)}
+.career-modal-close{font-size:18px}
+.c-badge{font-size:var(--fs-caption)}
+.c-header-block h2{font-size:clamp(1.4rem,3vw,1.85rem)}
+.c-header-sub{font-size:var(--fs-body)}
+.c-sect-title{font-size:var(--fs-small)}
+.c-box{font-size:.92rem}
+.c-task-item{font-size:.92rem}
+.c-ladder-step{font-size:var(--fs-caption)}
+.c-ladder-title{font-size:.92rem}
+.c-ladder-exp{font-size:var(--fs-caption)}
+.c-ladder-salary{font-size:var(--fs-caption)}
+.c-stat-lbl{font-size:var(--fs-caption)}
+.c-stat-val{font-size:1.1rem}
+.c-stat-desc{font-size:var(--fs-small)}
+.c-tag-pill{font-size:var(--fs-small)}
+.riasec-badge{font-size:1.15rem}
+.feature-cta-icon{font-size:24px}
+.bnav-label{font-size:var(--fs-caption)}
+.bnav-badge{font-size:var(--fs-caption)}
+.hasil-code-banner-badge{font-size:var(--fs-caption)!important}
+.adventure-tag-pill{font-size:var(--fs-caption)}
+.adventure-stars{font-size:var(--fs-small)}
+.top3-code-pill{font-size:var(--fs-small)}
+.top3-code-pill .pill-letter{font-size:var(--fs-caption)}
+.hasil-profile-title-text{font-size:clamp(1.45rem, 2.8vw, 1.85rem)}
+.profile-desc-icon{font-size:1.3rem}
+.profile-desc-paragraph{font-size:var(--fs-body)}
+.dim-sec-title{font-size:1.22rem}
+.dim-sec-desc{font-size:var(--fs-small)}
+.dim-rank-badge{font-size:var(--fs-caption)}
+.dim-title-label{font-size:var(--fs-body)}
+.dim-pct-number{font-size:1.25rem}
+.dim-raw-score{font-size:var(--fs-caption)}
+.dim-summary-desc{font-size:var(--fs-small)}
+.dimensions-expandable-btn{font-size:var(--fs-small)}
+.exp-chevron{font-size:var(--fs-body)}
+.pastel-header-icon{font-size:1.35rem}
+.pastel-header-title{font-size:1.08rem}
+.pastel-bullet-item{font-size:var(--fs-small)}
+.pastel-bullet-icon{font-size:var(--fs-body)}
+.rec-badge-type{font-size:var(--fs-caption)}
+.rec-card-category{font-size:var(--fs-caption)}
+.rec-card-title{font-size:1.12rem}
+.rec-card-sub{font-size:var(--fs-caption)}
+.rec-card-reason-box{font-size:var(--fs-small)}
+.rec-btn-detail{font-size:var(--fs-small)}
+.hasil-back-btn{font-size:var(--fs-body)}
+.hasil-header-badge{font-size:var(--fs-caption)}
+.hasil-pill-btn{font-size:var(--fs-small)}
+.hasil-chip{font-size:var(--fs-small)}
+.campus-rec-badge{font-size:var(--fs-small)}
+.campus-rec-badge .campus-rec-icon{font-size:var(--fs-body)}
+.campus-rec-badge .campus-rec-arrow{font-size:var(--fs-small)}
+.hasil-hero-fallback-icon{font-size:1.8rem}
+.hasil-hero-fallback-pill{font-size:var(--fs-caption)}
+.hasil-hero-fallback-title{font-size:1.05rem}
+.hasil-hero-fallback-sub{font-size:var(--fs-caption)}
+.hasil-hero-badge{font-size:var(--fs-caption)}
+.hasil-card-title{font-size:1.3rem}
+.hasil-meta-item{font-size:var(--fs-small)}
+.hasil-meta-item .meta-icon{font-size:1.05rem}
+.hasil-synergy-pill{font-size:var(--fs-caption)}
+.hasil-synergy-code-badge{font-size:var(--fs-caption)}
+.hasil-synergy-title{font-size:clamp(1.15rem, 2.4vw, 1.45rem)}
+.hasil-synergy-persona{font-size:var(--fs-small)}
+.essence-icon{font-size:1.25rem}
+.essence-title{font-size:var(--fs-caption)}
+.essence-p{font-size:var(--fs-small)}
+.pillar-title-wrap{font-size:var(--fs-small)}
+.pillar-pct-badge{font-size:var(--fs-caption)}
+.pillar-role{font-size:var(--fs-caption)}
+.pillar-desc{font-size:var(--fs-small)}
+.meta-label-pros{font-size:var(--fs-caption)}
+.meta-label-cons{font-size:var(--fs-caption)}
+.meta-list-item{font-size:var(--fs-small)}
+.meta-item-icon{font-size:var(--fs-body)}
+details.acc-card summary{font-size:var(--fs-body)!important}
+details.acc-card .acc-icon{font-size:1.15rem!important}
+details.acc-card .acc-chevron{font-size:1.1rem!important}
+details.acc-card .acc-body{font-size:var(--fs-small)!important}
+.trio-badge-type{font-size:var(--fs-caption)}
+.trio-badge-match{font-size:var(--fs-caption)}
+.trio-card-category{font-size:var(--fs-caption)}
+.trio-card-title{font-size:1.05rem}
+.trio-card-sub{font-size:var(--fs-small)}
+.trio-card-desc{font-size:var(--fs-small)}
+.trio-card-tag{font-size:var(--fs-caption)}
+.trio-btn-detail{font-size:var(--fs-small)}
+.trio-btn-tab{font-size:var(--fs-caption)}
+.hasil-analysis-title{font-size:var(--fs-body)}
+.hasil-analysis-subhead{font-size:var(--fs-small)}
+.hasil-analysis-row{font-size:var(--fs-small)}
+.hasil-opt-icon{font-size:1.3rem}
+.hasil-opt-name{font-size:var(--fs-body)}
+.hasil-opt-sub{font-size:var(--fs-caption)}
+.hasil-opt-btn{font-size:var(--fs-small)}
+.hasil-holland-pill{font-size:var(--fs-caption)}
+.hasil-holland-pct-title{font-size:1.05rem}
+.hasil-holland-pct-desc{font-size:var(--fs-small)}
+.top3-pct-role-pill{font-size:var(--fs-caption)}
+.top3-pct-strength{font-size:var(--fs-caption)}
+.top3-pct-letter-circle{font-size:1.4rem}
+.top3-pct-big-val{font-size:1.55rem}
+.top3-pct-raw-badge{font-size:var(--fs-caption)}
+.top3-pct-fullname{font-size:var(--fs-small)}
+.top3-pct-explain{font-size:var(--fs-caption)}
+.top3-pct-meta-item{font-size:var(--fs-caption)}
+.top3-pct-synergy-icon{font-size:1.3rem}
+.top3-pct-synergy-title{font-size:var(--fs-small)}
+.top3-pct-synergy-p{font-size:var(--fs-small)}
+.exp-card-icon-box{font-size:1.5rem}
+.exp-card-tag{font-size:var(--fs-caption)}
+.exp-card-title{font-size:1.35rem}
+.exp-card-desc{font-size:0.92rem}
+.exp-card-link{font-size:var(--fs-body)}
+.katalog-hero-eyebrow{font-size:var(--fs-small)}
+.katalog-title{font-size:clamp(1.8rem, 3.2vw, 2.35rem)}
+.katalog-desc{font-size:clamp(0.98rem, 1.3vw, 1.12rem)}
+.katalog-perso-banner{font-size:0.92rem}
+.katalog-search-input{font-size:var(--fs-body)}
+.katalog-search-clear{font-size:1.1rem}
+.katalog-pill{font-size:var(--fs-small)}
+.katalog-meta-row{font-size:var(--fs-small)}
+.katalog-card-tag-sub{font-size:var(--fs-caption)}
+.katalog-card-desc-brief{font-size:var(--fs-small)}
+.modal-custom-close-float{font-size:var(--fs-body)}
+.modal-main-title{font-size:clamp(1.4rem, 2.6vw, 1.85rem)}
+.modal-sub-title{font-size:var(--fs-body)}
+.modal-custom-sect-title{font-size:var(--fs-small)}
+.modal-custom-card{font-size:var(--fs-small)}
+.modal-tag-pill{font-size:var(--fs-caption)}
+.katalog-badge-kat{font-size:var(--fs-caption)}
+.katalog-badge-jenjang{font-size:var(--fs-caption)}
+.katalog-badge-riasec-fit{font-size:var(--fs-caption)}
+.katalog-card-title{font-size:1.25rem}
+.katalog-card-desc{font-size:var(--fs-small)}
+.katalog-card-box{font-size:var(--fs-small)}
+.katalog-card-box-label{font-size:var(--fs-caption)}
+.katalog-detail-btn{font-size:var(--fs-small)}
+.katalog-empty-icon{font-size:2.8rem}
+.katalog-empty-title{font-size:1.3rem}
+.katalog-empty-desc{font-size:var(--fs-body)}
+.hasil-riasec-eyebrow{font-size:var(--fs-caption)}
+.hasil-riasec-title{font-size:clamp(1.4rem, 2.6vw, 1.85rem)}
+.hasil-riasec-subtitle{font-size:var(--fs-body)}
+.hasil-radar-footer-pill{font-size:var(--fs-small)}
+.hasil-code-badge{font-size:1.05rem}
+.hasil-code-name{font-size:1.05rem}
+.hasil-code-pct{font-size:1.15rem}
+.hasil-code-desc{font-size:var(--fs-small)}
+.hasil-arti-icon{font-size:1.15rem}
+.hasil-arti-title{font-size:1.05rem}
+.hasil-arti-paragraph{font-size:var(--fs-body)}
+.hasil-arti-disclaimer{font-size:var(--fs-small)}
+.hasil-scroll-down-btn{font-size:1.15rem}
+.career-eyebrow{font-size:var(--fs-caption)}
+.career-main-title{font-size:clamp(1.4rem, 2.6vw, 1.8rem)}
+.career-meta-line{font-size:var(--fs-small)}
+.career-badge-mint{font-size:var(--fs-caption)}
+.career-badge-category{font-size:var(--fs-caption)}
+.career-lead-description{font-size:var(--fs-body)}
+.career-reason-icon{font-size:1.15rem}
+.career-reason-title{font-size:var(--fs-body)}
+.career-reason-desc{font-size:0.92rem}
+.career-acc-icon-wrap{font-size:1.25rem}
+.career-acc-title{font-size:var(--fs-body)}
+.career-acc-sub{font-size:var(--fs-small)}
+.career-acc-body{font-size:var(--fs-small)}
+.career-duty-list{font-size:var(--fs-small)}
+.career-workenv-box b{font-size:var(--fs-small)}
+.career-workenv-box p{font-size:var(--fs-small)}
+.career-btn-fav .fav-icon{font-size:1.25rem}
+.career-btn-fav .fav-label{font-size:var(--fs-small)}
+.career-scroll-indicator{font-size:var(--fs-body)}
+.career-btn-explore-major{font-size:var(--fs-body)}
+.kartu-bakat-back-icon{font-size:1.6rem}
+.kartu-bakat-eyebrow{font-size:var(--fs-caption)}
+.kartu-bakat-main-title{font-size:clamp(1.35rem, 2.5vw, 1.85rem)}
+.kartu-bakat-subtitle{font-size:var(--fs-small)}
+.btn-bakat-action{font-size:var(--fs-small)}
+.bakat-badge-pill{font-size:0.92rem}
+.bakat-pct-badge{font-size:0.92rem}
+.bakat-card-bottom{font-size:var(--fs-small)}
+.btn-lihat-semua-karakter{font-size:var(--fs-body)}
+.brand-name{font-size:25px}
+.brand-sub{font-size:var(--fs-caption)}
+.foot{font-size:var(--fs-caption)}
+.ed-kicker{font-size:var(--fs-caption)}
+.ed-hero-top>span{font-size:var(--fs-caption)}
+.ed-heading-row h1{font-size:clamp(54px,6.8vw,100px)}
+.ed-intro p{font-size:var(--fs-body)}
+.ed-button{font-size:var(--fs-caption)}
+.ed-arrow{font-size:21px}
+.ed-feature-text small{font-size:var(--fs-caption)}
+.ed-feature-text h2{font-size:clamp(30px,4vw,52px)}
+.ed-round{font-size:32px}
+.ed-feature-tag{font-size:var(--fs-caption)}
+.ed-strip{font-size:var(--fs-caption)}
+.ed-strip b{font-size:18px}
+.ed-section-head h2{font-size:clamp(32px,4vw,54px)}
+.ed-text-link{font-size:var(--fs-caption)}
+.ed-project-media>span{font-size:23px}
+.ed-project h3{font-size:24px}
+.ed-project small{font-size:var(--fs-caption)}
+.ed-project p{font-size:var(--fs-caption)}
+.ed-process h2{font-size:clamp(38px,4vw,57px)}
+.ed-process p{font-size:var(--fs-small)}
+.ed-step>span{font-size:var(--fs-caption)}
+.ed-step h3{font-size:22px}
+.ed-riasec h2{font-size:35px}
+.ed-riasec p{font-size:var(--fs-small)}
+.ed-type b{font-size:32px}
+.ed-type span{font-size:var(--fs-caption)}
+.ed-cta h2{font-size:clamp(34px,4vw,54px)}
+.ed-cta p{font-size:var(--fs-caption)}
+.ed-footer{font-size:var(--fs-caption)}
+.ed-footer strong{font-size:20px}
+.ed-nav button{font-size:var(--fs-caption)}
+.ed-local-note{font-size:var(--fs-caption)}
+@media (min-width:1000px){
+.sec-header h2{font-size:36px!important}
+}
+@media (max-width:560px){
+.ed-heading-row h1{font-size:56px}
+.ed-feature-text h2{font-size:31px}
+.ed-round{font-size:25px}
+.ed-strip{font-size:var(--fs-caption)}
+.ed-strip b{font-size:var(--fs-body)}
+.ed-project h3{font-size:23px}
+.ed-section-head h2{font-size:35px}
+.ed-text-link{font-size:var(--fs-caption)}
+.ed-footer{font-size:var(--fs-caption)}
+.brand-name{font-size:22px}
+.auth-pill{font-size:var(--fs-caption)!important}
+.ed-kicker{font-size:var(--fs-caption)}
+}
+.brand-sub{font-size:var(--fs-caption)!important}
+.ed-kicker{font-size:var(--fs-caption)}
+.v2-hero h1{font-size:clamp(44px,4.65vw,68px)}
+.v2-hero-copy>p{font-size:var(--fs-body)}
+.ed-button{font-size:var(--fs-caption)}
+.v2-link{font-size:var(--fs-caption)}
+.v2-hero-meta{font-size:var(--fs-caption)}
+.v2-hero-meta b{font-size:var(--fs-body)}
+.v2-photo-top{font-size:var(--fs-caption)}
+.v2-photo-top>span:last-child{font-size:21px}
+.v2-photo-bottom>span{font-size:var(--fs-caption)}
+.v2-photo-bottom h2{font-size:31px}
+.v2-audience{font-size:var(--fs-caption)}
+.v2-audience>span:first-child,.v2-audience>span:last-child{font-size:var(--fs-caption)}
+.ed-section-head h2{font-size:44px}
+.ed-project h3{font-size:22px}
+.ed-project p{font-size:var(--fs-caption)}
+.ed-project small{font-size:var(--fs-caption)}
+.ed-process h2{font-size:46px}
+.ed-step h3{font-size:24px}
+.ed-cta h2{font-size:45px}
+.v2-dash-heading h1{font-size:36px}
+.v2-dash-heading p{font-size:var(--fs-caption)}
+.v2-label{font-size:var(--fs-caption)}
+.v2-next h2{font-size:40px}
+.v2-next p{font-size:var(--fs-caption)}
+.v2-level h3{font-size:23px}
+.v2-level p{font-size:var(--fs-caption)}
+.v2-levels button{font-size:var(--fs-caption)}
+.v2-dash-section h2{font-size:28px}
+.v2-index{font-size:var(--fs-caption)}
+.v2-index span{font-size:19px}
+.v2-explore-grid h3{font-size:23px}
+.v2-explore-grid p{font-size:var(--fs-caption)}
+.v2-shortcuts span{font-size:var(--fs-caption)}
+.v2-shortcuts small{font-size:var(--fs-caption)}
+.v2-shortcuts b{font-size:21px}
+.katalog-hero-box h1{font-size:clamp(27px,3vw,38px)!important}
+.kartu-bakat-main-title{font-size:clamp(25px,3vw,34px)!important}
+@media (max-width:1000px){
+.v2-hero h1{font-size:49px}
+}
+@media (max-width:700px){
+.v2-hero h1{font-size:clamp(42px,9vw,58px)}
+.v2-hero-copy>p{font-size:var(--fs-small)}
+.v2-photo-bottom h2{font-size:28px}
+.v2-hero-meta{font-size:var(--fs-caption)}
+.v2-audience{font-size:var(--fs-caption)}
+.v2-audience>span:first-child{font-size:var(--fs-caption)}
+.ed-section-head h2,.ed-process h2{font-size:36px}
+.ed-riasec h2{font-size:32px}
+.ed-cta h2{font-size:36px}
+.v2-dash-heading h1{font-size:30px}
+.v2-dash-heading p{font-size:var(--fs-caption)}
+.v2-next h2{font-size:35px}
+.v2-levels button{font-size:var(--fs-caption)}
+.v2-explore-grid h3{font-size:22px}
+.v2-explore-grid p{font-size:var(--fs-caption)}
+.v2-shortcuts small{font-size:var(--fs-caption)}
+.brand-name{font-size:21px!important}
+.auth-pill{font-size:var(--fs-caption)!important}
+.katalog-hero-box h1{font-size:28px!important}
+.ed-text-link{font-size:var(--fs-caption)}
+.kartu-bakat-main-title{font-size:26px!important}
+}
+.ad-nav>button,.ad-explore>summary{font-size:inherit;font-size:var(--fs-caption)}
+.brand-sub{font-size:var(--fs-caption)}
+.ed-project h3{font-size:24px}
+.ad-section-heading h2,.ad-conclusion h2{font-size:25px}
+.ad-section-heading p,.ad-dimension p,.ad-synergy p{font-size:var(--fs-caption)}
+.ad-code{font-size:var(--fs-caption)}
+.ad-letter{font-size:20px}
+.ad-dim-head h3{font-size:var(--fs-small)}
+.ad-dim-head strong{font-size:20px}
+.ad-dim-meta{font-size:var(--fs-caption)}
+.ad-synergy h3{font-size:var(--fs-body)}
+.ad-conclusion>p{font-size:var(--fs-small)}
+.ad-path-grid article>span{font-size:var(--fs-caption)}
+.ad-path-grid h3{font-size:17px}
+.ad-path-grid p{font-size:var(--fs-small)}
+.ad-path-grid small{font-size:var(--fs-caption)}
+.ad-method{font-size:var(--fs-caption)!important}
+@media (max-width:650px){
+.ad-dim-head h3{font-size:var(--fs-body)}
+.ad-section-heading h2,.ad-conclusion h2{font-size:23px}
+}
+.star-add-target{font-size:30px}
+.star-catalog h1{font-size:clamp(26px,4vw,42px)}
+.star-notice{font-size:var(--fs-caption)}
+.star-card-top{font-size:var(--fs-caption)}
+.star-card h3{font-size:21px}
+.star-card p{font-size:var(--fs-small)}
+.star-score{font-size:var(--fs-caption)}
+.star-filters input,.star-filters select,#star-target-form input,#star-target-form select{font-size:inherit}
+.star-row small{font-size:var(--fs-caption)}
+.star-modal h2{font-size:26px}
+.star-close{font-size:24px}
+#star-target-form label{font-size:var(--fs-small)}
+body{font-size:var(--fs-body)}
+button,select,input{font-size:inherit}
+h1, .h1, .view-head .h2, .hero-title-main, .splash-title, .katalog-title{font-size:clamp(1.85rem, 3.2vw, 2.25rem)}
+h2, .h2, .sec-title, .sect-title, .panduan-header-title, .landing-section-title{font-size:clamp(1.35rem, 2.2vw, 1.6rem)}
+h3, .h3, .card-title, .hasil-card-title, .fav-card-title, .c-ladder-title, .profile-menu-name, .exp-card-title, .landing-feature-title{font-size:1.15rem}
+p, .lead, .desc, .summary, .landing-hero-desc, .katalog-desc, .exp-card-desc, .landing-feature-text{font-size:var(--fs-body)}
+.note, .tag, .chip, .badge, .meta-item, .eyebrow, .sub, .bnav-label, .katalog-hero-eyebrow, .exp-card-tag{font-size:var(--fs-small)}
+.hero-steer-badge{font-size:var(--fs-caption)}
+.brand-name{font-size:1.35rem}
+.brand-sub{font-size:var(--fs-caption)}
+.pill{font-size:var(--fs-small)}
+.top-search-input{font-size:inherit;font-size:var(--fs-small)}
+.search-clear-btn{font-size:var(--fs-caption)}
+.search-pop-header{font-size:var(--fs-caption)}
+.search-pop-chip{font-size:var(--fs-caption)}
+.search-sec-title{font-size:var(--fs-caption)}
+.search-item-title{font-size:var(--fs-small)}
+.search-item-sub{font-size:var(--fs-caption)}
+.search-item-tag{font-size:var(--fs-caption)}
+.search-empty{font-size:var(--fs-small)}
+.slogan-eyebrow{font-size:var(--fs-caption)}
+.slogan-title{font-size:clamp(1.9rem,4.6vw,2.85rem)}
+.slogan-desc{font-size:1.06rem}
+.sub-nav-btn{font-size:1.1rem}
+.jcard b{font-size:1.25rem}
+.jcard span{font-size:var(--fs-small)}
+.jchip{font-size:var(--fs-small)}
+.mhs-badge{font-size:var(--fs-caption)}
+.mhs-banner-body h3{font-size:1.22rem}
+.mhs-banner-body p{font-size:.92rem}
+.tes-badge{font-size:var(--fs-caption)}
+.tes-title{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.tes-desc{font-size:var(--fs-body)}
+.tes-meta-icon{font-size:1.4rem}
+.tes-meta-item b{font-size:var(--fs-caption)}
+.tes-meta-item span{font-size:var(--fs-body)}
+.tes-start-btn{font-size:1.08rem}
+.quiz-back-btn{font-size:var(--fs-small)}
+.quiz-step-badge{font-size:var(--fs-small)}
+.quiz-step-badge b{font-size:var(--fs-body)}
+.quiz-qtext{font-size:clamp(1.28rem,3vw,1.72rem)}
+.quiz-ans-icon{font-size:1.35rem}
+.quiz-ans-label{font-size:var(--fs-body)}
+@media (max-width:560px){
+.quiz-ans-label{font-size:var(--fs-small)}
+}
+.sec-title{font-size:clamp(1.4rem,3vw,1.9rem)}
+.btn-outline{font-size:var(--fs-small)}
+.feat-card-badge{font-size:var(--fs-caption)}
+.feat-card h3{font-size:1.15rem}
+.feat-card-meta{font-size:var(--fs-small)}
+.feat-card-desc{font-size:var(--fs-small)}
+.feat-card-box{font-size:var(--fs-small)}
+.feat-card-box b{font-size:var(--fs-caption)}
+.feat-card-btn{font-size:var(--fs-small)}
+@media (max-width:760px){
+.sub-nav-btn{font-size:var(--fs-body)}
+}
+@media (max-width:540px){
+.sub-nav-btn{font-size:var(--fs-small)}
+}
+.btn-back{font-size:var(--fs-small)}
+.hist-header h3{font-size:1.18rem}
+.hist-dim-card b{font-size:var(--fs-small)}
+.hist-dim-card span{font-size:1.15rem}
+@media (max-width:680px){
+.sub-nav-btn{font-size:var(--fs-small)}
+}
+.eyebrow{font-size:var(--fs-caption)}
+.h2{font-size:clamp(1.5rem,3.6vw,2.15rem)}
+.note{font-size:var(--fs-small)}
+.chip{font-size:var(--fs-small)}
+.tag{font-size:var(--fs-caption)}
+.tier{font-size:var(--fs-caption)}
+.hero h1{font-size:clamp(2.1rem,6vw,3.6rem)}
+.hero p.lead{font-size:1.05rem}
+.sect>h2{font-size:1.3rem}
+.jcard b{font-size:1.25rem}
+.jcard span{font-size:var(--fs-small)}
+.frow b{font-size:1.05rem}
+.frow span.d{font-size:var(--fs-small)}
+.qmeta{font-size:var(--fs-small)}
+.qtext{font-size:clamp(1.25rem,3.2vw,1.7rem)}
+.panduan-back-arrow{font-size:1.8rem}
+.panduan-header-title{font-size:clamp(1.2rem, 2.6vw, 1.45rem)}
+.panduan-num{font-size:1.05rem}
+.panduan-content h4{font-size:1.1rem}
+.panduan-content p{font-size:var(--fs-body)}
+.panduan-btn-mulai{font-size:1.05rem}
+.hero-eyebrow-badge{font-size:var(--fs-small)}
+.hero-title-main{font-size:clamp(2.05rem, 3.6vw, 2.75rem)}
+.hero-desc-lead{font-size:clamp(1.05rem, 1.4vw, 1.18rem)}
+.code{font-size:clamp(2.6rem,9vw,4.4rem)}
+.three b{font-size:1.05rem}
+.three span{font-size:var(--fs-small)}
+.sc{font-size:var(--fs-small)}
+.sc .sc-badge{font-size:var(--fs-caption)}
+.sc .v{font-size:var(--fs-small)}
+.sc .sc-pct{font-size:var(--fs-small)}
+.sc.lo .sc-pct{font-size:var(--fs-small)}
+.sc .sc-raw{font-size:var(--fs-caption)}
+.blk>h3{font-size:1.3rem}
+.cols h4{font-size:1.05rem}
+.cols p,.cols li{font-size:.92rem}
+.mini .ds{font-size:var(--fs-small)}
+.lbl{font-size:var(--fs-caption)}
+.card h3{font-size:1.08rem}
+.card .meta{font-size:var(--fs-small)}
+.card .fit{font-size:var(--fs-caption)}
+.card dl{font-size:var(--fs-small)}
+.card dt{font-size:var(--fs-caption)}
+.dev-guide-eyebrow{font-size:var(--fs-caption)}
+.dev-guide-title{font-size:1.45rem}
+.dev-guide-desc{font-size:var(--fs-body)}
+.dev-guide-meta-badge{font-size:var(--fs-caption)}
+.dev-fokus-title{font-size:1.05rem}
+.dev-cat-badge{font-size:var(--fs-caption)}
+.dev-cat-name{font-size:var(--fs-body)}
+.dev-cat-desc{font-size:var(--fs-small)}
+.dev-cat-point-pill{font-size:var(--fs-caption)}
+.dev-target-title{font-size:1.05rem}
+.dev-target-progress-badge{font-size:var(--fs-small)}
+.dev-filter-btn{font-size:var(--fs-caption)}
+.dev-chk-title{font-size:var(--fs-body)}
+.dev-chk-tag{font-size:var(--fs-caption)}
+.dev-chk-hint{font-size:var(--fs-caption)}
+.phase h3{font-size:1.1rem}
+.prog{font-size:var(--fs-small)}
+.foot{font-size:var(--fs-small)}
+textarea.field{font-size:var(--fs-small)}
+.toast{font-size:var(--fs-small)}
+.profile-user-name{font-size:1.6rem}
+.profile-status-pill{font-size:var(--fs-caption)}
+.profile-user-email{font-size:.92rem}
+.profile-meta-chip{font-size:var(--fs-caption)}
+.profile-bio-text{font-size:var(--fs-small)}
+.profile-edit-btn{font-size:var(--fs-small)}
+.profile-riasec-badge h3{font-size:1.15rem}
+.profile-riasec-code{font-size:1.35rem}
+.riasec-top-chip{font-size:var(--fs-caption)}
+.riasec-top-chip b{font-size:var(--fs-caption)}
+.profile-riasec-desc{font-size:var(--fs-small)}
+.profile-section-title{font-size:1.25rem}
+.profile-section-subtitle{font-size:var(--fs-small)}
+.profile-menu-name{font-size:var(--fs-body)}
+.profile-menu-desc{font-size:var(--fs-small)}
+.pmodal-title{font-size:1.35rem}
+.pmodal-sub{font-size:var(--fs-small)}
+.pform-label{font-size:var(--fs-small)}
+.pform-hint{font-size:var(--fs-caption)}
+.pform-input{font-size:.92rem}
+.pswitch-title{font-size:.92rem}
+.pswitch-desc{font-size:var(--fs-small)}
+.pform-section-title{font-size:var(--fs-body)}
+.pform-section-badge{font-size:var(--fs-caption)}
+.pwd-strength-hint{font-size:var(--fs-caption)}
+.splash-title{font-size:2.6rem}
+.splash-tagline{font-size:1.12rem}
+.splash-badge{font-size:var(--fs-caption)}
+.splash-loading-text{font-size:var(--fs-small)}
+.splash-skip-btn{font-size:var(--fs-small)}
+.landing-eyebrow-pill, .landing-eyebrow-pill-center{font-size:var(--fs-small)}
+.landing-sparkle{font-size:var(--fs-body)}
+.landing-hero-title{font-size:clamp(2.3rem, 5.2vw, 3.5rem)}
+.landing-hero-desc{font-size:1.05rem}
+.landing-btn-hero-primary{font-size:var(--fs-body)}
+.landing-btn-hero-secondary{font-size:var(--fs-body)}
+.landing-stat-num{font-size:1.75rem}
+.landing-stat-label{font-size:var(--fs-caption)}
+.landing-assistant-name{font-size:var(--fs-body)}
+.landing-assistant-status{font-size:var(--fs-caption)}
+.landing-chat-bubble{font-size:var(--fs-small)}
+.landing-check-row{font-size:var(--fs-small)}
+.landing-check-icon{font-size:var(--fs-caption)}
+.landing-match-badge{font-size:var(--fs-caption)}
+.landing-section-title{font-size:clamp(1.8rem, 4vw, 2.6rem)}
+.landing-section-desc{font-size:var(--fs-body)}
+.landing-feature-icon-box{font-size:1.5rem}
+.landing-feature-badge{font-size:var(--fs-caption)}
+.landing-feature-title{font-size:1.18rem}
+.landing-feature-text{font-size:var(--fs-small)}
+.landing-riasec-letter{font-size:1.3rem}
+.landing-riasec-alias{font-size:var(--fs-caption)}
+.landing-riasec-name{font-size:1.1rem}
+.landing-riasec-desc{font-size:var(--fs-small)}
+.landing-riasec-match{font-size:var(--fs-caption)}
+.landing-step-num{font-size:2.4rem}
+.landing-step-title{font-size:1.18rem}
+.landing-step-text{font-size:var(--fs-small)}
+.landing-cta-pill{font-size:var(--fs-small)}
+.landing-cta-title{font-size:clamp(1.8rem, 4.5vw, 2.7rem)}
+.landing-cta-desc{font-size:1.05rem}
+.landing-cta-btn{font-size:var(--fs-body)}
+.landing-cta-notes{font-size:var(--fs-small)}
+.landing-footer-brand{font-size:var(--fs-small)}
+.landing-footer-logo{font-size:1.05rem}
+.landing-footer-slogan{font-size:var(--fs-small)}
+.landing-footer-link{font-size:var(--fs-small)}
+.landing-footer-bottom{font-size:var(--fs-caption)}
+.login-landing-btn{font-size:var(--fs-small)}
+.login-heading{font-size:1.65rem}
+.login-subheading{font-size:.92rem}
+.login-label{font-size:var(--fs-small)}
+.login-input{font-size:var(--fs-body)}
+.login-sub-row{font-size:var(--fs-small)}
+.login-link-btn{font-size:var(--fs-small)}
+.login-submit-btn{font-size:var(--fs-body)}
+.login-divider{font-size:var(--fs-caption)}
+.login-google-btn{font-size:.92rem}
+.login-footer-text{font-size:var(--fs-small)}
+.login-link-accent{font-size:var(--fs-small)}
+.login-guest-btn{font-size:var(--fs-small)}
+.otp-box{font-size:1.85rem}
+.otp-switch-method-wrap{font-size:var(--fs-small)}
+.otp-switch-btn{font-size:var(--fs-small)}
+.otp-resend-row{font-size:var(--fs-small)}
+.otp-resend-btn{font-size:var(--fs-small)}
+@media (max-width:480px){
+.otp-box{font-size:1.6rem}
+}
+.bnav-label{font-size:var(--fs-caption)}
+.bnav-badge{font-size:var(--fs-caption)}
+.btn-download-top{font-size:var(--fs-small)}
+@media (max-width: 640px){
+.btn-download-top{font-size:var(--fs-caption)}
+}
+.rec-fallback-icon{font-size:2.1rem}
+.rec-fallback-label{font-size:var(--fs-caption)}
+.rec-badge-type{font-size:var(--fs-caption)}
+.rec-badge-match{font-size:var(--fs-caption)}
+.rec-card-category{font-size:var(--fs-caption)}
+.rec-card-title{font-size:1.12rem}
+.rec-card-desc{font-size:var(--fs-small)}
+.rec-skill-tag{font-size:var(--fs-caption)}
+.rec-card-reason-box{font-size:var(--fs-caption)}
+.rec-btn-primary{font-size:var(--fs-small)}
+.rec-link-secondary{font-size:var(--fs-caption)}
+.hasil-closing-note{font-size:var(--fs-small)}
+.closing-note-icon{font-size:1.15rem}
+.radar-visual-title{font-size:var(--fs-body)}
+.radar-visual-sub{font-size:var(--fs-caption)}
+.radar-visual-footer{font-size:var(--fs-caption)}

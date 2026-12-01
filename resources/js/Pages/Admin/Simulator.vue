@@ -113,10 +113,10 @@ const acc = (c) => [c.program_accreditation?.rating && 'Prodi ' + c.program_accr
 <style scoped>
 .sim-sliders { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px 28px; margin: 8px 0 12px; }
 .sim-slider { display: grid; grid-template-columns: 104px minmax(0, 1fr) 64px; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcff; }
-.sim-name { display: grid; line-height: 1.25; font-size: 13px; }
-.sim-name small { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.sim-name { display: grid; line-height: 1.25; font-size: var(--fs-caption); }
+.sim-name small { font-weight: 400; color: var(--muted); font-size: var(--fs-caption); }
 .admin-app .sim-slider .sim-range { padding: 0; border: 0; background: transparent; width: 100%; min-width: 0; accent-color: #334eac; }
 .admin-app .sim-slider .sim-num { width: 64px; padding: 6px 8px; text-align: center; }
-.sim-chip { padding: 4px 10px; margin-left: 4px; font-size: 12px; }
+.sim-chip { padding: 4px 10px; margin-left: 4px; font-size: var(--fs-caption); }
 td small { display: block; color: var(--muted); margin-top: 2px; }
 </style>

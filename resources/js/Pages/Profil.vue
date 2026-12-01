@@ -257,8 +257,8 @@ const ICONS = {
                                 <div class="prof-preview-avatar" v-html="AVATARS[edit.avatar]"></div>
                                 <div style="flex:1;min-width:0">
                                     <div style="font-weight:800;font-size:1.05rem;color:var(--ink)">{{ edit.name || 'Nama Pengguna' }}</div>
-                                    <div style="font-size:0.82rem;color:var(--muted);margin-top:2px">{{ edit.school || 'Sekolah / Kampus' }}</div>
-                                    <div style="font-size:0.75rem;color:var(--accent);font-weight:700;margin-top:4px"><Icon name="dot" :size="10" /> Pratinjau Tampilan Profil</div>
+                                    <div style="font-size:var(--fs-small);color:var(--muted);margin-top:2px">{{ edit.school || 'Sekolah / Kampus' }}</div>
+                                    <div style="font-size:var(--fs-caption);color:var(--accent);font-weight:700;margin-top:4px"><Icon name="dot" :size="10" /> Pratinjau Tampilan Profil</div>
                                 </div>
                             </div>
                             <div class="pform-group">
@@ -344,9 +344,9 @@ const ICONS = {
 
                     <!-- Keluar -->
                     <template v-else-if="modal === 'logout'">
-                        <div class="pmodal-body" style="font-size:.95rem;line-height:1.6;color:var(--ink)">
+                        <div class="pmodal-body" style="font-size:var(--fs-body);line-height:1.6;color:var(--ink)">
                             <p style="margin:0">Apakah kamu yakin ingin keluar dari akun <b>{{ account.name }}</b> (<code>{{ account.email }}</code>)?</p>
-                            <div class="c-box" style="margin-top:12px"><p style="color:var(--ink);font-size:.88rem">Hasil tes dan pilihan tersimpanmu tetap aman di akun dan bisa dibuka lagi saat masuk kembali.</p></div>
+                            <div class="c-box" style="margin-top:12px"><p style="color:var(--ink);font-size:var(--fs-small)">Hasil tes dan pilihan tersimpanmu tetap aman di akun dan bisa dibuka lagi saat masuk kembali.</p></div>
                         </div>
                         <div class="pmodal-footer">
                             <button type="button" class="btn btn-outline" @click="close">Batal</button>
@@ -357,7 +357,7 @@ const ICONS = {
                     <!-- Hapus akun -->
                     <template v-else-if="modal === 'delete'">
                         <form class="pmodal-body" @submit.prevent="deleteAccount">
-                            <div class="c-box" style="background:rgba(239,68,68,0.06);border-color:rgba(239,68,68,0.25)"><p style="font-size:.9rem">Akun <b>{{ account.username }}</b>, seluruh hasil tes, favorit, dan target pengembanganmu akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.</p></div>
+                            <div class="c-box" style="background:rgba(239,68,68,0.06);border-color:rgba(239,68,68,0.25)"><p style="font-size:var(--fs-small)">Akun <b>{{ account.username }}</b>, seluruh hasil tes, favorit, dan target pengembanganmu akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.</p></div>
                             <div class="pform-group"><label class="pform-label" for="del-pw">Masukkan kata sandi untuk konfirmasi</label><input id="del-pw" v-model="del.password" type="password" class="pform-input" autocomplete="current-password"><span v-if="del.errors.password" class="field-error">{{ del.errors.password }}</span></div>
                             <div class="pmodal-footer" style="padding:0;border:0">
                                 <button type="button" class="btn btn-outline" @click="modal = 'settings'">Batal</button>

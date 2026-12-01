@@ -24,6 +24,6 @@ onMounted(() => { if (props.detail) openPreloaded('jurusan', props.detail.id, pr
             <select v-model="f.bidang" aria-label="Filter bidang" @change="apply()"><option :value="null">Semua bidang</option><option v-for="x in fields" :key="x" :value="x">{{ x }}</option></select>
             <select v-model="f.jenjang" aria-label="Filter jenjang" @change="apply()"><option :value="null">Semua jenjang</option><option v-for="x in levels" :key="x" :value="x">{{ x }}</option></select>
         </template>
-        <StarCard v-for="it in items" :key="it.id" kind="program" :id="String(it.id)" :label="it.field ? `Jurusan · ${it.field}` : 'Jurusan'" :category="getCategoryStyle('jurusan', it.field)" :title="it.name" :sub="`${it.level} · ${it.campus_count} kampus dalam katalog`" :score="it.holland_code ? 'Kode minat ' + it.holland_code : ''" :fav="fav(it.id)" :logged-in="!!user" @detail="open" />
+        <StarCard v-for="it in items" :key="it.id" kind="program" :id="String(it.id)" :label="it.field ? `Jurusan · ${it.field}` : 'Jurusan'" :category="getCategoryStyle('jurusan', it.field)" :title="it.name" :level="it.level" :sub="`${it.level} · ${it.campus_count} kampus dalam katalog`" :score="it.holland_code ? 'Kode minat ' + it.holland_code : ''" :fav="fav(it.id)" :logged-in="!!user" @detail="open" />
     </CatalogShell>
 </template>

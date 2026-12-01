@@ -61,6 +61,6 @@ watch(() => page.props.flash, (f) => {
 </template>
 
 <style scoped>
-.nav-group { display: block; margin: 14px 12px 4px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .55; }
-.nav-count { margin-left: 8px; background: #ef4444; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 11px; }
+.nav-group { display: block; margin: 14px 12px 4px; font-size: var(--fs-caption); letter-spacing: .1em; text-transform: uppercase; opacity: .55; }
+.nav-count { margin-left: 8px; background: #ef4444; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: var(--fs-caption); }
 </style>

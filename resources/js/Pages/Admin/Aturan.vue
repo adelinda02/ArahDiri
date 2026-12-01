@@ -31,7 +31,7 @@ const set = (r) => router.post('/admin/aturan', { key: r.key, value: !r.value },
 </template>
 
 <style scoped>
-.rule-pattern { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.rule-pattern { margin-top: 6px; font-size: var(--fs-caption); color: var(--muted); }
 .rule-pattern summary { cursor: pointer; font-weight: 600; }
 .rule-pattern p { margin: 6px 0 0; line-height: 1.6; }
 </style>

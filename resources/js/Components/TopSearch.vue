@@ -71,7 +71,7 @@ const total = () => res.value.programs.length + res.value.careers.length + res.v
             <template v-else-if="!loading && total() === 0">
                 <div class="search-empty">Tidak ada saran cepat untuk &ldquo;<b>{{ q.trim() }}</b>&rdquo;. Tekan Enter untuk mencari lebih luas di semua basis data.</div>
                 <div style="padding-top:10px;border-top:1px solid var(--surface-2);margin-top:6px">
-                    <button type="button" class="btn btn-primary" style="width:100%;font-size:.85rem;padding:9px;justify-content:center" @click="submit">
+                    <button type="button" class="btn btn-primary" style="width:100%;font-size:var(--fs-small);padding:9px;justify-content:center" @click="submit">
                         <span> Cari Semua Data untuk &ldquo;{{ q.trim() }}&rdquo; (Enter) <Icon name="arrow-right" :size="14" /></span>
                     </button>
                 </div>
@@ -99,7 +99,7 @@ const total = () => res.value.programs.length + res.value.careers.length + res.v
                     </button>
                 </div>
                 <div style="padding-top:10px;border-top:1px solid var(--surface-2);margin-top:6px">
-                    <button type="button" class="btn btn-primary" style="width:100%;padding:10px 14px;border-radius:10px;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px" @click="submit">
+                    <button type="button" class="btn btn-primary" style="width:100%;padding:10px 14px;border-radius:10px;font-size:var(--fs-small);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px" @click="submit">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                         <span>Lihat Semua Hasil Pencarian untuk &ldquo;{{ q.trim() }}&rdquo; (Tekan Enter) <Icon name="arrow-right" :size="14" /></span>
                     </button>
