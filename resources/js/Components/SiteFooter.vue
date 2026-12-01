@@ -54,7 +54,7 @@ const social = Object.entries(SOCIAL_LINKS)
                 <div class="site-foot-grid" :class="{ 'has-social': social.length }">
                     <div class="site-foot-brand">
                         <Link href="/" class="site-foot-logo" aria-label="ArahDiri, ke halaman awal">
-                            <span class="site-foot-logo-mark"><img src="/brand-logo.png" alt="" width="44" height="44"></span>
+                            <span class="site-foot-logo-mark"><img src="/arahdiri-logo-circle.png" alt="" width="140" height="140"></span>
                             <span class="site-foot-logo-text">ArahDiri</span>
                         </Link>
                         <p class="site-foot-desc">ArahDiri membantumu mengenali minat lewat tes RIASEC, menjelajahi 3.490+ program studi, ribuan karier KBJI, kampus se-Indonesia, dan program keahlian SMK.</p>

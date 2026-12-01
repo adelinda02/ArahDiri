@@ -1696,8 +1696,9 @@ main#app { padding-bottom: 40px; }
 .site-foot-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 40px; }
 .site-foot-brand { min-width: 0; }
 .site-foot-logo { display: inline-flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; border-radius: 12px; }
-.site-foot-logo-mark { width: 52px; height: 52px; flex: none; border-radius: 50%; background: #fff; display: grid; place-items: center; overflow: hidden; }
-.site-foot-logo-mark img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; }
+/* Logo footer: lingkaran navy transparan langsung di atas latar biru (tanpa pembungkus putih). */
+.site-foot-logo-mark { width: 140px; height: 140px; flex: none; border-radius: 50%; }
+.site-foot-logo-mark img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); }
 .site-foot-logo-text { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.01em; color: #fff; }
 .site-foot .site-foot-desc { margin: 18px 0 0; max-width: 44ch; color: rgba(255, 255, 255, .8); font-size: .95rem; line-height: 1.7; }
 .site-foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
@@ -1725,6 +1726,7 @@ main#app { padding-bottom: 40px; }
     .site-foot { padding-bottom: 16px; }
     .site-foot-box { padding: 28px 20px 20px; border-radius: 16px; }
     .site-foot-cols, .site-foot-grid.has-social .site-foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
+    .site-foot-logo-mark { width: 96px; height: 96px; }
     .site-foot-logo-text { font-size: 1.4rem; }
     .site-foot .site-foot-desc { font-size: .92rem; }
     .site-foot-legal { margin-top: 28px; }
