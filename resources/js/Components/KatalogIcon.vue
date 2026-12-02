@@ -1,12 +1,14 @@
 <script>
 // Manifest ikon katalog ({ kunci: "berkas.svg" }): tiap jenis dimuat sekali, saat pertama dibutuhkan.
 //   jurusan: kunci "Nama Jurusan|Jenjang"   karier: kunci = kode KBJI   kampus: kunci = kode PT (id kampus)
+//   smk: kunci = kode program (field code, mis. "1.1")
 import { shallowReactive } from 'vue';
 
 const SOURCES = {
     jurusan: { base: '/ikon-jurusan/', fallback: 'majors' },
     karier: { base: '/ikon-karier/', fallback: 'careers' },
     kampus: { base: '/ikon-kampus/', fallback: 'campuses' },
+    smk: { base: '/ikon-smk/', fallback: 'majors' }, // pemakai mengirim ikon bidang lama lewat slot
 };
 const manifests = shallowReactive({}); // belum ada = sedang dimuat
 const requests = {};

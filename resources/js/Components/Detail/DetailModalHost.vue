@@ -9,6 +9,7 @@ import CareerDetailModal from './CareerDetailModal.vue';
 import MajorDetailModal from './MajorDetailModal.vue';
 import CampusDetailModal from './CampusDetailModal.vue';
 import SmkProgramDetailModal from './SmkProgramDetailModal.vue';
+import { getCategoryStyle, categoryVars } from '../../config/categoryStyle';
 import { modal, entryState, loadEntry, closeDetail, backDetail, syncFromUrl, catalogUrl, TYPE_LABEL } from '../../lib/detailModal';
 
 const page = usePage();
@@ -26,12 +27,13 @@ const title = computed(() => {
 });
 
 // Ikon pop-up jurusan, karier & kampus. Jurusan: jenjang adalah bagian pertama "meta" (mis. "D3 · Sosial · Kode minat CES").
-// Karier: id detail adalah kode KBJI. Kampus: id detail adalah kode PT.
+// Karier: id detail adalah kode KBJI. Kampus: id detail adalah kode PT. SMK: id detail adalah kode program (mis. "1.1").
 const catalogIcon = computed(() => {
     const type = top.value?.type;
     if (status.value !== 'ok' || !data.value) return null;
     if (type === 'jurusan') return { type, key: `${data.value.name}|${String(data.value.meta ?? '').split(' · ')[0]}` };
     if (type === 'karier' || type === 'kampus') return { type, key: String(data.value.id) };
+    if (type === 'smk') return { type, key: String(data.value.id), cat: getCategoryStyle('smk', data.value.field) };
     return null;
 });
 
@@ -142,7 +144,9 @@ onBeforeUnmount(() => {
                         </button>
                     </div>
                     <div class="dm-head-main">
-                        <KatalogIcon v-if="catalogIcon" :type="catalogIcon.type" :lookup-key="catalogIcon.key" :size="96" />
+                        <KatalogIcon v-if="catalogIcon" :type="catalogIcon.type" :lookup-key="catalogIcon.key" :size="96">
+                            <span v-if="catalogIcon.cat" class="star-title-icon is-cat" :style="categoryVars(catalogIcon.cat)"><LineIcon :paths="catalogIcon.cat.icon" /></span>
+                        </KatalogIcon>
                         <div class="dm-head-text">
                             <span class="dm-kind">Detail {{ TYPE_LABEL[top.type] }}</span>
                             <h2 id="dm-title" ref="titleEl" class="dm-title" tabindex="-1">{{ title }}</h2>
