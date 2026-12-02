@@ -2018,3 +2018,87 @@ main#app { padding-bottom: 40px; }
     .rd-title-row > .katalog-icon { width: 52px; height: 52px; }
     .rd-career > .katalog-icon, .rk-card-head > .katalog-icon { width: 40px; height: 40px; }
 }
+
+/* Navbar desktop: gutter kiri-kanan sama, CTA satu baris, tombol tema 1:1 */
+@media (min-width: 1024px) {
+    header.top > .wrap.top-row {
+        max-width: 1360px;
+        padding-left: 48px;
+        padding-right: 48px;
+        box-sizing: border-box;
+        flex-wrap: nowrap !important;
+        gap: 16px;
+    }
+    .top-row .brand {
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+    .ad-nav {
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+    .ad-nav > a,
+    .ad-nav > button,
+    .ad-explore > summary {
+        white-space: nowrap;
+    }
+    .top-search-wrap {
+        order: 0 !important;
+        flex: 1 1 auto !important;
+        width: auto !important;
+        min-width: 160px;
+        max-width: 480px !important;
+        margin-inline: 8px 0;
+    }
+    .top-actions {
+        margin-left: 0;
+        flex-shrink: 0;
+        gap: 8px;
+    }
+}
+
+.top-actions .pill,
+.top-actions .auth-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+    box-sizing: border-box;
+}
+.top-actions .auth-pill span,
+.top-actions .auth-pill b {
+    white-space: nowrap;
+}
+
+.theme-btn {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    max-width: 42px;
+    max-height: 42px;
+    aspect-ratio: 1 / 1;
+    padding: 0 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+@media (max-width: 700px) {
+    .theme-btn {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        max-width: 36px;
+        max-height: 36px;
+    }
+    .top-actions .pill,
+    .top-actions .auth-pill {
+        height: 36px;
+        min-height: 36px;
+        max-height: 36px;
+        white-space: nowrap;
+    }
+}
