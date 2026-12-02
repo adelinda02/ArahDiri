@@ -3,6 +3,7 @@
 import { computed } from 'vue';
 import Go from '../Go.vue';
 import LineIcon from './LineIcon.vue';
+import KatalogIcon from '../KatalogIcon.vue';
 import { fitLabel, neutralFit, zoneText, KIND_ICON } from '../../lib/format';
 import { becauseText } from '../../lib/riasec';
 import Icon from '../Icon.vue';
@@ -63,7 +64,7 @@ const UI_ICON = {
             <div class="rk-grid">
                 <article v-for="c in grp.items" :key="grp.title + c.code" class="rk-card">
                     <div class="rk-card-head">
-                        <span class="rk-card-icon"><LineIcon :paths="KIND_ICON.careers" /></span>
+                        <KatalogIcon class="ki-swap" type="karier" :lookup-key="String(c.code ?? '')" :size="46"><span class="rk-card-icon"><LineIcon :paths="KIND_ICON.careers" /></span></KatalogIcon>
                         <div class="rk-card-title">
                             <div class="rk-title-row">
                                 <b>{{ c.title }}</b>

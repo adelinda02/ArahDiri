@@ -1999,3 +1999,22 @@ main#app { padding-bottom: 40px; }
 .rr-fact--campus > .katalog-icon { margin-top: 2px; }
 .search-item--kampus { justify-content: flex-start; }
 .search-item--kampus .search-item-info { flex: 1; }
+
+/* Ikon katalog di hasil, favorit, pencarian & pop-up (pengganti ikon garis lama, ukuran tetap sama) */
+.star-card .katalog-icon.ki-inline { margin: -4px 0 0; align-self: auto; }
+.rr-title > .katalog-icon, .rd-title-row > .katalog-icon, .rk-card-head > .katalog-icon { flex: none; }
+.rr-umb-list .rr-umb-icon-ki { grid-row: span 2; }
+@container (min-width: 330px) { .rr-umb-list .rr-umb-icon-ki { grid-row: auto; } }
+/* Cadangan: ikon garis lama tampil persis seperti sebelumnya (tanpa kotak/garis tepi tambahan). */
+.katalog-icon.ki-swap.is-fallback { border-color: transparent; border-radius: 0; overflow: visible; }
+.katalog-icon.ki-swap.is-fallback > * { width: 100%; height: 100%; flex: none; margin: 0; }
+.rec-li-icon { display: flex; gap: 12px; align-items: flex-start; }
+.rec-li-icon > div { flex: 1; min-width: 0; }
+@media (max-width: 639.98px) { .star-card .katalog-icon.ki-inline { width: var(--ki-size); height: var(--ki-size); } }
+@media (max-width: 620px) {
+    .rr-title > .katalog-icon { width: 48px; height: 48px; }
+}
+@media (max-width: 560px) {
+    .rd-title-row > .katalog-icon { width: 52px; height: 52px; }
+    .rd-career > .katalog-icon, .rk-card-head > .katalog-icon { width: 40px; height: 40px; }
+}

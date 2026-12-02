@@ -40,6 +40,8 @@ function submit() {
     router.visit('/cari?q=' + encodeURIComponent(term));
 }
 // Saran jurusan/karier/kampus membuka modal detail di halaman ini; selain itu tetap berpindah halaman.
+// Saran jurusan berjudul "Nama (Jenjang)" → kunci ikon "Nama|Jenjang".
+const majorKey = (name) => { const m = /^(.*) \(([^()]+)\)$/.exec(String(name ?? '')); return m ? `${m[1]}|${m[2]}` : ''; };
 function go(url, title) {
     open.value = false;
     const d = parseDetailUrl(url);
@@ -80,14 +82,16 @@ const total = () => res.value.programs.length + res.value.careers.length + res.v
             <template v-else>
                 <div v-if="res.programs.length" class="search-section">
                     <div class="search-sec-title"> Jurusan Kuliah ({{ res.programs.length }})</div>
-                    <button v-for="m in res.programs" :key="m.key" type="button" class="search-item" @click="go(m.url, m.name)">
+                    <button v-for="m in res.programs" :key="m.key" type="button" class="search-item search-item--kampus" @click="go(m.url, m.name)">
+                        <KatalogIcon type="jurusan" :lookup-key="majorKey(m.name)" :size="32" />
                         <div class="search-item-info"><span class="search-item-title">{{ m.name }}</span><span class="search-item-sub">{{ m.sub }}</span></div>
                         <span class="search-item-tag">{{ m.tag }}</span>
                     </button>
                 </div>
                 <div v-if="res.careers.length" class="search-section">
                     <div class="search-sec-title"> Karier &amp; Profesi ({{ res.careers.length }})</div>
-                    <button v-for="c in res.careers" :key="c.code" type="button" class="search-item" @click="go(c.url, c.name)">
+                    <button v-for="c in res.careers" :key="c.code" type="button" class="search-item search-item--kampus" @click="go(c.url, c.name)">
+                        <KatalogIcon type="karier" :lookup-key="String(c.code ?? '')" :size="32" />
                         <div class="search-item-info"><span class="search-item-title">{{ c.name }}</span><span class="search-item-sub">{{ c.sub }}</span></div>
                         <span class="search-item-tag">Profesi</span>
                     </button>

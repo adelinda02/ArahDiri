@@ -116,7 +116,7 @@ const GUIDE_TIERS = [
                 </div>
 
                 <div class="rr-title">
-                    <span class="rr-title-icon" :title="p.field || null"><LineIcon :paths="fieldIcon(p.field)" /></span>
+                    <KatalogIcon class="ki-swap" type="jurusan" :lookup-key="`${p.name}|${p.level}`" :size="56" :title="p.field || null"><span class="rr-title-icon"><LineIcon :paths="fieldIcon(p.field)" /></span></KatalogIcon>
                     <div>
                         <h3>{{ p.name }} <small>{{ p.level }}</small></h3>
                         <p>{{ p.campus.name || (p.field ? 'Bidang ' + p.field : 'Kampus belum tersedia') }}</p>
@@ -134,7 +134,7 @@ const GUIDE_TIERS = [
                         <div><dt>Peluang Karier</dt><dd>{{ careersOf(p, 4) }}.</dd></div>
                     </div>
                     <div class="rr-fact rr-fact--campus">
-                        <KatalogIcon type="kampus" :lookup-key="String(p.campus.pt_code ?? '')" :size="56"><LineIcon :paths="KIND_ICON.campuses" /></KatalogIcon>
+                        <KatalogIcon type="kampus" :lookup-key="String(p.campus.pt_code ?? '')" :size="40"><LineIcon :paths="KIND_ICON.campuses" /></KatalogIcon>
                         <div>
                             <dt>Kampus Pilihan</dt>
                             <template v-if="p.campus.name">
@@ -164,7 +164,7 @@ const GUIDE_TIERS = [
 
                 <ul class="rr-umb-list">
                     <li v-for="u in recs.umb_promos" :key="u.name + u.level">
-                        <span class="rr-umb-icon"><LineIcon :paths="umbIcon(u)" /></span>
+                        <KatalogIcon class="rr-umb-icon-ki ki-swap" type="jurusan" :lookup-key="`${u.name}|${u.level}`" :size="36"><span class="rr-umb-icon"><LineIcon :paths="umbIcon(u)" /></span></KatalogIcon>
                         <div class="rr-umb-text">
                             <b>{{ u.name }} ({{ u.level }})</b>
                             <small>
@@ -189,7 +189,7 @@ const GUIDE_TIERS = [
         <div class="star-grid">
             <article v-for="(c, i) in paths" :key="c.id" class="star-card rx-card">
                 <div class="star-card-top"><span>Profesi #{{ c.rank }}</span></div>
-                <h3 class="star-title-with-icon"><span class="star-title-icon"><LineIcon :paths="KIND_ICON.careers" /></span><span>{{ c.title }}</span></h3>
+                <h3 class="star-title-with-icon"><KatalogIcon class="ki-inline ki-swap" type="karier" :lookup-key="String(c.id)" :size="48"><span class="star-title-icon"><LineIcon :paths="KIND_ICON.careers" /></span></KatalogIcon><span>{{ c.title }}</span></h3>
                 <span class="fit-badge" :class="'fit-' + fitLabel(c.score).tone">{{ fitLabel(c.score).label }} · {{ fitLabel(c.score).pct }}%</span>
                 <ol class="rec-path-steps">
                     <li><b>SMA</b> arah {{ c.sma.name }}<template v-if="smkName(c)"> · <b>SMK</b> {{ smkName(c) }}</template></li>
@@ -224,7 +224,7 @@ const GUIDE_TIERS = [
             <div class="star-grid">
                 <article v-for="c in recs.careers" :key="c.id" class="star-card rx-card">
                     <div class="star-card-top"><span>{{ mismatch ? 'Karier' : 'Profesi' }} #{{ c.rank }}</span></div>
-                    <h3 class="star-title-with-icon"><span class="star-title-icon"><LineIcon :paths="KIND_ICON.careers" /></span><span>{{ c.title }}</span></h3>
+                    <h3 class="star-title-with-icon"><KatalogIcon class="ki-inline ki-swap" type="karier" :lookup-key="String(c.id)" :size="48"><span class="star-title-icon"><LineIcon :paths="KIND_ICON.careers" /></span></KatalogIcon><span>{{ c.title }}</span></h3>
                     <span class="fit-badge" :class="'fit-' + careerFit(c).tone">{{ careerFit(c).label }} · {{ careerFit(c).pct }}%</span>
                     <dl class="rx-facts">
                         <template v-if="c.because?.length"><dt>Kenapa cocok</dt><dd>Minat {{ becauseText(c.because) }}-mu</dd></template>

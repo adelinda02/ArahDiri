@@ -15,6 +15,9 @@ const sections = [['programs', 'Jurusan', 'program', 'majors', '/jurusan'], ['ca
 const TYPE = { program: 'jurusan', career: 'karier', campus: 'kampus' };
 const LABEL = { program: 'jurusan', career: 'karier', campus: 'kampus' };
 const detail = (kind, it) => openDetail({ ...(parseDetailUrl(it.url) ?? { type: TYPE[kind], id: it.id }), title: it.name });
+// Kunci ikon katalog: jurusan "nama|jenjang" (jenjang = bagian pertama sub), karier kode KBJI, kampus kode PT.
+const ICON_TYPE = { program: 'jurusan', career: 'karier', campus: 'kampus' };
+const iconKey = (kind, it) => (kind === 'program' ? `${it.name}|${String(it.sub ?? '').split(' · ')[0]}` : String(it.id));
 const remove = (kind, id) => router.post('/favorit', { kind, target_id: id }, { preserveScroll: true });
 </script>
 
@@ -34,11 +37,8 @@ const remove = (kind, id) => router.post('/favorit', { kind, target_id: id }, { 
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
                             </button>
                         </div>
-                        <template v-if="s[2] === 'campus'">
-                            <KatalogIcon type="kampus" :lookup-key="String(it.id)" :size="80"><span class="star-title-icon"><LineIcon :paths="KIND_ICON[s[3]]" /></span></KatalogIcon>
-                            <h3 class="star-title-below-icon">{{ it.name }}</h3>
-                        </template>
-                        <h3 v-else class="star-title-with-icon"><span class="star-title-icon"><LineIcon :paths="KIND_ICON[s[3]]" /></span><span>{{ it.name }}</span></h3>
+                        <KatalogIcon :type="ICON_TYPE[s[2]]" :lookup-key="iconKey(s[2], it)" :size="80"><span class="star-title-icon"><LineIcon :paths="KIND_ICON[s[3]]" /></span></KatalogIcon>
+                        <h3 class="star-title-below-icon">{{ it.name }}</h3>
                         <p>{{ it.sub }}</p>
                         <span v-if="it.code" class="star-score">Kode minat {{ it.code }}</span>
                         <button type="button" class="star-detail" :aria-label="`Lihat detail ${LABEL[s[2]]} ${it.name}`" @click="detail(s[2], it)">Lihat detail <Icon name="arrow-right" :size="14" /></button>
