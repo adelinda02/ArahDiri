@@ -4,6 +4,7 @@ import { Head, router } from '@inertiajs/vue3';
 import BackBar from '../Components/BackBar.vue';
 import Go from '../Components/Go.vue';
 import LineIcon from '../Components/Hasil/LineIcon.vue';
+import KatalogIcon from '../Components/KatalogIcon.vue';
 import { KIND_ICON } from '../lib/format';
 import Icon from '../Components/Icon.vue';
 import { openDetail, parseDetailUrl } from '../lib/detailModal';
@@ -33,7 +34,11 @@ const remove = (kind, id) => router.post('/favorit', { kind, target_id: id }, { 
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
                             </button>
                         </div>
-                        <h3 class="star-title-with-icon"><span class="star-title-icon"><LineIcon :paths="KIND_ICON[s[3]]" /></span><span>{{ it.name }}</span></h3>
+                        <template v-if="s[2] === 'campus'">
+                            <KatalogIcon type="kampus" :lookup-key="String(it.id)" :size="80"><span class="star-title-icon"><LineIcon :paths="KIND_ICON[s[3]]" /></span></KatalogIcon>
+                            <h3 class="star-title-below-icon">{{ it.name }}</h3>
+                        </template>
+                        <h3 v-else class="star-title-with-icon"><span class="star-title-icon"><LineIcon :paths="KIND_ICON[s[3]]" /></span><span>{{ it.name }}</span></h3>
                         <p>{{ it.sub }}</p>
                         <span v-if="it.code" class="star-score">Kode minat {{ it.code }}</span>
                         <button type="button" class="star-detail" :aria-label="`Lihat detail ${LABEL[s[2]]} ${it.name}`" @click="detail(s[2], it)">Lihat detail <Icon name="arrow-right" :size="14" /></button>

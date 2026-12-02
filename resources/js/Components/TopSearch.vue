@@ -3,6 +3,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { router } from '@inertiajs/vue3';
 import Icon from './Icon.vue';
+import KatalogIcon from './KatalogIcon.vue';
 import { openDetail, parseDetailUrl } from '../lib/detailModal';
 
 const POPULAR = ['Informatika', 'Kedokteran', 'DKV', 'Teknik Komputer', 'UI', 'ITB', 'Psikologi', 'Software Engineer'];
@@ -93,7 +94,8 @@ const total = () => res.value.programs.length + res.value.careers.length + res.v
                 </div>
                 <div v-if="res.campuses.length" class="search-section">
                     <div class="search-sec-title"> Kampus ({{ res.campuses.length }})</div>
-                    <button v-for="c in res.campuses" :key="c.code" type="button" class="search-item" @click="go(c.url, c.name)">
+                    <button v-for="c in res.campuses" :key="c.code" type="button" class="search-item search-item--kampus" @click="go(c.url, c.name)">
+                        <KatalogIcon type="kampus" :lookup-key="String(c.code ?? '')" :size="32" />
                         <div class="search-item-info"><span class="search-item-title">{{ c.name }}</span><span class="search-item-sub">{{ c.sub }}</span></div>
                         <span class="search-item-tag">{{ c.tag }}</span>
                     </button>

@@ -25,13 +25,13 @@ const title = computed(() => {
     return top.value?.title || 'Memuat detail…';
 });
 
-// Ikon pop-up jurusan & karier. Jurusan: jenjang adalah bagian pertama "meta" (mis. "D3 · Sosial · Kode minat CES").
-// Karier: id detail adalah kode KBJI.
+// Ikon pop-up jurusan, karier & kampus. Jurusan: jenjang adalah bagian pertama "meta" (mis. "D3 · Sosial · Kode minat CES").
+// Karier: id detail adalah kode KBJI. Kampus: id detail adalah kode PT.
 const catalogIcon = computed(() => {
     const type = top.value?.type;
     if (status.value !== 'ok' || !data.value) return null;
     if (type === 'jurusan') return { type, key: `${data.value.name}|${String(data.value.meta ?? '').split(' · ')[0]}` };
-    if (type === 'karier') return { type, key: String(data.value.id) };
+    if (type === 'karier' || type === 'kampus') return { type, key: String(data.value.id) };
     return null;
 });
 

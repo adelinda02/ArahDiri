@@ -5,6 +5,7 @@ import { fitLabel, neutralFit, accLine, campusPlace, campusShort, ownershipLabel
 import { DIM, ICON as DIM_ICON, becauseText } from '../../lib/riasec';
 import Go from '../Go.vue';
 import LineIcon from './LineIcon.vue';
+import KatalogIcon from '../KatalogIcon.vue';
 import Icon from '../Icon.vue';
 import { openDetail } from '../../lib/detailModal';
 
@@ -265,7 +266,7 @@ const UI_ICON = {
                 <div class="rd-acc-body">
                     <div v-if="cur.data.campus.name" class="rd-campus">
                         <div class="rd-campus-id">
-                            <span class="rd-title-icon rd-campus-icon"><LineIcon :paths="KIND_ICON.majors" /></span>
+                            <KatalogIcon type="kampus" :lookup-key="String(cur.data.campus.pt_code ?? '')" :size="56"><span class="rd-title-icon rd-campus-icon"><LineIcon :paths="KIND_ICON.majors" /></span></KatalogIcon>
                             <div>
                                 <h3>{{ cur.data.campus.name }}</h3>
                                 <button v-if="cur.data.campus.pt_code" type="button" class="dm-trigger" :aria-label="`Lihat detail kampus ${cur.data.campus.name}`" @click="show('kampus', cur.data.campus.pt_code, cur.data.campus.name)">Lihat detail kampus <Icon name="arrow-right" :size="14" /></button>

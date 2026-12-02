@@ -1969,7 +1969,7 @@ main#app { padding-bottom: 40px; }
     .result-banner .rb-btn { flex: 1; min-width: 0; }
 }
 
-/* Ikon katalog jurusan & karier (kartu dan pop-up detail) */
+/* Ikon katalog jurusan, karier & kampus (kartu dan pop-up detail) */
 .katalog-icon { display: grid; place-items: center; flex: none; width: var(--ki-size); height: var(--ki-size); box-sizing: border-box; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
 .katalog-icon > img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: contain; }
 .katalog-icon.is-loading::before { content: ""; grid-area: 1 / 1; width: 100%; height: 100%; background: #e8eef5; }
@@ -1987,3 +1987,15 @@ main#app { padding-bottom: 40px; }
     .star-card .katalog-icon { transition: none; }
     .star-card:hover .katalog-icon, .star-card:focus-within .katalog-icon { transform: none; }
 }
+
+/* Ikon kampus (public/ikon-kampus/<kode PT>.svg): SVG sudah punya latar dan sudut membulat sendiri,
+   jadi tanpa kotak putih/garis tepi. Placeholder & cadangan seukuran ikon. */
+.katalog-icon--kampus { background: transparent; border: 0; border-radius: 15%; }
+.katalog-icon--kampus.is-loading::before { background: #e8eef5; }
+:root[data-theme="dark"] .katalog-icon--kampus.is-loading::before { background: rgba(255, 255, 255, .08); }
+.katalog-icon--kampus.is-fallback { background: var(--surface-2); color: var(--accent); }
+.katalog-icon--kampus.is-fallback > * { display: grid; place-items: center; width: 100%; height: 100%; flex: none; margin: 0; border-radius: inherit; }
+.katalog-icon--kampus.is-fallback .arah-line-icon { width: 50%; height: 50%; }
+.rr-fact--campus > .katalog-icon { margin-top: 2px; }
+.search-item--kampus { justify-content: flex-start; }
+.search-item--kampus .search-item-info { flex: 1; }

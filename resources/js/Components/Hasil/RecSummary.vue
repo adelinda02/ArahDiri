@@ -4,6 +4,7 @@ import { computed } from 'vue';
 import { router } from '@inertiajs/vue3';
 import Go from '../Go.vue';
 import LineIcon from './LineIcon.vue';
+import KatalogIcon from '../KatalogIcon.vue';
 import AiPathway from './AiPathway.vue';
 import { KIND_ICON, fieldIcon, tanggal, fitLabel, neutralFit, campusShort, zoneText } from '../../lib/format';
 import { becauseText } from '../../lib/riasec';
@@ -133,7 +134,7 @@ const GUIDE_TIERS = [
                         <div><dt>Peluang Karier</dt><dd>{{ careersOf(p, 4) }}.</dd></div>
                     </div>
                     <div class="rr-fact rr-fact--campus">
-                        <LineIcon :paths="KIND_ICON.campuses" />
+                        <KatalogIcon type="kampus" :lookup-key="String(p.campus.pt_code ?? '')" :size="56"><LineIcon :paths="KIND_ICON.campuses" /></KatalogIcon>
                         <div>
                             <dt>Kampus Pilihan</dt>
                             <template v-if="p.campus.name">

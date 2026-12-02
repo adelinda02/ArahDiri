@@ -1,11 +1,12 @@
 <script>
 // Manifest ikon katalog ({ kunci: "berkas.svg" }): tiap jenis dimuat sekali, saat pertama dibutuhkan.
-//   jurusan: kunci "Nama Jurusan|Jenjang"   karier: kunci = kode KBJI
+//   jurusan: kunci "Nama Jurusan|Jenjang"   karier: kunci = kode KBJI   kampus: kunci = kode PT (id kampus)
 import { shallowReactive } from 'vue';
 
 const SOURCES = {
     jurusan: { base: '/ikon-jurusan/', fallback: 'majors' },
     karier: { base: '/ikon-karier/', fallback: 'careers' },
+    kampus: { base: '/ikon-kampus/', fallback: 'campuses' },
 };
 const manifests = shallowReactive({}); // belum ada = sedang dimuat
 const requests = {};
@@ -24,7 +25,7 @@ import LineIcon from './Hasil/LineIcon.vue';
 import { KIND_ICON } from '../lib/format';
 
 const props = defineProps({
-    type: { type: String, required: true, validator: (v) => v === 'jurusan' || v === 'karier' },
+    type: { type: String, required: true, validator: (v) => Object.hasOwn(SOURCES, v) },
     lookupKey: { type: String, default: '' },
     size: { type: Number, default: 80 },
 });
@@ -41,9 +42,9 @@ const fallback = computed(() => manifests[props.type] !== undefined && (!src.val
 </script>
 
 <template>
-    <span class="katalog-icon" :class="{ 'is-fallback': fallback, 'is-loading': !fallback && !loaded }" :style="{ '--ki-size': size + 'px' }">
+    <span class="katalog-icon" :class="['katalog-icon--' + type, { 'is-fallback': fallback, 'is-loading': !fallback && !loaded }]" :style="{ '--ki-size': size + 'px' }">
         <slot v-if="fallback">
-            <span class="star-title-icon"><LineIcon :paths="KIND_ICON[SOURCES[type].fallback]" /></span>
+            <span :class="type === 'kampus' ? 'ki-fallback' : 'star-title-icon'"><LineIcon :paths="KIND_ICON[SOURCES[type].fallback]" /></span>
         </slot>
         <img v-else-if="src" :key="src" :src="src" alt="" :width="size" :height="size" loading="lazy" decoding="async" @load="loaded = true" @error="failed = true">
     </span>

@@ -19,8 +19,8 @@ const props = defineProps({
 });
 const emit = defineEmits(['detail']);
 const icon = { program: 'majors', career: 'careers', campus: 'campuses' }[props.kind];
-const iconType = { program: 'jurusan', career: 'karier' }[props.kind]; // kampus tetap ikon garis
-// Kunci manifest: jurusan "nama|jenjang", karier kode KBJI (= id kartu karier).
+const iconType = { program: 'jurusan', career: 'karier', campus: 'kampus' }[props.kind];
+// Kunci manifest: jurusan "nama|jenjang", karier kode KBJI, kampus kode PT (= id kartu karier/kampus).
 const iconKey = computed(() => (iconType === 'jurusan' ? `${props.title}|${props.level}` : props.id));
 function toggleFav() {
     if (!props.loggedIn) return router.visit('/masuk');

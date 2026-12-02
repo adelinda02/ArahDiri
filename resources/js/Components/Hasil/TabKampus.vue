@@ -3,6 +3,7 @@
 import { computed, reactive } from 'vue';
 import Go from '../Go.vue';
 import LineIcon from './LineIcon.vue';
+import KatalogIcon from '../KatalogIcon.vue';
 import { campusPlace, campusShort, ownershipLabel, siteUrl, tanggal, KIND_ICON } from '../../lib/format';
 import Icon from '../Icon.vue';
 import { openDetail } from '../../lib/detailModal';
@@ -63,7 +64,7 @@ const UI_ICON = {
                 <div class="rkp-col rkp-main">
                     <span class="rkp-tag">{{ p.name }} ({{ p.level }})</span>
                     <div class="rkp-campus">
-                        <span class="rkp-campus-icon"><LineIcon :paths="KIND_ICON.majors" /></span>
+                        <KatalogIcon type="kampus" :lookup-key="String(p.campus.pt_code ?? '')" :size="56"><span class="rkp-campus-icon"><LineIcon :paths="KIND_ICON.majors" /></span></KatalogIcon>
                         <div>
                             <h3>{{ p.campus.name || 'Belum ada kampus yang memenuhi syarat' }}</h3>
                             <button v-if="p.campus.pt_code" type="button" class="dm-trigger" :aria-label="`Lihat detail kampus ${p.campus.name}`" @click="show('kampus', p.campus.pt_code, p.campus.name)">Lihat detail kampus <Icon name="arrow-right" :size="14" /></button>
@@ -98,7 +99,7 @@ const UI_ICON = {
                     <p class="rkp-alt-title">Pilihan kampus lain</p>
                     <ul v-if="p.alt_campuses?.length" class="rkp-alt-list">
                         <li v-for="c in altShown(p)" :key="c.campus_id">
-                            <span class="rkp-alt-icon"><LineIcon :paths="KIND_ICON.majors" /></span>
+                            <KatalogIcon type="kampus" :lookup-key="String(c.pt_code ?? '')" :size="32"><span class="rkp-alt-icon"><LineIcon :paths="KIND_ICON.majors" /></span></KatalogIcon>
                             <div><button v-if="c.pt_code" type="button" class="dm-trigger" :aria-label="`Lihat detail kampus ${c.name}`" @click="show('kampus', c.pt_code, c.name)">{{ c.name }}</button><b v-else>{{ c.name }}</b><small>{{ campusShort(c) }}</small></div>
                             <span class="rkp-chip">{{ c.program_rating ? 'Prodi ' + c.program_rating : 'Belum diverifikasi' }}</span>
                         </li>
