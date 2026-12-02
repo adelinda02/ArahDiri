@@ -2,19 +2,18 @@
 // Halaman hasil v14 (vHasil): header, tab, kartu 3 minat, radar, arti kombinasi, 6 dimensi, kelebihan/area.
 // Rekomendasi per jenjang (tab Jurusan/Karier/Kampus) masuk di Tahap 3.
 import { computed, ref } from 'vue';
-import { Head, router, useForm, usePage } from '@inertiajs/vue3';
+import { Head, router, usePage } from '@inertiajs/vue3';
 import Go from '../Components/Go.vue';
 import ResultBanner from '../Components/Hasil/ResultBanner.vue';
 import ResultTabs from '../Components/Hasil/ResultTabs.vue';
 import RiasecRadar from '../Components/Hasil/RiasecRadar.vue';
 import TopInterests from '../Components/Hasil/TopInterests.vue';
-import InterestCardModal from '../Components/Hasil/InterestCardModal.vue';
 import RecSummary from '../Components/Hasil/RecSummary.vue';
 import TabJurusan from '../Components/Hasil/TabJurusan.vue';
 import TabKarier from '../Components/Hasil/TabKarier.vue';
 import TabKampus from '../Components/Hasil/TabKampus.vue';
 import { ORDER, DIM, ICON, artiKombinasi, pros, devAreas, sortRiasec } from '../lib/riasec';
-import { getNickname, buildCardDescription } from '../config/interestNicknames';
+import { getNickname } from '../config/interestNicknames';
 import Icon from '../Components/Icon.vue';
 
 const props = defineProps({
@@ -23,15 +22,8 @@ const props = defineProps({
     favorites: { type: Object, default: () => ({}) },
     answered: { type: Number, default: 0 },
     total: { type: Number, default: 50 },
-    reportCategories: { type: Object, default: () => ({}) },
+    reportCategories: { type: Object, default: () => ({}) }, // tidak dipakai lagi: form laporan dihapus dari tampilan
 });
-
-// Laporan "hasil tidak sesuai" → kotak masuk admin.
-const reporting = ref(false);
-const report = useForm({ category: 'tidak_sesuai_minat', message: '' });
-function sendReport() {
-    report.post(`/hasil/${R.value.session_id}/laporan`, { preserveScroll: true, onSuccess: () => { reporting.value = false; report.reset(); } });
-}
 
 const tab = ref('ringkasan');
 // Tab awal dari ?tab (karier <-> karir internal).
@@ -59,23 +51,8 @@ const order = computed(() => (R.value ? sortRiasec(R.value.norm, R.value.raw) : 
 const top3 = computed(() => order.value.slice(0, 3));
 const pct = (t) => Math.round((R.value.norm[t] ?? 0) * 100);
 
-// Julukan + kartu minat.
+// Julukan (banner).
 const nickname = computed(() => getNickname(order.value));
-const cardDesc = computed(() => buildCardDescription(order.value));
-const cardOpen = ref(false);
-const userName = computed(() => page.props.auth?.user?.name ?? '');
-const userLevel = computed(() => page.props.auth?.user?.level_label ?? '');
-
-// Rekomendasi #1 untuk kotak "Cocok" di kartu minat (per jenjang, tanpa ubah data).
-const topRec = computed(() => {
-    const r = props.recs;
-    if (!r) return null;
-    const mk = (label, score) => (label ? { label, pct: Math.round((score ?? 0) * 100) } : null);
-    if (r.level === 'sma_smk' && r.programs?.length) return mk(r.programs[0].name, r.programs[0].score);
-    if (r.level === 'mhs' && r.careers?.length) return mk(r.careers[0].title, r.careers[0].score);
-    if (r.level === 'smp' && r.career_paths?.length) { const p = r.career_paths[0]; return mk(p.programs?.[0]?.name ?? p.sma?.name, p.score); }
-    return null;
-});
 // Nama 3 dimensi dominan, dirangkai "A, B, dan C" untuk panel Hasil Utama.
 const domSentence = computed(() => {
     const n = top3.value.map((t) => DIM[t].name);
@@ -106,7 +83,7 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
     </div>
 
     <div v-else class="hasil-mobile-frame">
-                <ResultBanner :nickname="nickname" :order="order" :date="R.completed_at" @card="cardOpen = true" @restart="restart" />
+                <ResultBanner :nickname="nickname" :order="order" :date="R.completed_at" @pdf="downloadPdf" @restart="restart" />
 
         <ResultTabs v-model="tab" :tabs="tabs" />
 
@@ -186,41 +163,8 @@ function scrollToRec() { document.querySelector('#rekomendasi-ringkas-sec')?.scr
         <TabKarier v-else-if="tab === 'karir' && recs" :recs="recs" />
         <TabKampus v-else-if="tab === 'kampus' && recs" :recs="recs" />
 
-        <div v-if="recs" class="hasil-foot-actions">
-            <button type="button" class="hasil-pdf-link" @click="downloadPdf"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>Unduh laporan PDF</button>
-        </div>
-        <p v-if="recs" class="hasil-report-link">Rekomendasinya terasa tidak cocok denganmu? <button type="button" @click="reporting = true">Beri tahu kami</button></p>
-
         <div id="cp"></div>
 
-        <InterestCardModal v-if="R" :open="cardOpen" :nickname="nickname" :name="userName" :level="userLevel" :order="order" :description="cardDesc" :code="R.code" :rec="topRec" @close="cardOpen = false" />
     </div>
 
-    <Teleport to="body">
-        <div v-if="reporting" class="career-modal-backdrop open" role="dialog" aria-modal="true" aria-labelledby="report-title" style="display:flex" @click.self="reporting = false" @keydown.esc="reporting = false">
-            <div class="career-modal-dialog profile-modal-dialog">
-                <button type="button" class="career-modal-close" aria-label="Tutup jendela" @click="reporting = false">&#10005;</button>
-                <div class="pmodal-header">
-                    <div>
-                        <h3 id="report-title" class="pmodal-title">Laporkan hasil tidak sesuai</h3>
-                        <p class="pmodal-sub">Laporanmu membantu tim ArahDiri memperbaiki rekomendasi. Identitasmu tidak ditampilkan ke peninjau.</p>
-                    </div>
-                </div>
-                <form class="pmodal-body" @submit.prevent="sendReport">
-                    <div class="pform-group">
-                        <label class="pform-label" for="rep-cat">Apa yang terasa tidak sesuai?</label>
-                        <select id="rep-cat" v-model="report.category" class="pform-input"><option v-for="(l, k) in reportCategories" :key="k" :value="k">{{ l }}</option></select>
-                    </div>
-                    <div class="pform-group">
-                        <label class="pform-label" for="rep-msg">Ceritakan sedikit (opsional)</label>
-                        <textarea id="rep-msg" v-model="report.message" class="pform-input" rows="4" maxlength="1000" placeholder="Mis. aku suka menggambar, tapi yang muncul justru akuntansi."></textarea>
-                        <span v-if="report.errors.message || report.errors.category" class="field-error">{{ report.errors.message || report.errors.category }}</span>
-                    </div>
-                    <div class="pmodal-footer" style="padding:0;border:0;background:transparent">
-                        <button type="submit" class="btn btn-primary" :disabled="report.processing">Kirim laporan</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </Teleport>
 </template>

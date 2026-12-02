@@ -8,7 +8,7 @@ defineProps({
     order: { type: Array, required: true }, // 3 huruf teratas (ter-sort)
     date: { type: String, default: '' }, // ISO completed_at
 });
-defineEmits(['card', 'restart']);
+defineEmits(['pdf', 'restart']);
 </script>
 
 <template>
@@ -29,9 +29,9 @@ defineEmits(['card', 'restart']);
         </div>
 
         <div class="rb-actions">
-            <button type="button" class="rb-btn rb-btn--solid" @click="$emit('card')">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="8.5" cy="11" r="2" /><path d="M6 16c.6-1.5 1.8-2.3 2.5-2.3S10.4 14.5 11 16M14 9h4M14 12.5h4M14 16h2.5" /></svg>
-                Kartu minatku
+            <button type="button" class="rb-btn rb-btn--solid" @click="$emit('pdf')">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>
+                Unduh hasil PDF
             </button>
             <button type="button" class="rb-btn rb-btn--ghost" @click="$emit('restart')">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5" /></svg>
