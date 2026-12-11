@@ -433,14 +433,18 @@ class ResultImporter
         return substr($h, 0, 8).'-'.substr($h, 8, 4).'-'.substr($h, 12, 4).'-'.substr($h, 16, 4).'-'.substr($h, 20, 12);
     }
 
-    /** ID acak (sama dengan rumus di halaman Data hasil tes) dari sesi yang sudah ada dan cocok dengan file. */
+    /**
+     * ID acak dari data yang sudah ada dan cocok dengan file. Rumusnya mengikuti nilai yang benar-benar tampil
+     * di halaman Data hasil tes dan Ekspor CSV: query di sana memilih `r.*` setelah `s.id`, sehingga kolom `id`
+     * berisi ID baris test_results.
+     */
     private function existingRids(array $rids): array
     {
         $want = array_flip($rids);
         $found = [];
-        DB::table('test_sessions')->where('status', 'completed')->select('id')->orderBy('id')->chunk(2000, function ($rows) use ($want, &$found) {
+        DB::table('test_results')->select('id')->orderBy('id')->chunk(2000, function ($rows) use ($want, &$found) {
             foreach ($rows as $r) {
-                $rid = substr(hash_hmac('sha256', $r->id, (string) config('app.key')), 0, 12);
+                $rid = substr(hash_hmac('sha256', (string) $r->id, (string) config('app.key')), 0, 12);
                 if (isset($want[$rid])) {
                     $found[$rid] = true;
                 }
