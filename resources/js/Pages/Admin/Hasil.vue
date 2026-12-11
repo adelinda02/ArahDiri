@@ -4,6 +4,7 @@ import { Head, router } from '@inertiajs/vue3';
 import AdminLayout from '../../Layouts/AdminLayout.vue';
 import Topline from '../../Components/Admin/Topline.vue';
 import Pager from '../../Components/Admin/Pager.vue';
+import ImporHasil from '../../Components/Admin/ImporHasil.vue';
 
 defineOptions({ layout: AdminLayout });
 const props = defineProps({ items: Object, filters: Object, levels: Object, isOwner: Boolean, total: Number });
@@ -21,6 +22,7 @@ const when = (s) => new Date(s.replace(' ', 'T') + 'Z').toLocaleString('id-ID', 
         <div style="display:flex;gap:8px;flex-wrap:wrap">
             <a class="primary" :href="exportUrl(false)" style="padding:11px 16px;border-radius:10px;text-decoration:none">Ekspor CSV</a>
             <a v-if="isOwner" :href="exportUrl(true)" style="padding:11px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none" title="Khusus owner, tercatat di log audit">Ekspor + jawaban mentah</a>
+            <ImporHasil :levels="levels" />
         </div>
     </Topline>
     <form class="toolbar" @submit.prevent="apply">
