@@ -33,10 +33,10 @@ const ALIASES = {
 // yang tercantum di dokumen resmi UMB, jadi hanya tampil sebagai prodi.
 const PEMINATAN = {
     'ilmu komunikasi|S1': [
-        { name: 'Hubungan Masyarakat', alias: 'public relations pr humas' },
-        { name: 'Penyiaran', alias: 'broadcasting jurnalistik' },
-        { name: 'Periklanan', alias: 'advertising marketing communication marcomm komunikasi pemasaran' },
-        { name: 'Komunikasi Digital', alias: 'digital communication media sosial' },
+        { name: 'Public Relations', alias: 'hubungan masyarakat humas pr' },
+        { name: 'Broadcasting', alias: 'penyiaran jurnalistik' },
+        { name: 'Marketing Communication', alias: 'periklanan advertising marcomm komunikasi pemasaran' },
+        { name: 'Digital Communication', alias: 'komunikasi digital media sosial' },
     ],
     'akuntansi|S1': [
         { name: 'Akuntansi Keuangan' },
