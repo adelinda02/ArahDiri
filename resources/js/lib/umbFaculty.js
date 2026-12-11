@@ -1,7 +1,9 @@
 // Fakultas tiap prodi Universitas Mercu Buana (Jakarta) — hanya untuk tampilan pemilih prodi.
 // Data prodinya tetap dari backend (katalog PDDikti); file ini cuma memberi label fakultas dan
 // kata kunci pencarian (mis. peminatan) supaya mahasiswa UMB mudah menemukan prodinya.
-// Sumber: mercubuana.ac.id/akademik/akreditasi-program-studi dan situs fakultas (fikom.mercubuana.ac.id).
+// Sumber: mercubuana.ac.id/akademik/akreditasi-program-studi, Buku Panduan Program Sarjana dan Magister
+// UMB 2024 (baa.mercubuana.ac.id), Panduan Akademik S1 Akuntansi FEB 2023 (akuntansi-feb.mercubuana.ac.id),
+// dan halaman mata kuliah S1 Manajemen (manajemen-feb.mercubuana.ac.id).
 
 const UMB_NAME = 'universitas mercu buana';
 
@@ -26,6 +28,33 @@ const ALIASES = {
     'akuntansi': 'feb',
     'psikologi': 'fpsi',
 };
+
+// Peminatan resmi per prodi (kunci: "nama prodi|jenjang"). Prodi lain tidak punya peminatan
+// yang tercantum di dokumen resmi UMB, jadi hanya tampil sebagai prodi.
+const PEMINATAN = {
+    'ilmu komunikasi|S1': [
+        { name: 'Hubungan Masyarakat', alias: 'public relations pr humas' },
+        { name: 'Penyiaran', alias: 'broadcasting jurnalistik' },
+        { name: 'Periklanan', alias: 'advertising marketing communication marcomm komunikasi pemasaran' },
+        { name: 'Komunikasi Digital', alias: 'digital communication media sosial' },
+    ],
+    'akuntansi|S1': [
+        { name: 'Akuntansi Keuangan' },
+        { name: 'Akuntansi Syariah' },
+        { name: 'Perpajakan', alias: 'pajak taxation' },
+        { name: 'Sistem Informasi Akuntansi', alias: 'sia' },
+        { name: 'Pengauditan', alias: 'audit auditing' },
+    ],
+    'manajemen|S1': [
+        { name: 'Manajemen Pemasaran', alias: 'marketing' },
+        { name: 'Manajemen Sumber Daya Manusia', alias: 'msdm sdm hr human resource' },
+        { name: 'Manajemen Keuangan', alias: 'finance' },
+        { name: 'Manajemen Operasional', alias: 'operations operasi' },
+        { name: 'Manajemen Pariwisata', alias: 'tourism' },
+    ],
+};
+
+export const umbPeminatan = (programName, level) => PEMINATAN[norm(programName) + '|' + level] ?? [];
 
 const facultyOf = new Map(FACULTIES.flatMap((f) => f.programs.map((p) => [p, f.name])));
 const facultyOrder = new Map(FACULTIES.map((f, i) => [f.name, i]));
