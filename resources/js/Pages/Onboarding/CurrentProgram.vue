@@ -2,6 +2,7 @@
 // Langkah awal jenjang Mahasiswa: pilih kampus (cari) lalu prodi yang sedang dijalani. Pengakuan sendiri, tanpa verifikasi.
 import { computed, ref, watch } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
+import { isUmb, umbFaculty, umbFacultyRank, umbPeminatan, umbSearchText } from '../../lib/umbFaculty';
 
 const props = defineProps({
     current: { type: Object, default: null }, // { program_offering_id, program, campus, semester }
@@ -53,6 +54,7 @@ function chooseCampus(c) {
     campusQuery.value = '';
     campusResults.value = [];
     form.program_offering_id = null;
+    choice.value = null;
     programFilter.value = '';
     loadPrograms(c.id);
 }
@@ -60,11 +62,41 @@ function changeCampus() {
     campus.value = null;
     programs.value = [];
     form.program_offering_id = null;
+    choice.value = null;
 }
-const shownPrograms = computed(() => {
-    const f = programFilter.value.trim().toLowerCase();
-    return f ? programs.value.filter((p) => (p.name + ' ' + p.level).toLowerCase().includes(f)) : programs.value;
+// Untuk UMB: tampilkan fakultas (bukan rumpun ilmu), urutkan per fakultas, tampilkan peminatan
+// resmi sebagai pilihan tersendiri di bawah prodinya, dan cari juga lewat nama fakultas/peminatan.
+// Memilih peminatan tetap menyimpan program_offering_id prodi induknya (kontrak form tidak berubah).
+const umb = computed(() => isUmb(campus.value));
+const choice = ref(form.program_offering_id ? 'o' + form.program_offering_id : null);
+function choose(row) { choice.value = row.key; form.program_offering_id = row.offeringId; }
+const rows = computed(() => {
+    const list = umb.value
+        ? [...programs.value].sort((a, b) => umbFacultyRank(a.name) - umbFacultyRank(b.name)
+            || a.name.localeCompare(b.name, 'id') || a.level.localeCompare(b.level))
+        : programs.value;
+    return list.flatMap((p) => {
+        const faculty = umb.value ? umbFaculty(p.name) : null;
+        const base = (p.name + ' ' + p.level + ' ' + (p.field ?? '') + (umb.value ? ' ' + umbSearchText(p.name) : '')).toLowerCase();
+        const main = { key: 'o' + p.id, offeringId: p.id, name: p.name, sub: [p.level, faculty || p.field].filter(Boolean).join(' · '), faculty, hay: base };
+        const subs = umb.value ? umbPeminatan(p.name, p.level).map((m, i) => ({
+            key: 'o' + p.id + 'm' + i, offeringId: p.id, name: m.name, peminatan: true, faculty,
+            sub: 'Peminatan ' + p.name + ' · ' + p.level,
+            hay: (m.name + ' ' + (m.alias ?? '') + ' peminatan ' + base).toLowerCase(),
+        })) : [];
+        return [main, ...subs];
+    });
 });
+const shownRows = computed(() => {
+    const words = programFilter.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return words.length ? rows.value.filter((r) => words.every((w) => r.hay.includes(w))) : rows.value;
+});
+// Judul grup fakultas muncul di atas baris pertama tiap fakultas (UMB saja).
+const groupHeading = (i) => {
+    if (!umb.value) return null;
+    const cur = shownRows.value[i].faculty;
+    return cur && (i === 0 || shownRows.value[i - 1].faculty !== cur) ? cur : null;
+};
 const place = (c) => [c.city, c.province].filter(Boolean).join(', ');
 
 function submit() { form.post('/mulai/prodi'); }
@@ -98,14 +130,17 @@ function submit() { form.post('/mulai/prodi'); }
                 <!-- Langkah 2: prodi -->
                 <template v-if="campus">
                     <div class="onb-step"><span class="onb-step-no">2</span><b>Prodi</b></div>
-                    <label>Cari prodi<input v-model="programFilter" class="login-input" type="search" placeholder="Contoh: Teknik Informatika" autocomplete="off"></label>
+                    <label>Cari prodi<input v-model="programFilter" class="login-input" type="search" placeholder="Contoh: Teknik Informatika atau Public Relations" autocomplete="off"></label>
                     <div class="umb-prodi-list" role="radiogroup" aria-label="Prodi">
                         <p v-if="loadingPrograms" style="opacity:.7">Memuat prodi…</p>
-                        <label v-for="p in shownPrograms" v-else :key="p.id" class="umb-prodi-option" :class="{ selected: form.program_offering_id === p.id }">
-                            <input v-model="form.program_offering_id" type="radio" name="program_offering_id" :value="p.id">
-                            <span>{{ p.name }} <small>{{ p.level }}<template v-if="p.field"> · {{ p.field }}</template></small></span>
-                        </label>
-                        <p v-if="!loadingPrograms && !shownPrograms.length" style="opacity:.7">Prodi tidak ditemukan.</p>
+                        <template v-for="(r, i) in shownRows" v-else :key="r.key">
+                            <p v-if="groupHeading(i)" class="onb-prodi-group">{{ groupHeading(i) }}</p>
+                            <label class="umb-prodi-option" :class="{ selected: choice === r.key, 'onb-peminatan': r.peminatan }">
+                                <input :checked="choice === r.key" type="radio" name="program_choice" :value="r.key" @change="choose(r)">
+                                <span>{{ r.name }} <small>{{ r.sub }}</small></span>
+                            </label>
+                        </template>
+                        <p v-if="!loadingPrograms && !shownRows.length" style="opacity:.7">Prodi tidak ditemukan.</p>
                     </div>
                 </template>
                 <span v-if="form.errors.program_offering_id" class="field-error">{{ form.errors.program_offering_id }}</span>
