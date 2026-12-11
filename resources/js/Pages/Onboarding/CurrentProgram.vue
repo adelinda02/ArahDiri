@@ -2,6 +2,7 @@
 // Langkah awal jenjang Mahasiswa: pilih kampus (cari) lalu prodi yang sedang dijalani. Pengakuan sendiri, tanpa verifikasi.
 import { computed, ref, watch } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
+import { isUmb, umbFaculty, umbFacultyRank, umbSearchText } from '../../lib/umbFaculty';
 
 const props = defineProps({
     current: { type: Object, default: null }, // { program_offering_id, program, campus, semester }
@@ -61,10 +62,25 @@ function changeCampus() {
     programs.value = [];
     form.program_offering_id = null;
 }
+// Untuk UMB: tampilkan fakultas (bukan rumpun ilmu), urutkan per fakultas, dan cari juga lewat
+// nama fakultas/peminatan (mis. "Public Relations" atau "Broadcasting" → Ilmu Komunikasi).
+const umb = computed(() => isUmb(campus.value));
+const programLabel = (p) => (umb.value && umbFaculty(p.name)) || p.field;
 const shownPrograms = computed(() => {
     const f = programFilter.value.trim().toLowerCase();
-    return f ? programs.value.filter((p) => (p.name + ' ' + p.level).toLowerCase().includes(f)) : programs.value;
+    const hay = (p) => (p.name + ' ' + p.level + ' ' + (p.field ?? '') + (umb.value ? ' ' + umbSearchText(p.name) : '')).toLowerCase();
+    const list = f ? programs.value.filter((p) => f.split(/\s+/).every((w) => hay(p).includes(w))) : programs.value;
+    if (!umb.value) return list;
+    return [...list].sort((a, b) => umbFacultyRank(a.name) - umbFacultyRank(b.name)
+        || a.name.localeCompare(b.name, 'id') || a.level.localeCompare(b.level));
 });
+// Judul grup fakultas muncul di atas prodi pertama tiap fakultas (UMB saja).
+const groupHeading = (i) => {
+    if (!umb.value) return null;
+    const cur = umbFaculty(shownPrograms.value[i].name);
+    const prev = i > 0 ? umbFaculty(shownPrograms.value[i - 1].name) : undefined;
+    return cur && cur !== prev ? cur : null;
+};
 const place = (c) => [c.city, c.province].filter(Boolean).join(', ');
 
 function submit() { form.post('/mulai/prodi'); }
@@ -98,13 +114,16 @@ function submit() { form.post('/mulai/prodi'); }
                 <!-- Langkah 2: prodi -->
                 <template v-if="campus">
                     <div class="onb-step"><span class="onb-step-no">2</span><b>Prodi</b></div>
-                    <label>Cari prodi<input v-model="programFilter" class="login-input" type="search" placeholder="Contoh: Teknik Informatika" autocomplete="off"></label>
+                    <label>Cari prodi<input v-model="programFilter" class="login-input" type="search" placeholder="Contoh: Teknik Informatika atau Public Relations" autocomplete="off"></label>
                     <div class="umb-prodi-list" role="radiogroup" aria-label="Prodi">
                         <p v-if="loadingPrograms" style="opacity:.7">Memuat prodi…</p>
-                        <label v-for="p in shownPrograms" v-else :key="p.id" class="umb-prodi-option" :class="{ selected: form.program_offering_id === p.id }">
-                            <input v-model="form.program_offering_id" type="radio" name="program_offering_id" :value="p.id">
-                            <span>{{ p.name }} <small>{{ p.level }}<template v-if="p.field"> · {{ p.field }}</template></small></span>
-                        </label>
+                        <template v-for="(p, i) in shownPrograms" v-else :key="p.id">
+                            <p v-if="groupHeading(i)" class="onb-prodi-group">{{ groupHeading(i) }}</p>
+                            <label class="umb-prodi-option" :class="{ selected: form.program_offering_id === p.id }">
+                                <input v-model="form.program_offering_id" type="radio" name="program_offering_id" :value="p.id">
+                                <span>{{ p.name }} <small>{{ p.level }}<template v-if="programLabel(p)"> · {{ programLabel(p) }}</template></small></span>
+                            </label>
+                        </template>
                         <p v-if="!loadingPrograms && !shownPrograms.length" style="opacity:.7">Prodi tidak ditemukan.</p>
                     </div>
                 </template>
