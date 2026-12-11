@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ResultImportController;
 use App\Http\Controllers\Admin\CatalogEditorController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\RecommendationCheckController;
@@ -118,6 +119,9 @@ Route::middleware(['auth', 'role:editor,admin,owner'])->prefix('admin')->name('a
     Route::middleware('role:admin,owner')->group(function () {
         Route::get('/hasil', [AdminController::class, 'results'])->name('hasil');
         Route::get('/hasil/ekspor', [AdminController::class, 'export'])->middleware('throttle:10,1')->name('ekspor');
+        Route::get('/hasil/impor/template', [ResultImportController::class, 'template'])->name('impor.template');
+        Route::post('/hasil/impor/pratinjau', [ResultImportController::class, 'preview'])->middleware('throttle:20,1')->name('impor.pratinjau');
+        Route::post('/hasil/impor', [ResultImportController::class, 'store'])->middleware('throttle:10,1')->name('impor');
         Route::get('/akreditasi', [AdminController::class, 'accreditation'])->name('akreditasi');
         Route::get('/akreditasi/kampus', [AdminController::class, 'campusSearch'])->name('akreditasi.kampus');
         Route::post('/akreditasi/pasangan', [AdminController::class, 'pair'])->name('akreditasi.pasang');
