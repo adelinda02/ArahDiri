@@ -46,6 +46,7 @@ async function loadPrograms(id) {
     loadingPrograms.value = true;
     try { programs.value = await getJson('/mulai/prodi/kampus/' + id); } catch (e) { programs.value = []; }
     loadingPrograms.value = false;
+    restorePeminatan();
 }
 if (campus.value) loadPrograms(campus.value.id);
 
@@ -69,7 +70,31 @@ function changeCampus() {
 // Memilih peminatan tetap menyimpan program_offering_id prodi induknya (kontrak form tidak berubah).
 const umb = computed(() => isUmb(campus.value));
 const choice = ref(form.program_offering_id ? 'o' + form.program_offering_id : null);
-function choose(row) { choice.value = row.key; form.program_offering_id = row.offeringId; }
+const editingProgram = ref(false);
+function choose(row) {
+    choice.value = row.key;
+    form.program_offering_id = row.offeringId;
+    editingProgram.value = false;
+    programFilter.value = '';
+    rememberPeminatan(row);
+}
+// Peminatan belum disimpan server (hanya prodi induknya), jadi pilihan peminatan diingat di browser
+// supaya tetap tampil saat halaman dibuka lagi.
+const PEMINATAN_KEY = 'arahdiri.peminatan';
+function rememberPeminatan(row) {
+    try {
+        if (row.peminatan) localStorage.setItem(PEMINATAN_KEY, JSON.stringify({ offeringId: row.offeringId, name: row.name }));
+        else localStorage.removeItem(PEMINATAN_KEY);
+    } catch (e) { /* penyimpanan browser tidak tersedia */ }
+}
+function restorePeminatan() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(PEMINATAN_KEY) || 'null'); } catch (e) { saved = null; }
+    if (!saved || saved.offeringId !== form.program_offering_id) return;
+    const row = rows.value.find((r) => r.peminatan && r.offeringId === saved.offeringId && r.name === saved.name);
+    if (row) choice.value = row.key;
+}
+const chosenRow = computed(() => rows.value.find((r) => r.key === choice.value) ?? null);
 const rows = computed(() => {
     const list = umb.value
         ? [...programs.value].sort((a, b) => umbFacultyRank(a.name) - umbFacultyRank(b.name)
@@ -130,6 +155,11 @@ function submit() { form.post('/mulai/prodi'); }
                 <!-- Langkah 2: prodi -->
                 <template v-if="campus">
                     <div class="onb-step"><span class="onb-step-no">2</span><b>Prodi</b></div>
+                    <div v-if="chosenRow && !editingProgram" class="onb-chosen">
+                        <div><b>{{ chosenRow.name }}</b><small>{{ chosenRow.sub }}</small></div>
+                        <button type="button" class="v2-link" @click="editingProgram = true">Ganti</button>
+                    </div>
+                    <template v-else>
                     <label>Cari prodi<input v-model="programFilter" class="login-input" type="search" placeholder="Contoh: Teknik Informatika atau Public Relations" autocomplete="off"></label>
                     <div class="umb-prodi-list" role="radiogroup" aria-label="Prodi">
                         <p v-if="loadingPrograms" style="opacity:.7">Memuat prodi…</p>
@@ -142,6 +172,7 @@ function submit() { form.post('/mulai/prodi'); }
                         </template>
                         <p v-if="!loadingPrograms && !shownRows.length" style="opacity:.7">Prodi tidak ditemukan.</p>
                     </div>
+                    </template>
                 </template>
                 <span v-if="form.errors.program_offering_id" class="field-error">{{ form.errors.program_offering_id }}</span>
 
