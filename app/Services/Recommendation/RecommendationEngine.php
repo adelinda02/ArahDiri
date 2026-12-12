@@ -217,7 +217,9 @@ class RecommendationEngine
         $curScore = $family?->holland_code ? round(Riasec::match($u, $this->onetVector($family)), 6) : 0;
 
         // Karier dari jurusan sekarang, urut kecocokan dengan minat.
-        $currentJobs = $family ? collect($this->jobsFor('program_family_jobs', 'program_family_id', $family->id, 20, $u))
+        // Filter religius dilewati kalau jurusan mahasiswa sendiri memang jurusan agama -- karier yang
+        // sejalan dengan jurusannya sendiri bukan "rekomendasi baru" yang perlu dihindari.
+        $currentJobs = $family ? collect($this->jobsFor('program_family_jobs', 'program_family_id', $family->id, 20, $u, ! $this->isReligiousFamily($family)))
             ->reject(fn ($j) => preg_match('/\bytdl\b|lainnya/i', $j['title']))
             ->sortByDesc(fn ($j) => $j['score'] ?? 0)->values() : collect();
 
@@ -273,7 +275,7 @@ class RecommendationEngine
             ->selectSub(fn ($q) => $q->from('program_offerings as o')->whereColumn('o.program_family_id', 'f.id')->where('o.is_active', true)->selectRaw('count(*)'), 'offerings_count')
             ->get()
             ->filter(fn ($f) => $f->offerings_count > 0)
-            ->reject(fn ($f) => Settings::get('recommend.exclude_religious') && preg_match(config('arahdiri.recommend.religious_pattern'), $f->name))
+            ->reject(fn ($f) => $this->isReligiousFamily($f))
             ->reject(fn ($f) => $this->similarName($f->name, $excludeNames))
             ->map(fn ($f) => ['f' => $f, 'score' => round(Riasec::match($u, $this->onetVector($f)), 6)])
             ->sort(fn ($a, $b) => [(int) $a['f']->link_rank, -round($a['score'], 2), (int) ($b['f']->level === 'S1'), -(int) $a['f']->offerings_count]
@@ -306,17 +308,17 @@ class RecommendationEngine
      */
     private function rankCareers(array $u, int $n = 3): Collection
     {
-        $religious = fn (string $text) => Settings::get('recommend.exclude_religious') && preg_match(config('arahdiri.recommend.religious_pattern'), $text);
+        $religiousJob = fn (string $text) => Settings::get('recommend.exclude_religious') && preg_match(config('arahdiri.recommend.religious_pattern'), $text);
         $links = DB::table('program_family_jobs as l')->join('program_families as f', 'f.id', '=', 'l.program_family_id')
             ->whereIn('f.level', self::SCHOOL_LEVELS)->where('f.is_recommendable', true)
-            ->orderBy('l.rank')->get(['l.kbji_code', 'f.id', 'f.name', 'f.level'])
-            ->reject(fn ($f) => $religious($f->name))
+            ->orderBy('l.rank')->get(['l.kbji_code', 'f.id', 'f.name', 'f.level', 'f.field'])
+            ->reject(fn ($f) => $this->isReligiousFamily($f))
             ->groupBy('kbji_code');
 
         $careers = DB::table('kbji_jobs')->whereNotNull('holland_code')->whereIn('code', $links->keys())
             ->when(Settings::get('recommend.require_active_careers'), fn ($q) => $q->where('is_active', true))
             ->get()
-            ->reject(fn ($j) => $religious($j->title) || preg_match('/\bytdl\b|lainnya/i', $j->title))
+            ->reject(fn ($j) => $religiousJob($j->title) || preg_match('/\bytdl\b|lainnya/i', $j->title))
             ->map(fn ($j) => ['j' => $j, 'score' => round(Riasec::match($u, $this->onetVector($j)), 6)])
             ->sort(fn ($a, $b) => [round($b['score'], 2), $links[$b['j']->code]->count(), $a['j']->title] <=> [round($a['score'], 2), $links[$a['j']->code]->count(), $b['j']->title]);
 
@@ -451,7 +453,7 @@ class RecommendationEngine
             ->select('f.*')
             ->selectSub(fn ($q) => $q->from('program_offerings as o')->whereColumn('o.program_family_id', 'f.id')->where('o.is_active', true)->selectRaw('count(*)'), 'offerings_count')
             ->get()
-            ->reject(fn ($f) => Settings::get('recommend.exclude_religious') && preg_match(config('arahdiri.recommend.religious_pattern'), $f->name));
+            ->reject(fn ($f) => $this->isReligiousFamily($f));
 
         $levelOrder = array_flip(self::SCHOOL_LEVELS);
         $key = fn ($r) => [round($r['score'], 2), $r['f']->mapping_method === 'aturan_spesifik' ? 1 : 0, -($levelOrder[$r['f']->level] ?? 9), (int) $r['f']->offerings_count];
@@ -459,6 +461,19 @@ class RecommendationEngine
         return $families->map(fn ($f) => ['f' => $f, 'score' => round(Riasec::match($u, $this->onetVector($f)), 6)])
             ->sort(fn ($a, $b) => ($key($b) <=> $key($a)) ?: strcmp($a['f']->name, $b['f']->name))
             ->values();
+    }
+
+    /**
+     * Jurusan dianggap religius bila field katalognya "Agama" atau namanya cocok pola kata kunci religius
+     * (dua sinyal, bukan cuma nama: nama saja bisa lolos kalau prodinya memakai istilah yang tak ada di pola).
+     */
+    private function isReligiousFamily(object $f): bool
+    {
+        if (! Settings::get('recommend.exclude_religious')) {
+            return false;
+        }
+
+        return ($f->field ?? null) === 'Agama' || (bool) preg_match(config('arahdiri.recommend.religious_pattern'), $f->name);
     }
 
     private ?Collection $mainJobCache = null;
@@ -577,13 +592,13 @@ class RecommendationEngine
      *
      * @return list<array{code: string, title: string, description: ?string, holland: ?string, zone_min: ?int, zone_max: ?int, score: ?float}>
      */
-    private function jobsFor(string $table, string $col, $id, int $limit, ?array $u = null): array
+    private function jobsFor(string $table, string $col, $id, int $limit, ?array $u = null, bool $excludeReligious = true): array
     {
         return DB::table($table.' as l')->join('kbji_jobs as j', 'j.code', '=', 'l.kbji_code')
             ->where('l.'.$col, $id)->when(Settings::get('recommend.require_active_careers'), fn ($q) => $q->where('j.is_active', true))
             ->orderBy('l.rank')->limit($limit)
             ->get(['j.*'])
-            ->reject(fn ($j) => Settings::get('recommend.exclude_religious') && preg_match(config('arahdiri.recommend.religious_pattern'), $j->title))
+            ->reject(fn ($j) => $excludeReligious && Settings::get('recommend.exclude_religious') && preg_match(config('arahdiri.recommend.religious_pattern'), $j->title))
             ->map(fn ($j) => [
                 'code' => $j->code, 'title' => $j->title, 'description' => $this->short($j->description, 220),
                 'holland' => $j->holland_code, 'zone_min' => $j->job_zone_min, 'zone_max' => $j->job_zone_max,
