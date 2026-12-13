@@ -122,6 +122,7 @@ Route::middleware(['auth', 'role:editor,admin,owner'])->prefix('admin')->name('a
         Route::get('/hasil/impor/template', [ResultImportController::class, 'template'])->name('impor.template');
         Route::post('/hasil/impor/pratinjau', [ResultImportController::class, 'preview'])->middleware('throttle:20,1')->name('impor.pratinjau');
         Route::post('/hasil/impor', [ResultImportController::class, 'store'])->middleware('throttle:10,1')->name('impor');
+        Route::delete('/hasil/impor', [ResultImportController::class, 'destroy'])->middleware('throttle:5,1')->name('impor.hapus');
         Route::get('/akreditasi', [AdminController::class, 'accreditation'])->name('akreditasi');
         Route::get('/akreditasi/kampus', [AdminController::class, 'campusSearch'])->name('akreditasi.kampus');
         Route::post('/akreditasi/pasangan', [AdminController::class, 'pair'])->name('akreditasi.pasang');

@@ -454,6 +454,26 @@ class ResultImporter
         return $found;
     }
 
+    /** Jumlah hasil tes hasil impor (semuanya milik akun arsip-impor). */
+    public static function importedCount(): int
+    {
+        $id = DB::table('users')->where('username', self::HOLDER_USERNAME)->value('id');
+
+        return $id ? DB::table('test_sessions')->where('user_id', $id)->count() : 0;
+    }
+
+    /**
+     * Hapus semua hasil tes hasil impor. Hanya sesi milik akun arsip-impor yang dihapus;
+     * jawaban, hasil, dan rekomendasinya ikut terhapus lewat foreign key cascade.
+     * Hasil tes pengguna asli tidak tersentuh.
+     */
+    public function deleteImported(): int
+    {
+        $id = DB::table('users')->where('username', self::HOLDER_USERNAME)->value('id');
+
+        return $id ? DB::transaction(fn () => DB::table('test_sessions')->where('user_id', $id)->delete()) : 0;
+    }
+
     private function holderId(): int
     {
         $id = DB::table('users')->where('username', self::HOLDER_USERNAME)->value('id');

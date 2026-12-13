@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\User;
 use App\Services\Banpt\BanptDirectory;
+use App\Services\ResultImporter;
 use App\Support\Riasec;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -121,6 +122,7 @@ class AdminController extends Controller
             'filters' => $request->only(['jenjang', 'dari', 'sampai', 'kode']),
             'levels' => config('arahdiri.levels'),
             'isOwner' => $request->user()->role === 'owner',
+            'importedCount' => ResultImporter::importedCount(),
         ]);
     }
 

@@ -103,6 +103,24 @@ class ResultImportController extends Controller
         return back()->with('status', "Impor selesai: {$r['imported']} data berhasil diimpor, {$r['duplicate']} duplikat dilewati, {$r['failed']} gagal diproses.");
     }
 
+    /** Hapus semua data hasil impor. Admin harus mengetik HAPUS dan jumlah yang dilihat harus masih sama. */
+    public function destroy(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'konfirmasi' => ['required', 'in:HAPUS'],
+            'jumlah' => ['required', 'integer', 'min:1'],
+        ], ['konfirmasi.in' => 'Ketik HAPUS untuk mengonfirmasi.'], ['konfirmasi' => 'konfirmasi']);
+
+        if ((int) $request->input('jumlah') !== ResultImporter::importedCount()) {
+            return back()->with('error', 'Jumlah data impor sudah berubah. Muat ulang halaman lalu coba lagi.');
+        }
+
+        $n = $this->importer->deleteImported();
+        AuditLog::record('results_import_deleted', $request->user()->id, meta: ['count' => $n]);
+
+        return back()->with('status', "{$n} data hasil impor dihapus. Hasil tes pengguna lain tidak berubah.");
+    }
+
     private function validated(Request $request): array
     {
         return $request->validate([
