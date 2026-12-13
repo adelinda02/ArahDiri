@@ -5,9 +5,10 @@ import AdminLayout from '../../Layouts/AdminLayout.vue';
 import Topline from '../../Components/Admin/Topline.vue';
 import Pager from '../../Components/Admin/Pager.vue';
 import ImporHasil from '../../Components/Admin/ImporHasil.vue';
+import HapusImpor from '../../Components/Admin/HapusImpor.vue';
 
 defineOptions({ layout: AdminLayout });
-const props = defineProps({ items: Object, filters: Object, levels: Object, isOwner: Boolean, total: Number });
+const props = defineProps({ items: Object, filters: Object, levels: Object, isOwner: Boolean, total: Number, importedCount: Number });
 const f = reactive({ jenjang: props.filters.jenjang ?? '', dari: props.filters.dari ?? '', sampai: props.filters.sampai ?? '', kode: props.filters.kode ?? '' });
 const reset = () => { Object.keys(f).forEach((k) => (f[k] = '')); apply(); };
 const clean = () => Object.fromEntries(Object.entries(f).filter(([, v]) => v));
@@ -23,6 +24,7 @@ const when = (s) => new Date(s.replace(' ', 'T') + 'Z').toLocaleString('id-ID', 
             <a class="primary" :href="exportUrl(false)" style="padding:11px 16px;border-radius:10px;text-decoration:none">Ekspor CSV</a>
             <a v-if="isOwner" :href="exportUrl(true)" style="padding:11px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none" title="Khusus owner, tercatat di log audit">Ekspor + jawaban mentah</a>
             <ImporHasil :levels="levels" />
+            <HapusImpor :count="importedCount" />
         </div>
     </Topline>
     <form class="toolbar" @submit.prevent="apply">

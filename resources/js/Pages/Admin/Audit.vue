@@ -28,7 +28,7 @@ function detail(m) {
 const LABEL = {
     admin_created: 'Admin dibuat (server)', admin_promoted: 'Akses panel admin diberikan', admin_nonaktif: 'Admin dinonaktifkan', admin_aktif: 'Admin diaktifkan', admin_cabut: 'Akses admin dicabut',
     admin_jadi_admin: 'Diubah jadi admin', admin_jadi_editor: 'Diubah jadi editor konten',
-    results_exported: 'Ekspor data hasil', banpt_alias_added: 'Pasangan akreditasi ditambah', banpt_alias_removed: 'Pasangan akreditasi dihapus', banpt_resync: 'Sinkron ulang BAN-PT',
+    results_exported: 'Ekspor data hasil', results_import_deleted: 'Hapus data hasil impor', banpt_alias_added: 'Pasangan akreditasi ditambah', banpt_alias_removed: 'Pasangan akreditasi dihapus', banpt_resync: 'Sinkron ulang BAN-PT',
     catalog_toggled: 'Katalog: tampil/sembunyi', catalog_reimported: 'Katalog diimpor ulang', catalog_edited: 'Katalog disunting', catalog_released: 'Kunci suntingan dilepas',
     content_created: 'Konten ditambah', content_updated: 'Konten diubah', content_deleted: 'Konten dihapus',
     rule_changed: 'Aturan rekomendasi diubah', report_updated: 'Laporan siswa ditinjau',

@@ -147,6 +147,40 @@ class ResultImportTest extends TestCase
         $this->assertDatabaseHas('test_sessions', ['level_at_test' => 'mhs', 'completed_at' => '2025-10-05 02:19:24']);
     }
 
+    public function test_delete_imported_removes_only_imported_rows(): void
+    {
+        $admin = $this->admin();
+        $student = User::factory()->create();
+        $old = TestSession::create(['user_id' => $student->id, 'level_at_test' => 'smp', 'status' => 'completed', 'instrument_version' => 'x', 'current_item' => 50, 'started_at' => now(), 'completed_at' => now()]);
+        $old->result()->create(['score_r' => 8, 'score_i' => 8, 'score_a' => 8, 'score_s' => 8, 'score_e' => 8, 'score_c' => 10, 'norm_r' => .2, 'norm_i' => .2, 'norm_a' => .2, 'norm_s' => .2, 'norm_e' => .2, 'norm_c' => .2, 'holland_code' => 'RIA', 'scoring_version' => 'x']);
+
+        $this->actingAs($admin);
+        $this->post('/admin/hasil/impor', ['file' => $this->csv($this->sample())]);
+        $this->get('/admin/hasil')->assertInertia(fn ($p) => $p->where('total', 3)->where('importedCount', 2));
+
+        // Tanpa ketik HAPUS, atau jumlah yang dilihat sudah berubah: tidak ada yang dihapus.
+        $this->from('/admin/hasil')->delete('/admin/hasil/impor', ['konfirmasi' => 'hapus', 'jumlah' => 2])->assertSessionHasErrors('konfirmasi');
+        $this->from('/admin/hasil')->delete('/admin/hasil/impor', ['konfirmasi' => 'HAPUS', 'jumlah' => 5])->assertSessionHas('error');
+        $this->assertDatabaseCount('test_results', 3);
+
+        $this->from('/admin/hasil')->delete('/admin/hasil/impor', ['konfirmasi' => 'HAPUS', 'jumlah' => 2])
+            ->assertRedirect('/admin/hasil')
+            ->assertSessionHas('status', '2 data hasil impor dihapus. Hasil tes pengguna lain tidak berubah.');
+
+        $this->assertDatabaseCount('test_sessions', 1);
+        $this->assertDatabaseCount('test_results', 1);
+        $this->assertDatabaseCount('test_answers', 0);
+        $this->assertDatabaseHas('test_results', ['test_session_id' => $old->id]);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'results_import_deleted']);
+        $this->get('/admin/hasil')->assertInertia(fn ($p) => $p->where('total', 1)->where('importedCount', 0));
+    }
+
+    public function test_editor_cannot_delete_imported(): void
+    {
+        $this->actingAs($this->admin('editor'));
+        $this->delete('/admin/hasil/impor', ['konfirmasi' => 'HAPUS', 'jumlah' => 1])->assertForbidden();
+    }
+
     public function test_editor_cannot_import(): void
     {
         $this->actingAs($this->admin('editor'));
